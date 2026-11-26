@@ -33,7 +33,7 @@ import java.util.Hashtable;
 public class RenderingKeyState extends SerializableStateImpl {
     /** Returns the classes supported by this SerializableState. */
     public static Class[] getSupportedClasses() {
-        return new Class[] {RenderingHints.Key.class};
+        return new Class<?>[] {RenderingHints.Key.class};
     }
 
     /** Support subclasses as Raster is a factory class. */
@@ -53,9 +53,9 @@ public class RenderingKeyState extends SerializableStateImpl {
     public RenderingKeyState(Class c, Object o, RenderingHints h) {
         super(c, o, h);
 
-        Hashtable predefinedObjects = RenderingHintsState.getHintTable();
+        Hashtable<Object, RenderingHintsState.HintElement> predefinedObjects = RenderingHintsState.getHintTable();
 
-        predefinedKey = (RenderingHintsState.HintElement) predefinedObjects.get(o);
+        predefinedKey = predefinedObjects.get(o);
 
         if (predefinedKey == null)
             throw new RuntimeException("This RenderingHints.Key is not predefined and cannot be serialized.");

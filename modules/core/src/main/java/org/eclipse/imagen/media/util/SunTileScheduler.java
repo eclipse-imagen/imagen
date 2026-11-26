@@ -28,7 +28,6 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Hashtable;
-import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -53,10 +52,10 @@ class Request implements TileRequest {
     private final TileScheduler scheduler;
 
     final PlanarImage image;
-    final List indices;
-    final Set listeners;
+    final List<Point> indices;
+    final Set<TileComputationListener> listeners;
 
-    final Hashtable tileStatus;
+    final Hashtable<Point, Integer> tileStatus;
 
     /**
      * Constructs a <code>Request</code>.
@@ -95,7 +94,7 @@ class Request implements TileRequest {
         if (tileListeners != null) {
             int numListeners = tileListeners.length;
             if (numListeners > 0) {
-                listeners = new HashSet(numListeners);
+                listeners = new HashSet<>(numListeners);
                 for (int i = 0; i < numListeners; i++) {
                     listeners.add(tileListeners[i]);
                 }
@@ -107,7 +106,7 @@ class Request implements TileRequest {
         }
 
         // Initialize status table.
-        tileStatus = new Hashtable(tileIndices.length);
+        tileStatus = new Hashtable<>(tileIndices.length);
     }
 
     // --- TileRequest implementation ---
@@ -117,11 +116,11 @@ class Request implements TileRequest {
     }
 
     public Point[] getTileIndices() {
-        return (Point[]) indices.toArray(new Point[0]);
+        return indices.toArray(new Point[0]);
     }
 
     public TileComputationListener[] getTileListeners() {
-        return (TileComputationListener[]) listeners.toArray(new TileComputationListener[0]);
+        return listeners.toArray(new TileComputationListener[0]);
     }
 
     public boolean isStatusAvailable() {
@@ -133,7 +132,7 @@ class Request implements TileRequest {
 
         int status;
         if (tileStatus.containsKey(p)) {
-            status = ((Integer) tileStatus.get(p)).intValue();
+            status = tileStatus.get(p).intValue();
         } else {
             status = TileRequest.TILE_STATUS_PENDING;
         }
@@ -201,13 +200,13 @@ final class RequestJob implements Job {
     /** Tile computation. Does the actual call to getTile(). */
     public void compute() {
         // Get the Request List.
-        List reqList;
+        List<Request> reqList;
         synchronized (scheduler.tileRequests) {
             // Initialize the tile ID.
             Object tileID = SunTileScheduler.tileKey(owner, tileX, tileY);
 
             // Remove the List of Requests from the request Map.
-            reqList = (List) scheduler.tileRequests.remove(tileID);
+            reqList = scheduler.tileRequests.remove(tileID);
 
             // Remove the tile Job from the job Map.
             scheduler.tileJobs.remove(tileID);
@@ -220,9 +219,7 @@ final class RequestJob implements Job {
             // Update tile status to "processing".
             Point p = new Point(tileX, tileY);
             Integer tileStatus = new Integer(TileRequest.TILE_STATUS_PROCESSING);
-            Iterator reqIter = reqList.iterator();
-            while (reqIter.hasNext()) {
-                Request r = (Request) reqIter.next();
+            for (Request r : reqList) {
                 r.tileStatus.put(p, tileStatus);
             }
 
@@ -233,12 +230,12 @@ final class RequestJob implements Job {
             } finally {
                 // Extract the Set of all TileComputationListeners.
                 int numReq = reqList.size();
-                Set listeners = SunTileScheduler.getListeners(reqList);
+                Set<TileComputationListener> listeners = SunTileScheduler.getListeners(reqList);
 
                 // XXX Do not need empty check in next line.
                 if (listeners != null && !listeners.isEmpty()) {
                     // Get TileRequests as an array for later use.
-                    TileRequest[] requests = (TileRequest[]) reqList.toArray(new TileRequest[0]);
+                    TileRequest[] requests = reqList.toArray(new TileRequest[0]);
 
                     // Update tile status as needed.
                     tileStatus = new Integer(
@@ -247,20 +244,15 @@ final class RequestJob implements Job {
                         ((Request) requests[i]).tileStatus.put(p, tileStatus);
                     }
 
-                    // Create an Iterator over the listeners.
-                    Iterator iter = listeners.iterator();
-
                     // Notify listeners.
                     if (exception == null) {
                         // Tile computation successful.
-                        while (iter.hasNext()) {
-                            TileComputationListener listener = (TileComputationListener) iter.next();
+                        for (TileComputationListener listener : listeners) {
                             listener.tileComputed(scheduler, requests, owner, tileX, tileY, tiles[offset]);
                         }
                     } else {
                         // Tile computation unsuccessful.
-                        while (iter.hasNext()) {
-                            TileComputationListener listener = (TileComputationListener) iter.next();
+                        for (TileComputationListener listener : listeners) {
                             listener.tileComputationFailure(scheduler, requests, owner, tileX, tileY, exception);
                         }
                     }
@@ -397,7 +389,7 @@ class WorkerThread extends Thread {
 
     /** Does the tile computation. */
     public void run() {
-        LinkedList jobQueue = scheduler.getQueue(isPrefetch);
+        LinkedList<Object> jobQueue = scheduler.getQueue(isPrefetch);
 
         while (true) {
             Object dequeuedObject = null;
@@ -422,7 +414,7 @@ class WorkerThread extends Thread {
                     || getThreadGroup() == null
                     || getThreadGroup().isDestroyed()) {
                 // Remove WorkerThread from appropriate Vector.
-                Vector threads;
+                Vector<Thread> threads;
                 synchronized (threads = scheduler.getWorkers(isPrefetch)) {
                     threads.remove(this);
                 }
@@ -493,22 +485,22 @@ public final class SunTileScheduler implements TileScheduler {
     private int prefetchPriority = Thread.MIN_PRIORITY;
 
     /** A job queue for tiles waiting to be computed by the worker threads. */
-    private LinkedList queue = null;
+    private LinkedList<Object> queue = null;
 
     /** A job queue for tiles waiting to be computed by prefetch workers. */
-    private LinkedList prefetchQueue = null;
+    private LinkedList<Object> prefetchQueue = null;
 
     /**
      * A <code>Vector</code> of <code>WorkerThread</code>s that persist to do the actual tile computation for normal
      * processing. This variable should never be set to <code>null</code>.
      */
-    private Vector workers = new Vector();
+    private Vector<Thread> workers = new Vector<>();
 
     /**
      * A <code>Vector</code> of <code>WorkerThread</code>s that persist to do the actual tile computation for prefetch
      * processing. This variable should never be set to <code>null</code>.
      */
-    private Vector prefetchWorkers = new Vector();
+    private Vector<Thread> prefetchWorkers = new Vector<>();
 
     /**
      * The effective number of worker threads; may differ from <code>workers.size()</code> due to latency. This value
@@ -530,7 +522,7 @@ public final class SunTileScheduler implements TileScheduler {
      * </code>, a <code>Raster</code>, or an indefinite <code>Object</code> which represent, respectively, that the tile
      * is being computed, the tile itself, and that the tile computation failed.
      */
-    private Map tilesInProgress = new HashMap();
+    private Map<Object, Object[]> tilesInProgress = new HashMap<>();
 
     /**
      * <code>Map</code> of tiles to <code>Request</code>s. The key is created from the image and tile indices by the
@@ -538,14 +530,14 @@ public final class SunTileScheduler implements TileScheduler {
      * there is no mapping for the tile, then there are no current requests. If a mapping exists, it should always be
      * non-null and the <code>List</code> value should have size of at least unity.
      */
-    Map tileRequests = new HashMap();
+    Map<Object, List<Request>> tileRequests = new HashMap<>();
 
     /**
      * <code>Map</code> of tiles to <code>Job</code>s.The key is created from the image and tile indices by the <code>
      * tileKey()</code> method. Each key is mapped to a <code>Job</code> for the tile. If there is no mapping for the
      * tile, then there is no enqueued <code>RequestJob</code>.
      */
-    Map tileJobs = new HashMap();
+    Map<Object, Job> tileJobs = new HashMap<>();
 
     /** The name of this instance. */
     private String nameOfThisInstance;
@@ -571,16 +563,14 @@ public final class SunTileScheduler implements TileScheduler {
     /**
      * Returns all <code>TileComputationListener</code>s for the supplied <code>List</code> of <code>Request</code>s.
      */
-    static Set getListeners(List reqList) {
+    static Set<TileComputationListener> getListeners(List<Request> reqList) {
         // Extract the Set of all TileComputationListeners.
-        int numReq = reqList.size();
-        HashSet listeners = null;
-        for (int j = 0; j < numReq; j++) {
-            Request req = (Request) reqList.get(j);
+        Set<TileComputationListener> listeners = null;
+        for (Request req : reqList) {
             // XXX Do not need empty check in next line.
             if (req.listeners != null && !req.listeners.isEmpty()) {
                 if (listeners == null) {
-                    listeners = new HashSet();
+                    listeners = new HashSet<>();
                 }
                 listeners.addAll(req.listeners);
             }
@@ -625,8 +615,8 @@ public final class SunTileScheduler implements TileScheduler {
      * default values.
      */
     public SunTileScheduler() {
-        queue = new LinkedList();
-        prefetchQueue = new LinkedList();
+        queue = new LinkedList<>();
+        prefetchQueue = new LinkedList<>();
 
         nameOfThisInstance = name + numInstances;
         rootGroup = new ThreadGroup(nameOfThisInstance);
@@ -671,13 +661,11 @@ public final class SunTileScheduler implements TileScheduler {
 
                 try {
                     tiles[j] = owner.getTile(p.x, p.y);
-                    Iterator iter = request.listeners.iterator();
-                    while (iter.hasNext()) {
+                    for (TileComputationListener listener : request.listeners) {
                         // Update tile status to "computed".
                         tileStatus = new Integer(TileRequest.TILE_STATUS_COMPUTED);
                         request.tileStatus.put(p, tileStatus);
 
-                        TileComputationListener listener = (TileComputationListener) iter.next();
                         listener.tileComputed(this, reqs, owner, p.x, p.y, tiles[j]);
                     }
                 } catch (Exception e) {
@@ -739,9 +727,7 @@ public final class SunTileScheduler implements TileScheduler {
             Request[] reqs = new Request[] {request};
             for (int i = 0, k = lastOffset; i < numFailed; i++) {
                 Point p = tileIndices[k++];
-                Iterator iter = request.listeners.iterator();
-                while (iter.hasNext()) {
-                    TileComputationListener listener = (TileComputationListener) iter.next();
+                for (TileComputationListener listener : request.listeners) {
                     listener.tileComputationFailure(this, reqs, owner, p.x, p.y, exception);
                 }
             }
@@ -815,7 +801,7 @@ public final class SunTileScheduler implements TileScheduler {
                 tilesInProgress.put(tileID, cache = new Object[1]);
             } else {
                 // Waiting: get tile cache from the Map.
-                cache = (Object[]) tilesInProgress.get(tileID);
+                cache = tilesInProgress.get(tileID);
             }
         }
 
@@ -954,16 +940,16 @@ public final class SunTileScheduler implements TileScheduler {
                             Object tileID = tileKey(owner, p.x, p.y);
 
                             synchronized (tileRequests) {
-                                List reqList = null;
+                                List<Request> reqList = null;
                                 if (tileRequests.containsKey(tileID)) {
                                     // This tile is already queued in a
                                     // non-blocking, non-prefetch job.
-                                    reqList = (List) tileRequests.get(tileID);
+                                    reqList = tileRequests.get(tileID);
                                     reqList.add(request);
                                     numTiles--;
                                 } else {
                                     // This tile has not yet been queued.
-                                    reqList = new ArrayList();
+                                    reqList = new ArrayList<>();
                                     reqList.add(request);
                                     tileRequests.put(tileID, reqList);
 
@@ -1057,7 +1043,7 @@ public final class SunTileScheduler implements TileScheduler {
             // There is no 'else' block for non-blocking as in that
             // case we just want to continue.
             if (isBlocking) {
-                LinkedList jobQueue = getQueue(isPrefetch);
+                LinkedList<Object> jobQueue = getQueue(isPrefetch);
 
                 for (int i = 0; i < numJobs; i++) {
                     synchronized (this) {
@@ -1159,20 +1145,20 @@ public final class SunTileScheduler implements TileScheduler {
         Request req = (Request) request;
         synchronized (tileRequests) {
             // Save the list of all tile indices in this request.
-            List reqIndexList = req.indices;
+            List<Point> reqIndexList = req.indices;
 
             // Initialize the set of tile indices to cancel.
             Point[] indices;
             if (tileIndices != null && tileIndices.length > 0) {
                 // Create a Set from the supplied indices.
-                List tileIndexList = new ArrayList(Arrays.asList(tileIndices));
+                List<Point> tileIndexList = new ArrayList<>(Arrays.asList(tileIndices));
 
                 // Retain only indices which were actually in the request.
                 tileIndexList.retainAll(reqIndexList);
 
-                indices = (Point[]) tileIndexList.toArray(new Point[0]);
+                indices = tileIndexList.toArray(new Point[0]);
             } else {
-                indices = (Point[]) reqIndexList.toArray(new Point[0]);
+                indices = reqIndexList.toArray(new Point[0]);
             }
 
             // Cache the count.
@@ -1189,7 +1175,7 @@ public final class SunTileScheduler implements TileScheduler {
                 Object tileID = tileKey(req.image, p.x, p.y);
 
                 // Get the list of requests for this tile.
-                List reqList = (List) tileRequests.get(tileID);
+                List<Request> reqList = tileRequests.get(tileID);
 
                 // If there are none, proceed to next index.
                 if (reqList == null) {
@@ -1217,9 +1203,7 @@ public final class SunTileScheduler implements TileScheduler {
                 // Notify any listeners.
                 if (req.listeners != null) {
                     TileRequest[] reqArray = new TileRequest[] {req};
-                    Iterator iter = req.listeners.iterator();
-                    while (iter.hasNext()) {
-                        TileComputationListener listener = (TileComputationListener) iter.next();
+                    for (TileComputationListener listener : req.listeners) {
                         listener.tileCancelled(this, reqArray, req.image, p.x, p.y);
                     }
                 }
@@ -1339,11 +1323,11 @@ public final class SunTileScheduler implements TileScheduler {
             standardGroup.setDaemon(true);
         }
 
-        Vector thr = getWorkers(isPrefetch);
+        Vector<Thread> thr = getWorkers(isPrefetch);
         int size = thr.size();
 
         for (int i = size - 1; i >= 0; i--) {
-            Thread t = (Thread) thr.get(i);
+            Thread t = thr.get(i);
             if (!t.isAlive()) thr.remove(t);
         }
 
@@ -1360,7 +1344,7 @@ public final class SunTileScheduler implements TileScheduler {
         createThreadGroup(isPrefetch);
 
         // Local variables.
-        Vector thr = getWorkers(isPrefetch);
+        Vector<Thread> thr = getWorkers(isPrefetch);
         int nthr;
         int prll;
         int prty;
@@ -1377,10 +1361,10 @@ public final class SunTileScheduler implements TileScheduler {
         }
 
         // Update priority if it has changed.
-        if (nthr > 0 && ((Thread) thr.get(0)).getPriority() != prty) {
+        if (nthr > 0 && thr.get(0).getPriority() != prty) {
             int size = thr.size();
             for (int i = 0; i < size; i++) {
-                Thread t = (Thread) thr.get(i);
+                Thread t = thr.get(i);
                 if (t != null && t.getThreadGroup() != null) {
                     t.setPriority(prty);
                 }
@@ -1418,12 +1402,12 @@ public final class SunTileScheduler implements TileScheduler {
     }
 
     /** Returns the appropriate worker list. */
-    Vector getWorkers(boolean isPrefetch) {
+    Vector<Thread> getWorkers(boolean isPrefetch) {
         return isPrefetch ? workers : prefetchWorkers;
     }
 
     /** Returns the appropriate queue. */
-    LinkedList getQueue(boolean isPrefetch) {
+    LinkedList<Object> getQueue(boolean isPrefetch) {
         return isPrefetch ? prefetchQueue : queue;
     }
 
@@ -1434,7 +1418,7 @@ public final class SunTileScheduler implements TileScheduler {
             throw new IllegalArgumentException();
         }
 
-        LinkedList jobQueue;
+        LinkedList<Object> jobQueue;
         synchronized (jobQueue = getQueue(isPrefetch)) {
             if (isPrefetch || jobQueue.isEmpty() || job instanceof RequestJob) {
                 // Append job to queue.

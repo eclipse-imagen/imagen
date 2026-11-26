@@ -23,7 +23,6 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.Enumeration;
 import java.util.Hashtable;
-import java.util.Iterator;
 import java.util.Set;
 
 /**
@@ -35,7 +34,7 @@ import java.util.Set;
 public class HashtableState extends SerializableStateImpl {
     /** Returns the classes supported by this SerializableState. */
     public static Class[] getSupportedClasses() {
-        return new Class[] {Hashtable.class};
+        return new Class<?>[] {Hashtable.class};
     }
 
     /**
@@ -52,24 +51,19 @@ public class HashtableState extends SerializableStateImpl {
     /** Serialize the HashtableState. */
     private void writeObject(ObjectOutputStream out) throws IOException {
         // -- Create a serializable form of the Hashtable object. --
-        Hashtable table = (Hashtable) theObject;
+        Hashtable<?, ?> table = (Hashtable<?, ?>) theObject;
 
-        Hashtable serializableTable = new Hashtable();
+        Hashtable<Object, Object> serializableTable = new Hashtable<>();
 
         // If there are hints, add them to the table.
         if (table != null && !table.isEmpty()) {
             // Get a view of the hints' keys.
-            Set keySet = table.keySet();
+            Set<?> keySet = table.keySet();
 
             // Proceed if the key set is non-empty.
             if (!keySet.isEmpty()) {
-                // Get an iterator for the key set.
-                Iterator keyIterator = keySet.iterator();
-
                 // Loop over the keys.
-                while (keyIterator.hasNext()) {
-                    // Get the next key.
-                    Object key = keyIterator.next();
+                for (Object key : keySet) {
                     Object serializableKey = getSerializableForm(key);
 
                     if (serializableKey == null) continue;
@@ -93,10 +87,10 @@ public class HashtableState extends SerializableStateImpl {
     /** Deserialize the HashtableState. */
     private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
         // Read serialized form from the stream.
-        Hashtable serializableTable = (Hashtable) in.readObject();
+        Hashtable<?, ?> serializableTable = (Hashtable<?, ?>) in.readObject();
 
         // Create an empty Hashtable object.
-        Hashtable table = new Hashtable();
+        Hashtable<Object, Object> table = new Hashtable<>();
         theObject = table;
 
         // If the table is empty just return.
@@ -105,7 +99,7 @@ public class HashtableState extends SerializableStateImpl {
         }
 
         // Get an enumeration of the table keys.
-        Enumeration keys = serializableTable.keys();
+        Enumeration<?> keys = serializableTable.keys();
 
         // Loop over the table keys.
         while (keys.hasMoreElements()) {

@@ -80,10 +80,10 @@ public class InterfaceState implements SerializableState {
     private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
 
         int numInterfaces = in.readInt();
-        Class[] interfaces = new Class[numInterfaces];
+        Class<?>[] interfaces = new Class<?>[numInterfaces];
         SerializableState[] implementations = new SerializableState[numInterfaces];
         for (int i = 0; i < numInterfaces; i++) {
-            interfaces[i] = (Class) in.readObject();
+            interfaces[i] = (Class<?>) in.readObject();
             implementations[i] = (SerializableState) in.readObject();
         }
 
@@ -93,9 +93,9 @@ public class InterfaceState implements SerializableState {
     }
 
     static class InterfaceHandler implements InvocationHandler {
-        private Hashtable interfaceMap;
+        private Hashtable<Class<?>, Object> interfaceMap;
 
-        public InterfaceHandler(Class[] interfaces, SerializableState[] implementations) {
+        public InterfaceHandler(Class<?>[] interfaces, SerializableState[] implementations) {
             if (interfaces == null || implementations == null) {
                 throw new IllegalArgumentException("The method parameter(s) may not be null.");
             } else if (interfaces.length != implementations.length) {
@@ -104,9 +104,9 @@ public class InterfaceState implements SerializableState {
             }
 
             int numInterfaces = interfaces.length;
-            interfaceMap = new Hashtable(numInterfaces);
+            interfaceMap = new Hashtable<>(numInterfaces);
             for (int i = 0; i < numInterfaces; i++) {
-                Class iface = interfaces[i];
+                Class<?> iface = interfaces[i];
                 SerializableState state = implementations[i];
 
                 if (!iface.isAssignableFrom(state.getObjectClass())) {
@@ -120,11 +120,11 @@ public class InterfaceState implements SerializableState {
 
         public Object invoke(Object proxy, Method method, Object[] args)
                 throws IllegalAccessException, InvocationTargetException {
-            Class key = method.getDeclaringClass();
+            Class<?> key = method.getDeclaringClass();
             if (!interfaceMap.containsKey(key)) {
-                Class[] classes = (Class[]) interfaceMap.keySet().toArray(new Class[0]);
+                Class<?>[] classes = interfaceMap.keySet().toArray(new Class<?>[0]);
                 for (int i = 0; i < classes.length; i++) {
-                    Class aClass = classes[i];
+                    Class<?> aClass = classes[i];
                     if (key.isAssignableFrom(aClass)) {
                         interfaceMap.put(key, interfaceMap.get(aClass));
                         break;

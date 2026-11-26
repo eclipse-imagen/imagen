@@ -28,7 +28,6 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.Enumeration;
 import java.util.Hashtable;
-import java.util.Iterator;
 import java.util.Set;
 import java.util.Vector;
 import org.eclipse.imagen.ImageN;
@@ -42,14 +41,14 @@ import org.eclipse.imagen.ImageN;
 public class RenderingHintsState extends SerializableStateImpl {
     /** Returns the classes supported by this SerializableState. */
     public static Class[] getSupportedClasses() {
-        return new Class[] {RenderingHints.class};
+        return new Class<?>[] {RenderingHints.class};
     }
 
     /**
      * The classes wherein all possible relevant public static RenderingHints.Key objects are defined. Classes which
      * contain declarations of such keys should be added to this array.
      */
-    private static final Class[] KEY_CLASSES = {RenderingHints.class, ImageN.class};
+    private static final Class<?>[] KEY_CLASSES = {RenderingHints.class, ImageN.class};
 
     /**
      * Instances of keys which should not be serialized. Objects which represent such keys should be added to this
@@ -58,13 +57,13 @@ public class RenderingHintsState extends SerializableStateImpl {
     private static final Object[] SUPPRESSED_KEYS = {ImageN.KEY_OPERATION_REGISTRY, ImageN.KEY_TILE_CACHE};
 
     /** A SoftReference to a Vector of keys which are to be suppressed. */
-    private static SoftReference suppressedKeyReference = null;
+    private static SoftReference<Vector<Object>> suppressedKeyReference = null;
 
     /**
      * A SoftReference to a Hashtable containing serializable versions of all public static fields in the classes in the
      * KEY_CLASSES array.
      */
-    private static SoftReference hintTableReference = null;
+    private static SoftReference<Hashtable<Object, HintElement>> hintTableReference = null;
 
     /**
      * Constructs a <code>RenderingHintsState</code> from a <code>RenderingHints</code> object.
@@ -110,7 +109,7 @@ public class RenderingHintsState extends SerializableStateImpl {
         }
 
         /** Constructs a HintElement representing a public static field. */
-        public HintElement(Class cls, Field fld) {
+        public HintElement(Class<?> cls, Field fld) {
             type = TYPE_FIELD;
             this.className = cls.getName();
             this.fieldName = fld.getName();
@@ -124,7 +123,7 @@ public class RenderingHintsState extends SerializableStateImpl {
                 elt = obj;
             } else if (type == TYPE_FIELD) {
                 try {
-                    Class cls = Class.forName(className);
+                    Class<?> cls = Class.forName(className);
                     Field fld = cls.getField(fieldName);
                     elt = fld.get(null);
                 } catch (Exception e) {
@@ -137,25 +136,25 @@ public class RenderingHintsState extends SerializableStateImpl {
     }
 
     /** Returns a Vector of keys which should not be serialized or null. */
-    private static synchronized Vector getSuppressedKeys() {
-        Vector suppressedKeys = null;
+    private static synchronized Vector<Object> getSuppressedKeys() {
+        Vector<Object> suppressedKeys = null;
 
         if (SUPPRESSED_KEYS != null) {
             // Initialize the Vector to the SoftReference's referent or null.
-            suppressedKeys = suppressedKeyReference != null ? (Vector) suppressedKeyReference.get() : null;
+            suppressedKeys = suppressedKeyReference != null ? suppressedKeyReference.get() : null;
 
             if (suppressedKeys == null) {
                 // Cache the number of suppressed keys.
                 int numSuppressedKeys = SUPPRESSED_KEYS.length;
 
                 // Load the Vector with the suppressed key objects.
-                suppressedKeys = new Vector(numSuppressedKeys);
+                suppressedKeys = new Vector<>(numSuppressedKeys);
                 for (int i = 0; i < numSuppressedKeys; i++) {
                     suppressedKeys.add(SUPPRESSED_KEYS[i]);
                 }
 
                 // Cache the Vector of suppressed keys.
-                suppressedKeyReference = new SoftReference(suppressedKeys);
+                suppressedKeyReference = new SoftReference<>(suppressedKeys);
             }
         }
 
@@ -163,17 +162,17 @@ public class RenderingHintsState extends SerializableStateImpl {
     }
 
     /** Returns a Hashtable wherein the keys are instances of RenderingHints.Key and the values are HintElements. */
-    static synchronized Hashtable getHintTable() {
+    static synchronized Hashtable<Object, HintElement> getHintTable() {
         // Initialize the table to the SoftReference's referent or null.
-        Hashtable table = hintTableReference != null ? (Hashtable) hintTableReference.get() : null;
+        Hashtable<Object, HintElement> table = hintTableReference != null ? hintTableReference.get() : null;
 
         if (table == null) {
             // Allocate a table for the field values.
-            table = new Hashtable();
+            table = new Hashtable<>();
 
             for (int i = 0; i < KEY_CLASSES.length; i++) {
                 // Cache the class.
-                Class cls = KEY_CLASSES[i];
+                Class<?> cls = KEY_CLASSES[i];
 
                 // Retrieve the fields for this class.
                 Field[] fields = cls.getFields();
@@ -195,7 +194,7 @@ public class RenderingHintsState extends SerializableStateImpl {
             }
 
             // Cache the table.
-            hintTableReference = new SoftReference(table);
+            hintTableReference = new SoftReference<>(table);
         }
 
         return table;
@@ -214,29 +213,23 @@ public class RenderingHintsState extends SerializableStateImpl {
         RenderingHints hints = (RenderingHints) theObject;
 
         // Create an empty Hashtable.
-        Hashtable table = new Hashtable();
+        Hashtable<Object, HintElement> table = new Hashtable<>();
 
         // If there are hints, add them to the table.
         if (hints != null && !hints.isEmpty()) {
             // Get a view of the hints' keys.
-            Set keySet = hints.keySet();
+            Set<Object> keySet = hints.keySet();
 
             // Proceed if the key set is non-empty.
             if (!keySet.isEmpty()) {
-                // Get an iterator for the key set.
-                Iterator keyIterator = keySet.iterator();
-
                 // Get the cached hint table.
-                Hashtable hintTable = getHintTable();
+                Hashtable<Object, HintElement> hintTable = getHintTable();
 
                 // Get the suppressed key Vector.
-                Vector suppressedKeys = getSuppressedKeys();
+                Vector<Object> suppressedKeys = getSuppressedKeys();
 
                 // Loop over the keys.
-                while (keyIterator.hasNext()) {
-                    // Get the next key.
-                    Object key = keyIterator.next();
-
+                for (Object key : keySet) {
                     // Skip this element if the key is suppressed.
                     if (suppressedKeys != null && suppressedKeys.indexOf(key) != -1) {
                         continue;
@@ -263,7 +256,7 @@ public class RenderingHintsState extends SerializableStateImpl {
                         // The value is not serializable so try to get a
                         // HintElement from the table in case the value is
                         // a public static field in one of the KEY_CLASSES.
-                        valueElement = (HintElement) hintTable.get(value);
+                        valueElement = hintTable.get(value);
                     }
 
                     // If the value element is valid add it and its key.
@@ -281,7 +274,7 @@ public class RenderingHintsState extends SerializableStateImpl {
     /** Deserialize the RenderingHintsState. */
     private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
         // Read serialized form from the stream.
-        Hashtable table = (Hashtable) in.readObject();
+        Hashtable<?, ?> table = (Hashtable<?, ?>) in.readObject();
 
         // Create an empty RenderingHints object.
         RenderingHints hints = new RenderingHints(null);
@@ -296,7 +289,7 @@ public class RenderingHintsState extends SerializableStateImpl {
         // -- Restore the transient RenderingHints object. --
 
         // Get an enumeration of the table keys.
-        Enumeration keys = table.keys();
+        Enumeration<?> keys = table.keys();
 
         // Loop over the table keys.
         while (keys.hasMoreElements()) {

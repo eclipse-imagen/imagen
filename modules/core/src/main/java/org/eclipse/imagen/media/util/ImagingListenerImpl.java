@@ -32,7 +32,7 @@ import org.eclipse.imagen.util.ImagingListener;
  * @see ImagingListener
  */
 public class ImagingListenerImpl implements ImagingListener {
-    private static SoftReference reference = new SoftReference(null);
+    private static SoftReference<ImagingListenerImpl> reference = new SoftReference<>(null);
 
     /**
      * Retrieves the unique instance of this class the construction of which is deferred until the first invocation of
@@ -44,7 +44,7 @@ public class ImagingListenerImpl implements ImagingListener {
             ImagingListenerImpl listener;
             if (referent == null) {
                 // First invocation or SoftReference has been cleared.
-                reference = new SoftReference(listener = new ImagingListenerImpl());
+                reference = new SoftReference<>(listener = new ImagingListenerImpl());
             } else {
                 // SoftReference has not been cleared.
                 listener = (ImagingListenerImpl) referent;
