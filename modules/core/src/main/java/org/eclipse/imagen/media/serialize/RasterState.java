@@ -38,7 +38,7 @@ public class RasterState extends SerializableStateImpl {
 
     /** The supported classes */
     public static Class[] getSupportedClasses() {
-        return new Class[] {Raster.class, WritableRaster.class};
+        return new Class<?>[] {Raster.class, WritableRaster.class};
     }
 
     /** Support subclasses as Raster is a factory class. */

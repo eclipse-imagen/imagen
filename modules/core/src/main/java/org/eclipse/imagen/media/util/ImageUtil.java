@@ -1255,7 +1255,7 @@ public final class ImageUtil {
                 Method cmMethod = (Method) config.get(ImageN.KEY_DEFAULT_COLOR_MODEL_METHOD);
 
                 // Check method compatibility.
-                Class[] paramTypes = cmMethod.getParameterTypes();
+                Class<?>[] paramTypes = cmMethod.getParameterTypes();
                 if ((cmMethod.getModifiers() & Modifier.STATIC) != Modifier.STATIC) {
                     // Method must be static.
                     throw new RuntimeException("Default ColorModel method is non-static.");
@@ -1322,7 +1322,7 @@ public final class ImageUtil {
      * is returned as the unique ID.
      */
     public static Object generateID(Object owner) {
-        Class c = owner.getClass();
+        Class<?> c = owner.getClass();
         long counter = COUNTER.incrementAndGet();
 
         byte[] uid = new byte[32];

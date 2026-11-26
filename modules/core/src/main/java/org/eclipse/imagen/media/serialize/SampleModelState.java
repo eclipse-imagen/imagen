@@ -56,7 +56,7 @@ public class SampleModelState extends SerializableStateImpl {
     private static final int TYPE_COMPONENT = 6;
 
     public static Class[] getSupportedClasses() {
-        return new Class[] {
+        return new Class<?>[] {
             BandedSampleModel.class,
             PixelInterleavedSampleModel.class,
             ComponentSampleModel.class,

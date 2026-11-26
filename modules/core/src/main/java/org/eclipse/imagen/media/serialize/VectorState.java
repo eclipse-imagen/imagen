@@ -21,7 +21,6 @@ import java.awt.RenderingHints;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.util.Iterator;
 import java.util.Vector;
 
 /**
@@ -33,7 +32,7 @@ import java.util.Vector;
 public class VectorState extends SerializableStateImpl {
     /** Returns the classes supported by this SerializableState. */
     public static Class[] getSupportedClasses() {
-        return new Class[] {Vector.class};
+        return new Class<?>[] {Vector.class};
     }
 
     /**
@@ -50,13 +49,11 @@ public class VectorState extends SerializableStateImpl {
     /** Serialize the VectorState. */
     private void writeObject(ObjectOutputStream out) throws IOException {
         // -- Create a serializable form of the Vector object. --
-        Vector vector = (Vector) theObject;
-        Vector serializableVector = new Vector();
-        Iterator iterator = vector.iterator();
+        Vector<?> vector = (Vector<?>) theObject;
+        Vector<Object> serializableVector = new Vector<>();
 
         // If there are hints, add them to the vector.
-        while (iterator.hasNext()) {
-            Object object = iterator.next();
+        for (Object object : vector) {
             Object serializableObject = getSerializableForm(object);
             serializableVector.add(serializableObject);
         }
@@ -68,10 +65,10 @@ public class VectorState extends SerializableStateImpl {
     /** Deserialize the VectorState. */
     private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
         // Read serialized form from the stream.
-        Vector serializableVector = (Vector) in.readObject();
+        Vector<?> serializableVector = (Vector<?>) in.readObject();
 
         // Create an empty Vector object.
-        Vector vector = new Vector();
+        Vector<Object> vector = new Vector<>();
         theObject = vector;
 
         // If the vector is empty just return.
@@ -79,13 +76,8 @@ public class VectorState extends SerializableStateImpl {
             return;
         }
 
-        // Get an enumeration of the vector keys.
-        Iterator iterator = serializableVector.iterator();
-
         // Loop over the vector keys.
-        while (iterator.hasNext()) {
-            // Get the next key element.
-            Object serializableObject = iterator.next();
+        for (Object serializableObject : serializableVector) {
             Object object = getDeserializedFrom(serializableObject);
 
             // Add an entry to the vector.

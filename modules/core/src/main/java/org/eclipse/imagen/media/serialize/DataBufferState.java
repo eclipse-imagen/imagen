@@ -40,7 +40,7 @@ public class DataBufferState extends SerializableStateImpl {
     private transient DataBuffer dataBuffer;
 
     public static Class[] getSupportedClasses() {
-        return new Class[] {
+        return new Class<?>[] {
             DataBufferByte.class,
             DataBufferShort.class,
             DataBufferUShort.class,
