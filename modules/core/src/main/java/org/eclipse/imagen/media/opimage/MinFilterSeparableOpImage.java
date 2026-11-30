@@ -39,7 +39,7 @@ final class MinFilterSeparableOpImage extends MinFilterOpImage {
      * @param maskSize the mask size.
      */
     public MinFilterSeparableOpImage(
-            RenderedImage source, BorderExtender extender, Map config, ImageLayout layout, int maskSize) {
+            RenderedImage source, BorderExtender extender, Map<?, ?> config, ImageLayout layout, int maskSize) {
         super(source, extender, config, layout, MinFilterDescriptor.MIN_MASK_SQUARE, maskSize);
     }
 

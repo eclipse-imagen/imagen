@@ -51,7 +51,7 @@ abstract class MaxFilterOpImage extends AreaOpImage {
     public MaxFilterOpImage(
             RenderedImage source,
             BorderExtender extender,
-            Map config,
+            Map<?, ?> config,
             ImageLayout layout,
             MaxFilterShape maskType,
             int maskSize) {

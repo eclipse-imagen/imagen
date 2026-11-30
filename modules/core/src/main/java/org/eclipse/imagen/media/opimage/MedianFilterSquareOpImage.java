@@ -39,7 +39,7 @@ final class MedianFilterSquareOpImage extends MedianFilterOpImage {
      * @param maskSize the mask size.
      */
     public MedianFilterSquareOpImage(
-            RenderedImage source, BorderExtender extender, Map config, ImageLayout layout, int maskSize) {
+            RenderedImage source, BorderExtender extender, Map<?, ?> config, ImageLayout layout, int maskSize) {
         super(source, extender, config, layout, MedianFilterDescriptor.MEDIAN_MASK_SQUARE, maskSize);
     }
 

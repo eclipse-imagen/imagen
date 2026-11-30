@@ -224,7 +224,7 @@ public abstract class OpImage extends PlanarImage {
      * <p>If the <code>layout</code> parameter is <code>null</code> and there is at least one source available, a new
      * layout is created from the first source and returned directly.
      */
-    private static ImageLayout layoutHelper(ImageLayout layout, Vector sources, Map config) {
+    private static ImageLayout layoutHelper(ImageLayout layout, Vector<?> sources, Map<?, ?> config) {
         // Initialize to a reference to the layout passed in.
         ImageLayout il = layout;
 
@@ -515,7 +515,7 @@ public abstract class OpImage extends PlanarImage {
      * @exception IllegalArgumentException if <code>sampleModel</code> is <code>null</code>.
      */
     private static boolean setColorModelFromFactory(
-            SampleModel sampleModel, Vector sources, Map config, ImageLayout layout) {
+            SampleModel sampleModel, Vector<?> sources, Map<?, ?> config, ImageLayout layout) {
         boolean isColorModelSet = false;
 
         if (config != null && config.containsKey(ImageN.KEY_COLOR_MODEL_FACTORY)) {
@@ -733,7 +733,7 @@ public abstract class OpImage extends PlanarImage {
         if (image == null) {
             throw new IllegalArgumentException("The supplied RenderedImage source parameter(s) may not be null.");
         }
-        Vector v = new Vector(1);
+        Vector<RenderedImage> v = new Vector<>(1);
         v.addElement(image);
         return v;
     }
@@ -750,7 +750,7 @@ public abstract class OpImage extends PlanarImage {
         if (image1 == null || image2 == null) {
             throw new IllegalArgumentException("The supplied RenderedImage source parameter(s) may not be null.");
         }
-        Vector v = new Vector(2);
+        Vector<RenderedImage> v = new Vector<>(2);
         v.addElement(image1);
         v.addElement(image2);
         return v;
@@ -770,7 +770,7 @@ public abstract class OpImage extends PlanarImage {
         if (image1 == null || image2 == null || image3 == null) {
             throw new IllegalArgumentException("The supplied RenderedImage source parameter(s) may not be null.");
         }
-        Vector v = new Vector(3);
+        Vector<RenderedImage> v = new Vector<>(3);
         v.addElement(image1);
         v.addElement(image2);
         v.addElement(image3);
@@ -790,7 +790,7 @@ public abstract class OpImage extends PlanarImage {
      * @throws IllegalArgumentException If <code>checkElements</code> is <code>true</code>, <code>sources</code> is non-
      *     <code>null</code> and any object in <code>sources</code> is <code>null</code>.
      */
-    static Vector checkSourceVector(Vector sources, boolean checkElements) {
+    static Vector<?> checkSourceVector(Vector<?> sources, boolean checkElements) {
         // Check for null source Vector.
         if (sources == null) {
             throw new IllegalArgumentException("The supplied source Vector must not be null.");

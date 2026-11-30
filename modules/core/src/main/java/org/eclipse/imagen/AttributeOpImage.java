@@ -70,12 +70,12 @@ public abstract class AttributeOpImage extends OpImage {
      * @param img the image to wrap
      * @return a new {@code Vector} containing the image
      */
-    private static Vector wrapSource(RenderedImage img) {
+    private static Vector<RenderedImage> wrapSource(RenderedImage img) {
         if (img == null) {
             throw new IllegalArgumentException("Source image must not be null");
         }
 
-        Vector<RenderedImage> v = new Vector<RenderedImage>();
+        Vector<RenderedImage> v = new Vector<>();
         v.add(img);
         return v;
     }

@@ -98,10 +98,10 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
     private String[] paramNames;
 
     /** The Class types of the parameters. */
-    private Class[] paramClasses;
+    private Class<?>[] paramClasses;
 
     /** The Class types of the sources. */
-    private Class[] sourceClasses;
+    private Class<?>[] sourceClasses;
 
     private static String getDefaultMode(OperationDescriptor odesc) {
 
@@ -174,7 +174,7 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
 
         Object[] defaults = pld.getParamDefaults();
 
-        parameters = new Vector(numParameters);
+        parameters = new Vector<>(numParameters);
 
         for (int i = 0; i < numParameters; i++) {
             parameters.addElement(defaults[i]);

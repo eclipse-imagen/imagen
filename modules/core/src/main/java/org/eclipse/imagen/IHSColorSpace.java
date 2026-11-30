@@ -132,15 +132,15 @@ public final class IHSColorSpace extends ColorSpaceImageN {
 
     private static final double BYTESCALE = 127.5 / Math.PI;
 
-    private static SoftReference reference = new SoftReference(null);
+    private static SoftReference<IHSColorSpace> reference = new SoftReference<>(null);
 
     /* tables and their softrefrences */
     private static byte[] acosTable = null;
     private static double[] sqrtTable = null;
     private static double[] tanTable = null;
-    private static SoftReference acosSoftRef;
-    private static SoftReference sqrtSoftRef;
-    private static SoftReference tanSoftRef;
+    private static SoftReference<byte[]> acosSoftRef;
+    private static SoftReference<double[]> sqrtSoftRef;
+    private static SoftReference<double[]> tanSoftRef;
 
     /**
      * Retrieves the unique instance of this class the construction of which is deferred until the first invocation of
@@ -152,7 +152,7 @@ public final class IHSColorSpace extends ColorSpaceImageN {
             IHSColorSpace cs;
             if (referent == null) {
                 // First invocation or SoftReference has been cleared.
-                reference = new SoftReference(cs = new IHSColorSpace());
+                reference = new SoftReference<>(cs = new IHSColorSpace());
             } else {
                 // SoftReference has not been cleared.
                 cs = (IHSColorSpace) referent;
@@ -175,7 +175,7 @@ public final class IHSColorSpace extends ColorSpaceImageN {
 
         if ((acosSoftRef == null) || (acosSoftRef.get() == null)) {
             acosTable = new byte[1001];
-            acosSoftRef = new SoftReference(acosTable);
+            acosSoftRef = new SoftReference<>(acosTable);
 
             for (int i = 0; i <= 1000; i++) acosTable[i] = (byte) (BYTESCALE * Math.acos((i - 500) * 0.002) + 0.5);
         }
@@ -185,7 +185,7 @@ public final class IHSColorSpace extends ColorSpaceImageN {
     private synchronized void generateSqrtTable() {
         if ((sqrtSoftRef == null) || (sqrtSoftRef.get() == null)) {
             sqrtTable = new double[1001];
-            sqrtSoftRef = new SoftReference(sqrtTable);
+            sqrtSoftRef = new SoftReference<>(sqrtTable);
 
             for (int i = 0; i <= 1000; i++) sqrtTable[i] = Math.sqrt(i / 1000.0);
         }
@@ -195,7 +195,7 @@ public final class IHSColorSpace extends ColorSpaceImageN {
     private synchronized void generateTanTable() {
         if ((tanSoftRef == null) || (tanSoftRef.get() == null)) {
             tanTable = new double[256];
-            tanSoftRef = new SoftReference(tanTable);
+            tanSoftRef = new SoftReference<>(tanTable);
 
             for (int i = 0; i < 256; i++) tanTable[i] = Math.tan(i * PI2 / 255.0);
         }

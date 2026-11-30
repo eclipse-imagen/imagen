@@ -749,7 +749,7 @@ public class ImageLayout extends Object implements Cloneable, Serializable {
             if (!(object instanceof SerializableState)) sampleModel = null;
 
             SerializableState ss = (SerializableState) object;
-            Class c = ss.getObjectClass();
+            Class<?> c = ss.getObjectClass();
             if (SampleModel.class.isAssignableFrom(c)) sampleModel = (SampleModel) ss.getObject();
             else sampleModel = null;
         }
@@ -760,7 +760,7 @@ public class ImageLayout extends Object implements Cloneable, Serializable {
             if (!(object instanceof SerializableState)) colorModel = null;
 
             SerializableState ss = (SerializableState) object;
-            Class c = ss.getObjectClass();
+            Class<?> c = ss.getObjectClass();
             if (ColorModel.class.isAssignableFrom(c)) colorModel = (ColorModel) ss.getObject();
             else colorModel = null;
         }

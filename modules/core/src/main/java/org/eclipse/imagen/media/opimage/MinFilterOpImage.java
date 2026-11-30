@@ -51,7 +51,7 @@ abstract class MinFilterOpImage extends AreaOpImage {
     public MinFilterOpImage(
             RenderedImage source,
             BorderExtender extender,
-            Map config,
+            Map<?, ?> config,
             ImageLayout layout,
             MinFilterShape maskType,
             int maskSize) {

@@ -123,7 +123,8 @@ public class RenderableDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {RenderedOp.class, Integer.class, Float.class, Float.class, Float.class
+    private static final Class<?>[] paramClasses = {
+        RenderedOp.class, Integer.class, Float.class, Float.class, Float.class
     };
 
     /** The parameter name list for this operation. */
@@ -139,7 +140,7 @@ public class RenderableDescriptor extends OperationDescriptorImpl {
         super(
                 resources,
                 null, // rendered mode not supported -> null
-                new Class[] {RenderedImage.class}, // renderable mode
+                new Class<?>[] {RenderedImage.class}, // renderable mode
                 paramClasses,
                 paramNames,
                 paramDefaults);

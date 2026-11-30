@@ -87,8 +87,8 @@ public class RenderedImageList extends CollectionImage implements List, Rendered
             throw new IllegalArgumentException("The list must not be empty.");
         }
 
-        Iterator iter = renderedImageList.iterator();
-        imageCollection = new Vector();
+        Iterator<?> iter = renderedImageList.iterator();
+        imageCollection = new Vector<>();
 
         while (iter.hasNext()) {
             Object item = iter.next();
@@ -104,8 +104,8 @@ public class RenderedImageList extends CollectionImage implements List, Rendered
     /// --- RenderedImage methods. ---
 
     /** Returns the image <code>Collection</code> as a <code>List</code>. */
-    private List getList() {
-        return (List) imageCollection;
+    private List<?> getList() {
+        return (List<?>) imageCollection;
     }
 
     /**
@@ -339,15 +339,15 @@ public class RenderedImageList extends CollectionImage implements List, Rendered
         }
 
         // Only allow RenderedImages
-        Vector temp = null;
-        Iterator iter = c.iterator();
+        Vector<Object> temp = null;
+        Iterator<?> iter = c.iterator();
 
         while (iter.hasNext()) {
             Object o = iter.next();
 
             if (o instanceof RenderedImage) {
                 if (temp == null) {
-                    temp = new Vector();
+                    temp = new Vector<>();
                 }
 
                 temp.add(o);
@@ -435,7 +435,7 @@ public class RenderedImageList extends CollectionImage implements List, Rendered
      * @return <code>true</code> if this <code>List</code> changed as a result of the call.
      */
     public boolean addAll(Collection c) {
-        Iterator iter = c.iterator();
+        Iterator<?> iter = c.iterator();
         boolean status = false;
 
         while (iter.hasNext()) {

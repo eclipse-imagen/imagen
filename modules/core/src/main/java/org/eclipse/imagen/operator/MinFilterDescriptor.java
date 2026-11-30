@@ -154,7 +154,7 @@ public class MinFilterDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {MinFilterShape.class, java.lang.Integer.class};
+    private static final Class<?>[] paramClasses = {MinFilterShape.class, java.lang.Integer.class};
 
     /** The parameter name list for this operation. */
     private static final String[] paramNames = {"maskShape", "maskSize"};
