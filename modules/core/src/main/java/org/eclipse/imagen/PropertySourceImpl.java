@@ -65,9 +65,9 @@ public class PropertySourceImpl implements PropertySource, Serializable {
 
     /** Constructs a <code>PropertySourceImpl</code> instance with no properties set. */
     protected PropertySourceImpl() {
-        properties = new Hashtable();
-        propertySources = new Hashtable();
-        cachedPropertyNames = Collections.synchronizedSet(new HashSet());
+        properties = new Hashtable<>();
+        propertySources = new Hashtable<>();
+        cachedPropertyNames = Collections.synchronizedSet(new HashSet<>());
     }
 
     /**
@@ -97,7 +97,7 @@ public class PropertySourceImpl implements PropertySource, Serializable {
         }
 
         if (propertyMap != null) {
-            Iterator keys = propertyMap.keySet().iterator();
+            Iterator<?> keys = propertyMap.keySet().iterator();
             while (keys.hasNext()) {
                 Object key = keys.next();
                 if (key instanceof String) {
@@ -140,7 +140,7 @@ public class PropertySourceImpl implements PropertySource, Serializable {
             // Copy names to an array.
             int length = propertyNames.size();
             String[] names = new String[length];
-            Iterator elements = propertyNames.iterator();
+            Iterator<?> elements = propertyNames.iterator();
             int index = 0;
             while (elements.hasNext() && index < length) { // redundant test
                 names[index++] = ((CaselessStringKey) elements.next()).getName();
@@ -180,7 +180,7 @@ public class PropertySourceImpl implements PropertySource, Serializable {
             throw new IllegalArgumentException("The input argument(s) may not be null.");
         }
         synchronized (properties) {
-            Class propertyClass = null;
+            Class<?> propertyClass = null;
             Object value = properties.get(new CaselessStringKey(propertyName));
             if (value != null) {
                 propertyClass = value.getClass();
@@ -262,12 +262,12 @@ public class PropertySourceImpl implements PropertySource, Serializable {
         }
 
         synchronized (properties) {
-            Hashtable props = null;
+            Hashtable<String, Object> props = null;
 
             String[] propertyNames = getPropertyNames();
             if (propertyNames != null) {
                 int length = propertyNames.length;
-                props = new Hashtable(properties.size());
+                props = new Hashtable<>(properties.size());
                 for (int i = 0; i < length; i++) {
                     String name = propertyNames[i];
                     Object value = getProperty(name);
@@ -280,12 +280,12 @@ public class PropertySourceImpl implements PropertySource, Serializable {
     }
 
     /** Serialize a <code>Map</code> which contains serializable keys. */
-    private static void writeMap(ObjectOutputStream out, Map map) throws IOException {
+    private static void writeMap(ObjectOutputStream out, Map<?, ?> map) throws IOException {
         // Create an empty Hashtable.
-        Hashtable table = new Hashtable();
+        Hashtable<Object, Object> table = new Hashtable<>();
 
         // Copy serializable properties to local table.
-        Iterator keys = map.keySet().iterator();
+        Iterator<?> keys = map.keySet().iterator();
         while (keys.hasNext()) {
             Object key = keys.next();
             Object value = map.get(key);
@@ -322,8 +322,8 @@ public class PropertySourceImpl implements PropertySource, Serializable {
 
         // Clean up cached names list: delete names not in deserialized
         // name-value map.
-        Iterator names = cachedPropertyNames.iterator();
-        Set propertyNames = properties.keySet();
+        Iterator<?> names = cachedPropertyNames.iterator();
+        Set<?> propertyNames = properties.keySet();
         while (names.hasNext()) {
             if (!propertyNames.contains(names.next())) {
                 names.remove(); // remove name from cachedPropertyNames.

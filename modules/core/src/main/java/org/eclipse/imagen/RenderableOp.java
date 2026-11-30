@@ -339,12 +339,12 @@ public class RenderableOp implements RenderableImage, OperationNode, WritablePro
 
     /* ----- RenderableImage methods (except properties). ----- */
 
-    private Vector getRenderableSources() {
-        Vector sources = null;
+    private Vector<Object> getRenderableSources() {
+        Vector<Object> sources = null;
 
         int numSrcs = nodeSupport.getParameterBlock().getNumSources();
         if (numSrcs > 0) {
-            sources = new Vector();
+            sources = new Vector<>();
             for (int i = 0; i < numSrcs; i++) {
                 Object o = nodeSupport.getParameterBlock().getSource(i);
                 if (o instanceof RenderableImage) {
@@ -548,7 +548,7 @@ public class RenderableOp implements RenderableImage, OperationNode, WritablePro
         Vector nodeParams = ImageUtil.evaluateParameters(nodePB.getParameters());
         ParameterBlock renderedPB =
                 new ParameterBlock((Vector) nodePB.getSources().clone(), nodeParams);
-        Vector sources = getRenderableSources();
+        Vector<Object> sources = getRenderableSources();
 
         try {
             // This assumes that if there is no renderable source, that there
@@ -569,7 +569,7 @@ public class RenderableOp implements RenderableImage, OperationNode, WritablePro
             }
 
             if (sources != null) {
-                Vector renderedSources = new Vector();
+                Vector<Object> renderedSources = new Vector<>();
                 for (int i = 0; i < sources.size(); i++) {
                     RenderContext rcOut = crif.mapRenderContext(i, rcIn, renderedPB, this);
                     RenderableImage src = (RenderableImage) sources.elementAt(i);
@@ -602,10 +602,10 @@ public class RenderableOp implements RenderableImage, OperationNode, WritablePro
                     WritablePropertySource wps = (WritablePropertySource) rendering;
 
                     // Save the names of rendered properties.
-                    HashSet wpsNameSet = null;
+                    HashSet<CaselessStringKey> wpsNameSet = null;
                     String[] wpsNames = wps.getPropertyNames();
                     if (wpsNames != null) {
-                        wpsNameSet = new HashSet();
+                        wpsNameSet = new HashSet<>();
                         for (int j = 0; j < wpsNames.length; j++) {
                             wpsNameSet.add(new CaselessStringKey(wpsNames[j]));
                         }
@@ -816,7 +816,7 @@ public class RenderableOp implements RenderableImage, OperationNode, WritablePro
      * @param index the index of the source.
      */
     public Object getSource(int index) {
-        Vector sources = nodeSupport.getParameterBlock().getSources();
+        Vector<Object> sources = nodeSupport.getParameterBlock().getSources();
         return sources.elementAt(index);
     }
 

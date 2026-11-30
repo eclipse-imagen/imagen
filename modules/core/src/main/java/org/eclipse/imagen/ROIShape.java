@@ -101,7 +101,7 @@ public class ROIShape extends ROI {
      * @param poly The <code>Polygon</code> to examine.
      * @return The <code>LinkedList</code> of run length <code>Rectangle</code>s.
      */
-    private LinkedList polygonToRunLengthList(Rectangle clip, Polygon poly) {
+    private LinkedList<Rectangle> polygonToRunLengthList(Rectangle clip, Polygon poly) {
         PolyShape ps = new PolyShape(poly, clip);
         return ps.getAsRectList();
     }
@@ -115,7 +115,7 @@ public class ROIShape extends ROI {
      *     null.
      * @return An integer array representing a bit mask.
      */
-    private static int[][] rectangleListToBitmask(LinkedList rectangleList, Rectangle clip, int[][] mask) {
+    private static int[][] rectangleListToBitmask(LinkedList<?> rectangleList, Rectangle clip, int[][] mask) {
         int bitField = 0x80000000;
 
         // Determine the minimum required width of the bitmask in integers.
@@ -129,7 +129,7 @@ public class ROIShape extends ROI {
         }
 
         // Iterate over the list of Rectangles.
-        ListIterator rectangleIter = rectangleList.listIterator(0);
+        ListIterator<?> rectangleIter = rectangleList.listIterator(0);
         while (rectangleIter.hasNext()) {
             // Only set bits corresponding to pixels in the clip Rectangle.
             Rectangle rect;
@@ -228,7 +228,7 @@ public class ROIShape extends ROI {
         }
 
         /** Inner class representing a polygon edge. */
-        private class PolyEdge implements Comparator {
+        private class PolyEdge implements Comparator<Object> {
             /** X coordinate of intersection of edge with current scanline. */
             public double x;
 
@@ -283,11 +283,11 @@ public class ROIShape extends ROI {
          * @return A <code>LinkedList</code> of <code>Rectangle</code>s representing the scan conversion of the <code>
          *     PolyShape</code>.
          */
-        public LinkedList getAsRectList() {
-            LinkedList rectList = new LinkedList();
+        public LinkedList<Rectangle> getAsRectList() {
+            LinkedList<Rectangle> rectList = new LinkedList<>();
 
             if (insidePolygon) {
-                rectList.addLast((Object) poly.getBounds());
+                rectList.addLast(poly.getBounds());
             } else {
                 // Classify the polygon as one of the pre-defined types.
                 classifyPolygon();
@@ -433,10 +433,10 @@ public class ROIShape extends ROI {
          * @return A <code>LinkedList</code> of <code>Rectangle</code>s representing the scan conversion of the convex
          *     polygon.
          */
-        private LinkedList scanConvex(LinkedList rectList) {
+        private LinkedList<Rectangle> scanConvex(LinkedList<Rectangle> rectList) {
 
             if (rectList == null) {
-                rectList = new LinkedList();
+                rectList = new LinkedList<>();
             }
 
             // Find the index of the top vertex.
@@ -508,7 +508,7 @@ public class ROIShape extends ROI {
                             rect = scanSegment(y, rightX[0], leftX[0]);
                         }
                         if (rect != null) {
-                            rectList.addLast((Object) rect);
+                            rectList.addLast(rect);
                         }
                     }
                     y++;
@@ -566,17 +566,17 @@ public class ROIShape extends ROI {
          * @return A <code>LinkedList</code> of <code>Rectangle</code>s representing the scan conversion of the concave
          *     polygon.
          */
-        private LinkedList scanConcave(LinkedList rectList) {
+        private LinkedList<Rectangle> scanConcave(LinkedList<Rectangle> rectList) {
 
             if (rectList == null) {
-                rectList = new LinkedList();
+                rectList = new LinkedList<>();
             }
 
             int numVertices = poly.npoints;
             if (numVertices <= 0) return null;
 
             // Create y-sorted Vector of indices into vertex arrays.
-            Vector indVector = new Vector();
+            Vector<Integer> indVector = new Vector<>();
             indVector.add(new Integer(0));
             for (int count = 1; count < numVertices; count++) {
                 // Search entire array until
@@ -588,14 +588,14 @@ public class ROIShape extends ROI {
                     if (value <= poly.ypoints[elt]) break;
                     index++;
                 }
-                indVector.insertElementAt((Object) new Integer(count), index);
+                indVector.insertElementAt(new Integer(count), index);
             }
 
             // Convert the Vector of indices to an array of same.
             int[] ind = vectorToIntArray(indVector);
 
             // Create a Vector of active edges.
-            Vector activeEdges = new Vector(numVertices);
+            Vector<PolyEdge> activeEdges = new Vector<>(numVertices);
 
             // Initialize the range of lines to examine.
             int y0 = Math.max((int) clip.getMinY(), (int) Math.ceil(poly.ypoints[ind[0]] - 0.5F));
@@ -654,14 +654,14 @@ public class ROIShape extends ROI {
                     // Create run length Rectangle.
                     if (xl <= xr) {
                         Rectangle r = new Rectangle(xl, y, xr - xl + 1, 1);
-                        rectList.addLast((Object) r);
+                        rectList.addLast(r);
                     }
 
                     // Increment edge coordinates.
                     edge1.x += edge1.dx;
-                    activeEdges.setElementAt((Object) edge1, k);
+                    activeEdges.setElementAt(edge1, k);
                     edge2.x += edge2.dx;
-                    activeEdges.setElementAt((Object) edge2, k + 1);
+                    activeEdges.setElementAt(edge2, k + 1);
                 }
             }
 
@@ -674,7 +674,7 @@ public class ROIShape extends ROI {
          * @param edges The <code>Vector</code> of <code>PolyEdge</code>s.
          * @param i The number of the edge to be deleted.
          */
-        private void deleteEdge(Vector edges, int i) {
+        private void deleteEdge(Vector<PolyEdge> edges, int i) {
             int numActive = edges.size();
             int j;
             for (j = 0; j < numActive; j++) {
@@ -693,7 +693,7 @@ public class ROIShape extends ROI {
          * @param i The number of the edge to be appended.
          * @param y The y coordinate of the current scanline.
          */
-        private void appendEdge(Vector edges, int i, int y) {
+        private void appendEdge(Vector<PolyEdge> edges, int i, int y) {
             int j = (i + 1) % poly.npoints;
             int ip;
             int iq;
@@ -725,7 +725,7 @@ public class ROIShape extends ROI {
          * @param vector A <code>Vector</code> of <code>Integer</code>s.
          * @return The array of <code>int</code>s.
          */
-        private int[] vectorToIntArray(Vector vector) {
+        private int[] vectorToIntArray(Vector<Integer> vector) {
             int size = vector.size();
             int[] array = new int[size];
             Object[] objects = vector.toArray();
@@ -1088,7 +1088,7 @@ public class ROIShape extends ROI {
      */
     public int[][] getAsBitmask(int x, int y, int width, int height, int[][] mask) {
         // Get the un-merged Rectangle list (run length Rectangles only).
-        LinkedList rectList = getAsRectangleList(x, y, width, height, false);
+        LinkedList<?> rectList = getAsRectangleList(x, y, width, height, false);
 
         if (rectList == null) {
             return null;
@@ -1171,9 +1171,9 @@ public class ROIShape extends ROI {
      */
     private void writeObject(ObjectOutputStream out) throws IOException {
         // Create a serializable form of the Shape.
-        LinkedList rectList = null;
+        LinkedList<?> rectList = null;
         if (theShape == null) {
-            rectList = new LinkedList(); // zero-size LinkedList
+            rectList = new LinkedList<>(); // zero-size LinkedList
         } else {
             Rectangle r = getBounds();
             rectList = getAsRectangleList(r.x, r.y, r.width, r.height);
@@ -1192,9 +1192,9 @@ public class ROIShape extends ROI {
     private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
 
         // Read serialized form from the stream.
-        LinkedList rectList = null;
+        LinkedList<?> rectList = null;
         in.defaultReadObject();
-        rectList = (LinkedList) in.readObject();
+        rectList = (LinkedList<?>) in.readObject();
 
         // Restore the transient Shape as an Area.
         Area a = new Area();

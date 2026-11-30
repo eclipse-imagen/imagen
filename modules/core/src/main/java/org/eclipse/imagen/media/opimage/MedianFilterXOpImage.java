@@ -38,7 +38,7 @@ final class MedianFilterXOpImage extends MedianFilterOpImage {
      * @param layout an ImageLayout optionally containing the tile grid layout, SampleModel, and ColorModel, or null.
      */
     public MedianFilterXOpImage(
-            RenderedImage source, BorderExtender extender, Map config, ImageLayout layout, int maskSize) {
+            RenderedImage source, BorderExtender extender, Map<?, ?> config, ImageLayout layout, int maskSize) {
         super(source, extender, config, layout, MedianFilterDescriptor.MEDIAN_MASK_PLUS, maskSize);
     }
 

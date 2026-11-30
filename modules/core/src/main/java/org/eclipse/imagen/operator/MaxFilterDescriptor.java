@@ -154,7 +154,7 @@ public class MaxFilterDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {MaxFilterShape.class, java.lang.Integer.class};
+    private static final Class<?>[] paramClasses = {MaxFilterShape.class, java.lang.Integer.class};
 
     /** The parameter name list for this operation. */
     private static final String[] paramNames = {"maskShape", "maskSize"};

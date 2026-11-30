@@ -107,9 +107,9 @@ public abstract class AreaOpImage extends OpImage {
         return layout;
     }
 
-    private static Map configHelper(Map configuration) {
+    private static Map<?, ?> configHelper(Map<?, ?> configuration) {
 
-        Map config;
+        Map<?, ?> config;
 
         if (configuration == null) {
             config = new RenderingHints(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL, Boolean.TRUE);
@@ -123,8 +123,8 @@ public abstract class AreaOpImage extends OpImage {
                 RenderingHints hints = new RenderingHints(null);
                 // This is effectively a clone of configuration
                 hints.putAll(configuration);
+                hints.put(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL, Boolean.TRUE);
                 config = hints;
-                config.put(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL, Boolean.TRUE);
             }
         }
 

@@ -193,10 +193,10 @@ public class CollectionOp extends CollectionImage implements OperationNode, Prop
     private transient RenderingHints oldHints;
 
     /** Node event names. */
-    private static Set nodeEventNames = null;
+    private static Set<String> nodeEventNames = null;
 
     static {
-        nodeEventNames = new HashSet();
+        nodeEventNames = new HashSet<>();
         nodeEventNames.add("operationname");
         nodeEventNames.add("operationregistry");
         nodeEventNames.add("parameterblock");
@@ -270,9 +270,9 @@ public class CollectionOp extends CollectionImage implements OperationNode, Prop
         addPropertyChangeListener("RenderingHints", this);
 
         // Add self as a sink of any CollectionImage or PlanarImage sources.
-        Vector nodeSources = pb.getSources();
+        Vector<Object> nodeSources = pb.getSources();
         if (nodeSources != null) {
-            Iterator it = nodeSources.iterator();
+            Iterator<Object> it = nodeSources.iterator();
             while (it.hasNext()) {
                 Object src = it.next();
                 if (src instanceof CollectionImage) {
@@ -438,9 +438,9 @@ public class CollectionOp extends CollectionImage implements OperationNode, Prop
      * @param pb The new <code>ParameterBlock</code> to be set; it may be <code>null</code>.
      */
     public synchronized void setParameterBlock(ParameterBlock pb) {
-        Vector nodeSources = nodeSupport.getParameterBlock().getSources();
+        Vector<Object> nodeSources = nodeSupport.getParameterBlock().getSources();
         if (nodeSources != null && nodeSources.size() > 0) {
-            Iterator it = nodeSources.iterator();
+            Iterator<Object> it = nodeSources.iterator();
             while (it.hasNext()) {
                 Object src = it.next();
                 if (src instanceof PlanarImage) {
@@ -452,10 +452,10 @@ public class CollectionOp extends CollectionImage implements OperationNode, Prop
         }
 
         if (pb != null) {
-            Vector newSources = pb.getSources();
+            Vector<Object> newSources = pb.getSources();
             ;
             if (newSources != null && newSources.size() > 0) {
-                Iterator it = newSources.iterator();
+                Iterator<Object> it = newSources.iterator();
                 while (it.hasNext()) {
                     Object src = it.next();
                     if (src instanceof PlanarImage) {
@@ -545,7 +545,7 @@ public class CollectionOp extends CollectionImage implements OperationNode, Prop
      *
      * @throws RuntimeException if the image factory charged with rendering the node is unable to create a rendering.
      */
-    private synchronized Collection createInstance(boolean isChainFrozen) {
+    private synchronized Collection<?> createInstance(boolean isChainFrozen) {
         // Get the PB evaluating any DeferredData objects in the process.
         ParameterBlock args = ImageUtil.evaluateParameters(nodeSupport.getParameterBlock());
 
@@ -573,7 +573,7 @@ public class CollectionOp extends CollectionImage implements OperationNode, Prop
             pb.addSource(src);
         }
 
-        Collection instance = null;
+        Collection<?> instance = null;
         if (isRenderable) {
             instance = RCIFRegistry.create(nodeSupport.getRegistry(), nodeSupport.getOperationName(), pb);
         } else {
@@ -630,28 +630,29 @@ public class CollectionOp extends CollectionImage implements OperationNode, Prop
      * Returns a new <code>Collection</code> with any <code>RenderableImage</code>s rendered using the supplied <code>
      * RenderContext</code>. This method is re-entrant and invokes itself if there is a nested <code>Collection</code>.
      */
-    private Collection renderCollection(Collection cIn, RenderContext rc) {
+    private Collection<Object> renderCollection(Collection<?> cIn, RenderContext rc) {
         if (cIn == null || rc == null) {
             throw new IllegalArgumentException(); // no message.
         }
 
-        Collection cOut;
+        Collection<Object> cOut;
         if (cIn instanceof SortedSet) {
-            Comparator comparator = ((SortedSet) cIn).comparator();
-            cOut = Collections.synchronizedSortedSet(new TreeSet(comparator));
+            @SuppressWarnings("unchecked")
+            Comparator<Object> comparator = (Comparator<Object>) ((SortedSet<?>) cIn).comparator();
+            cOut = Collections.synchronizedSortedSet(new TreeSet<>(comparator));
         } else if (cIn instanceof Set) {
-            cOut = Collections.synchronizedSet(new HashSet(cIn.size()));
+            cOut = Collections.synchronizedSet(new HashSet<>(cIn.size()));
         } else {
-            cOut = new Vector(cIn.size());
+            cOut = new Vector<>(cIn.size());
         }
 
-        Iterator it = cIn.iterator();
+        Iterator<?> it = cIn.iterator();
         while (it.hasNext()) {
             Object element = it.next();
             if (element instanceof RenderableImage) {
                 cOut.add(((RenderableImage) element).createRendering(rc));
             } else if (element instanceof Collection) {
-                cOut.add(renderCollection((Collection) element, rc));
+                cOut.add(renderCollection((Collection<?>) element, rc));
             } else {
                 cOut.add(element);
             }
@@ -684,7 +685,7 @@ public class CollectionOp extends CollectionImage implements OperationNode, Prop
 
         // Cache event and node sources.
         Object evtSrc = evt.getSource();
-        Vector nodeSources = nodeSupport.getParameterBlock().getSources();
+        Vector<Object> nodeSources = nodeSupport.getParameterBlock().getSources();
 
         // Get the name of the bean property and convert it to lower
         // case now for efficiency later.
@@ -699,7 +700,7 @@ public class CollectionOp extends CollectionImage implements OperationNode, Prop
                                 && nodeSources.contains(evtSrc)))) {
 
             // Save the previous rendering.
-            Collection theOldCollection = imageCollection;
+            Collection<?> theOldCollection = imageCollection;
 
             // Initialize the event flag.
             boolean fireEvent = false;
@@ -783,7 +784,7 @@ public class CollectionOp extends CollectionImage implements OperationNode, Prop
                         updateCollection = true;
                     } else if (propName.equals("sources")) {
                         // Replace source(s)
-                        Vector params = nodeSupport.getParameterBlock().getParameters();
+                        Vector<Object> params = nodeSupport.getParameterBlock().getParameters();
                         oldPB = new ParameterBlock((Vector) evt.getOldValue(), params);
                         newPB = new ParameterBlock((Vector) evt.getNewValue(), params);
                         updateCollection = true;
@@ -800,12 +801,12 @@ public class CollectionOp extends CollectionImage implements OperationNode, Prop
 
                         // Replace appropriate source.
                         int renderingIndex = nodeSources.indexOf(evt.getSource());
-                        Vector oldSources = (Vector) nodeSources.clone();
-                        Vector newSources = (Vector) nodeSources.clone();
+                        Vector<Object> oldSources = (Vector) nodeSources.clone();
+                        Vector<Object> newSources = (Vector) nodeSources.clone();
                         oldSources.set(renderingIndex, evt.getOldValue());
                         newSources.set(renderingIndex, evt.getNewValue());
 
-                        Vector params = nodeSupport.getParameterBlock().getParameters();
+                        Vector<Object> params = nodeSupport.getParameterBlock().getParameters();
 
                         oldPB = new ParameterBlock(oldSources, params);
                         newPB = new ParameterBlock(newSources, params);
@@ -849,9 +850,9 @@ public class CollectionOp extends CollectionImage implements OperationNode, Prop
                 eventManager.firePropertyChange(ccEvent);
 
                 // Fire to all PropertyChangeListener sinks.
-                Set sinks = getSinks();
+                Set<?> sinks = getSinks();
                 if (sinks != null) {
-                    Iterator it = sinks.iterator();
+                    Iterator<?> it = sinks.iterator();
                     while (it.hasNext()) {
                         Object sink = it.next();
                         if (sink instanceof PropertyChangeListener) {

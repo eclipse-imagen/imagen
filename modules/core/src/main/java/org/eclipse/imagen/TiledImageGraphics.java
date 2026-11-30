@@ -80,7 +80,7 @@ import org.eclipse.imagen.util.ImagingListener;
 class TiledImageGraphics extends Graphics2D {
 
     // Constants
-    private static final Class GRAPHICS2D_CLASS = Graphics2D.class;
+    private static final Class<?> GRAPHICS2D_CLASS = Graphics2D.class;
     private static final int PAINT_MODE = 1;
     private static final int XOR_MODE = 2;
 
@@ -302,7 +302,7 @@ class TiledImageGraphics extends Graphics2D {
      * @param argTypes An array of the <code>Classes</code> of the arguments of the specified operation.
      * @param args The arguments of the operation as an array of <code>Object</code>s.
      */
-    private boolean doGraphicsOp(int x, int y, int width, int height, String name, Class[] argTypes, Object[] args) {
+    private boolean doGraphicsOp(int x, int y, int width, int height, String name, Class<?>[] argTypes, Object[] args) {
         boolean returnValue = false;
 
         // Determine the Method object associated with the Graphics2D method
@@ -395,7 +395,7 @@ class TiledImageGraphics extends Graphics2D {
      * @param argTypes An array of the <code>Classes</code> of the arguments of the specified operation.
      * @param args The arguments of the operation as an array of <code>Object</code>s.
      */
-    private boolean doGraphicsOp(Shape s, String name, Class[] argTypes, Object[] args) {
+    private boolean doGraphicsOp(Shape s, String name, Class<?>[] argTypes, Object[] args) {
         Rectangle r = s.getBounds();
         return doGraphicsOp(r.x, r.y, r.width, r.height, name, argTypes, args);
     }
@@ -479,7 +479,7 @@ class TiledImageGraphics extends Graphics2D {
         doGraphicsOp(
                 rect,
                 "copyArea",
-                new Class[] {int.class, int.class, int.class, int.class, int.class, int.class},
+                new Class<?>[] {int.class, int.class, int.class, int.class, int.class, int.class},
                 new Object[] {
                     new Integer(x),
                     new Integer(y),
@@ -493,7 +493,7 @@ class TiledImageGraphics extends Graphics2D {
     public void drawLine(int x1, int y1, int x2, int y2) {
         Rectangle rect = getBoundingBox(new int[] {x1, x2}, new int[] {y1, y2}, 2);
 
-        doGraphicsOp(rect, "drawLine", new Class[] {int.class, int.class, int.class, int.class}, new Object[] {
+        doGraphicsOp(rect, "drawLine", new Class<?>[] {int.class, int.class, int.class, int.class}, new Object[] {
             new Integer(x1), new Integer(y1), new Integer(x2), new Integer(y2)
         });
     }
@@ -505,7 +505,7 @@ class TiledImageGraphics extends Graphics2D {
                 width,
                 height,
                 "fillRect",
-                new Class[] {int.class, int.class, int.class, int.class},
+                new Class<?>[] {int.class, int.class, int.class, int.class},
                 new Object[] {new Integer(x), new Integer(y), new Integer(width), new Integer(height)});
     }
 
@@ -519,7 +519,7 @@ class TiledImageGraphics extends Graphics2D {
                 width,
                 height,
                 "clearRect",
-                new Class[] {int.class, int.class, int.class, int.class},
+                new Class<?>[] {int.class, int.class, int.class, int.class},
                 new Object[] {new Integer(x), new Integer(y), new Integer(width), new Integer(height)});
     }
 
@@ -530,7 +530,7 @@ class TiledImageGraphics extends Graphics2D {
                 width + 2 * arcWidth,
                 height + 2 * arcHeight,
                 "drawRoundRect",
-                new Class[] {int.class, int.class, int.class, int.class, int.class, int.class},
+                new Class<?>[] {int.class, int.class, int.class, int.class, int.class, int.class},
                 new Object[] {
                     new Integer(x),
                     new Integer(y),
@@ -548,7 +548,7 @@ class TiledImageGraphics extends Graphics2D {
                 width + 2 * arcWidth,
                 height + 2 * arcHeight,
                 "fillRoundRect",
-                new Class[] {int.class, int.class, int.class, int.class, int.class, int.class},
+                new Class<?>[] {int.class, int.class, int.class, int.class, int.class, int.class},
                 new Object[] {
                     new Integer(x),
                     new Integer(y),
@@ -568,7 +568,7 @@ class TiledImageGraphics extends Graphics2D {
                 width,
                 height,
                 "draw3DRect",
-                new Class[] {int.class, int.class, int.class, int.class, boolean.class},
+                new Class<?>[] {int.class, int.class, int.class, int.class, boolean.class},
                 new Object[] {
                     new Integer(x), new Integer(y), new Integer(width), new Integer(height), new Boolean(raised)
                 });
@@ -583,7 +583,7 @@ class TiledImageGraphics extends Graphics2D {
                 width,
                 height,
                 "fill3DRect",
-                new Class[] {int.class, int.class, int.class, int.class, boolean.class},
+                new Class<?>[] {int.class, int.class, int.class, int.class, boolean.class},
                 new Object[] {
                     new Integer(x), new Integer(y), new Integer(width), new Integer(height), new Boolean(raised)
                 });
@@ -596,7 +596,7 @@ class TiledImageGraphics extends Graphics2D {
                 width,
                 height,
                 "drawOval",
-                new Class[] {int.class, int.class, int.class, int.class},
+                new Class<?>[] {int.class, int.class, int.class, int.class},
                 new Object[] {new Integer(x), new Integer(y), new Integer(width), new Integer(height)});
     }
 
@@ -607,7 +607,7 @@ class TiledImageGraphics extends Graphics2D {
                 width,
                 height,
                 "fillOval",
-                new Class[] {int.class, int.class, int.class, int.class},
+                new Class<?>[] {int.class, int.class, int.class, int.class},
                 new Object[] {new Integer(x), new Integer(y), new Integer(width), new Integer(height)});
     }
 
@@ -618,7 +618,7 @@ class TiledImageGraphics extends Graphics2D {
                 width,
                 height,
                 "drawArc",
-                new Class[] {int.class, int.class, int.class, int.class, int.class, int.class},
+                new Class<?>[] {int.class, int.class, int.class, int.class, int.class, int.class},
                 new Object[] {
                     new Integer(x),
                     new Integer(y),
@@ -636,7 +636,7 @@ class TiledImageGraphics extends Graphics2D {
                 width,
                 height,
                 "fillArc",
-                new Class[] {int.class, int.class, int.class, int.class, int.class, int.class},
+                new Class<?>[] {int.class, int.class, int.class, int.class, int.class, int.class},
                 new Object[] {
                     new Integer(x),
                     new Integer(y),
@@ -648,23 +648,23 @@ class TiledImageGraphics extends Graphics2D {
     }
 
     public void drawPolyline(int xPoints[], int yPoints[], int nPoints) {
-        Class intArrayClass = xPoints.getClass();
+        Class<?> intArrayClass = xPoints.getClass();
         Rectangle box = getBoundingBox(xPoints, yPoints, nPoints);
 
         if (box == null) return;
 
-        doGraphicsOp(box, "drawPolyline", new Class[] {intArrayClass, intArrayClass, int.class}, new Object[] {
+        doGraphicsOp(box, "drawPolyline", new Class<?>[] {intArrayClass, intArrayClass, int.class}, new Object[] {
             xPoints, yPoints, new Integer(nPoints)
         });
     }
 
     public void drawPolygon(int xPoints[], int yPoints[], int nPoints) {
-        Class intArrayClass = xPoints.getClass();
+        Class<?> intArrayClass = xPoints.getClass();
         Rectangle box = getBoundingBox(xPoints, yPoints, nPoints);
 
         if (box == null) return;
 
-        doGraphicsOp(box, "drawPolygon", new Class[] {intArrayClass, intArrayClass, int.class}, new Object[] {
+        doGraphicsOp(box, "drawPolygon", new Class<?>[] {intArrayClass, intArrayClass, int.class}, new Object[] {
             xPoints, yPoints, new Integer(nPoints)
         });
     }
@@ -672,12 +672,12 @@ class TiledImageGraphics extends Graphics2D {
     // public void drawPolygon(Polygon) -- implemented in Graphics superclass
 
     public void fillPolygon(int xPoints[], int yPoints[], int nPoints) {
-        Class intArrayClass = xPoints.getClass();
+        Class<?> intArrayClass = xPoints.getClass();
         Rectangle box = getBoundingBox(xPoints, yPoints, nPoints);
 
         if (box == null) return;
 
-        doGraphicsOp(box, "fillPolygon", new Class[] {intArrayClass, intArrayClass, int.class}, new Object[] {
+        doGraphicsOp(box, "fillPolygon", new Class<?>[] {intArrayClass, intArrayClass, int.class}, new Object[] {
             xPoints, yPoints, new Integer(nPoints)
         });
     }
@@ -689,7 +689,7 @@ class TiledImageGraphics extends Graphics2D {
 
         r2d.setRect(x, y - r2d.getHeight() + 1, r2d.getWidth(), r2d.getHeight());
 
-        doGraphicsOp(r2d, "drawString", new Class[] {java.lang.String.class, int.class, int.class}, new Object[] {
+        doGraphicsOp(r2d, "drawString", new Class<?>[] {java.lang.String.class, int.class, int.class}, new Object[] {
             str, new Integer(x), new Integer(y)
         });
     }
@@ -704,7 +704,7 @@ class TiledImageGraphics extends Graphics2D {
                 img.getWidth(observer),
                 img.getHeight(observer),
                 "drawImage",
-                new Class[] {java.awt.Image.class, int.class, int.class, java.awt.image.ImageObserver.class},
+                new Class<?>[] {java.awt.Image.class, int.class, int.class, java.awt.image.ImageObserver.class},
                 new Object[] {img, new Integer(x), new Integer(y), observer});
     }
 
@@ -716,7 +716,7 @@ class TiledImageGraphics extends Graphics2D {
         doGraphicsOp(
                 dstRect,
                 "drawRenderedImage",
-                new Class[] {java.awt.image.RenderedImage.class, java.awt.geom.AffineTransform.class},
+                new Class<?>[] {java.awt.image.RenderedImage.class, java.awt.geom.AffineTransform.class},
                 new Object[] {im, transform});
     }
 
@@ -729,7 +729,7 @@ class TiledImageGraphics extends Graphics2D {
         doGraphicsOp(
                 dstRect,
                 "drawRenderableImage",
-                new Class[] {java.awt.image.renderable.RenderableImage.class, java.awt.geom.AffineTransform.class},
+                new Class<?>[] {java.awt.image.renderable.RenderableImage.class, java.awt.geom.AffineTransform.class},
                 new Object[] {img, xform});
     }
 
@@ -740,7 +740,7 @@ class TiledImageGraphics extends Graphics2D {
                 width,
                 height,
                 "drawImage",
-                new Class[] {
+                new Class<?>[] {
                     java.awt.Image.class, int.class, int.class, int.class, int.class, java.awt.image.ImageObserver.class
                 },
                 new Object[] {img, new Integer(x), new Integer(y), new Integer(width), new Integer(height), observer});
@@ -753,7 +753,7 @@ class TiledImageGraphics extends Graphics2D {
                 img.getWidth(observer),
                 img.getHeight(observer),
                 "drawImage",
-                new Class[] {
+                new Class<?>[] {
                     java.awt.Image.class, int.class, int.class, java.awt.Color.class, java.awt.image.ImageObserver.class
                 },
                 new Object[] {img, new Integer(x), new Integer(y), bgcolor, observer});
@@ -766,7 +766,7 @@ class TiledImageGraphics extends Graphics2D {
                 width,
                 height,
                 "drawImage",
-                new Class[] {
+                new Class<?>[] {
                     java.awt.Image.class,
                     int.class,
                     int.class,
@@ -788,7 +788,7 @@ class TiledImageGraphics extends Graphics2D {
                 dx2 - dx1 + 1,
                 dy2 - dy1 + 1,
                 "drawImage",
-                new Class[] {
+                new Class<?>[] {
                     java.awt.Image.class,
                     int.class,
                     int.class,
@@ -832,7 +832,7 @@ class TiledImageGraphics extends Graphics2D {
                 dx2 - dx1 + 1,
                 dy2 - dy1 + 1,
                 "drawImage",
-                new Class[] {
+                new Class<?>[] {
                     java.awt.Image.class,
                     int.class,
                     int.class,
@@ -874,7 +874,7 @@ class TiledImageGraphics extends Graphics2D {
     }
 
     public void draw(Shape s) {
-        doGraphicsOp(s.getBounds(), "draw", new Class[] {java.awt.Shape.class}, new Object[] {s});
+        doGraphicsOp(s.getBounds(), "draw", new Class<?>[] {java.awt.Shape.class}, new Object[] {s});
     }
 
     public boolean drawImage(Image img, AffineTransform xform, ImageObserver obs) {
@@ -885,7 +885,7 @@ class TiledImageGraphics extends Graphics2D {
         return doGraphicsOp(
                 dstRect,
                 "drawImage",
-                new Class[] {
+                new Class<?>[] {
                     java.awt.Image.class, java.awt.geom.AffineTransform.class, java.awt.image.ImageObserver.class
                 },
                 new Object[] {img, xform, obs});
@@ -895,7 +895,7 @@ class TiledImageGraphics extends Graphics2D {
         doGraphicsOp(
                 op.getBounds2D(img),
                 "drawImage",
-                new Class[] {
+                new Class<?>[] {
                     java.awt.image.BufferedImage.class, java.awt.image.BufferedImageOp.class, int.class, int.class
                 },
                 new Object[] {img, op, new Integer(x), new Integer(y)});
@@ -906,9 +906,10 @@ class TiledImageGraphics extends Graphics2D {
 
         r2d.setRect(x, y - r2d.getHeight() + 1, r2d.getWidth(), r2d.getHeight());
 
-        doGraphicsOp(r2d, "drawString", new Class[] {java.lang.String.class, float.class, float.class}, new Object[] {
-            s, new Float(x), new Float(y)
-        });
+        doGraphicsOp(
+                r2d, "drawString", new Class<?>[] {java.lang.String.class, float.class, float.class}, new Object[] {
+                    s, new Float(x), new Float(y)
+                });
     }
 
     public void drawString(AttributedCharacterIterator iterator, int x, int y) {
@@ -920,7 +921,7 @@ class TiledImageGraphics extends Graphics2D {
         doGraphicsOp(
                 r2d,
                 "drawString",
-                new Class[] {java.text.AttributedCharacterIterator.class, int.class, int.class},
+                new Class<?>[] {java.text.AttributedCharacterIterator.class, int.class, int.class},
                 new Object[] {iterator, new Integer(x), new Integer(y)});
     }
 
@@ -933,7 +934,7 @@ class TiledImageGraphics extends Graphics2D {
         doGraphicsOp(
                 r2d,
                 "drawString",
-                new Class[] {java.text.AttributedCharacterIterator.class, float.class, float.class},
+                new Class<?>[] {java.text.AttributedCharacterIterator.class, float.class, float.class},
                 new Object[] {iterator, new Float(x), new Float(y)});
     }
 
@@ -941,12 +942,12 @@ class TiledImageGraphics extends Graphics2D {
         doGraphicsOp(
                 g.getVisualBounds(),
                 "drawGlyphVector",
-                new Class[] {java.awt.font.GlyphVector.class, float.class, float.class},
+                new Class<?>[] {java.awt.font.GlyphVector.class, float.class, float.class},
                 new Object[] {g, new Float(x), new Float(y)});
     }
 
     public void fill(Shape s) {
-        doGraphicsOp(s.getBounds(), "fill", new Class[] {java.awt.Shape.class}, new Object[] {s});
+        doGraphicsOp(s.getBounds(), "fill", new Class<?>[] {java.awt.Shape.class}, new Object[] {s});
     }
 
     public boolean hit(Rectangle rect, Shape s, boolean onStroke) {

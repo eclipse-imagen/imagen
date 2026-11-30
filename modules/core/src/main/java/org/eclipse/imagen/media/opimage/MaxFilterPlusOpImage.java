@@ -39,7 +39,7 @@ final class MaxFilterPlusOpImage extends MaxFilterOpImage {
      * @param maskSize the mask size.
      */
     public MaxFilterPlusOpImage(
-            RenderedImage source, BorderExtender extender, Map config, ImageLayout layout, int maskSize) {
+            RenderedImage source, BorderExtender extender, Map<?, ?> config, ImageLayout layout, int maskSize) {
         super(source, extender, config, layout, MaxFilterDescriptor.MAX_MASK_PLUS, maskSize);
     }
 

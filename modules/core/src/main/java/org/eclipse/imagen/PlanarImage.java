@@ -193,10 +193,10 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
     protected TileFactory tileFactory = null;
 
     /** The <code>PlanarImage</code> sources of the image. */
-    private Vector sources = null;
+    private Vector<Object> sources = null;
 
     /** A set of <code>WeakReference</code>s to the sinks of the image. */
-    private Vector sinks = null;
+    private Vector<WeakReference<?>> sinks = null;
 
     /** A helper object to manage firing events. */
     protected PropertyChangeSupportImageN eventManager = null;
@@ -208,10 +208,10 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
     private SnapshotImage snapshot = null;
 
     /** A <code>WeakReference</code> to this image. */
-    private WeakReference weakThis;
+    private WeakReference<PlanarImage> weakThis;
 
     /** Cache of registered <code>TileComputationListener</code>s. */
-    private Set tileListeners = null;
+    private Set<TileComputationListener> tileListeners = null;
 
     private boolean disposed = false;
 
@@ -225,7 +225,7 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
      * no other non-private fields are set.
      */
     public PlanarImage() {
-        this.weakThis = new WeakReference(this);
+        this.weakThis = new WeakReference<>(this);
 
         // Create an event manager.
         eventManager = new PropertyChangeSupportImageN(this);
@@ -1001,7 +1001,7 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
         synchronized (this) {
             if (sources != null) {
                 // Remove this image as a sink of prior PlanarImage sources.
-                Iterator it = sources.iterator();
+                Iterator<Object> it = sources.iterator();
                 while (it.hasNext()) {
                     Object src = it.next();
                     if (src instanceof PlanarImage) {
@@ -1009,7 +1009,7 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
                     }
                 }
             }
-            sources = new Vector(size);
+            sources = new Vector<>(size);
         }
 
         synchronized (sources) {
@@ -1041,7 +1041,7 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
             synchronized (this) {
                 if (sources != null) {
                     // Remove this image as a sink of prior PlanarImage sources.
-                    Iterator it = sources.iterator();
+                    Iterator<Object> it = sources.iterator();
                     while (it.hasNext()) {
                         Object src = it.next();
                         if (src instanceof PlanarImage) {
@@ -1107,7 +1107,7 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
 
         if (sources == null) {
             synchronized (this) {
-                sources = new Vector();
+                sources = new Vector<>();
             }
         }
 
@@ -1193,14 +1193,14 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
      * is referenced from user code, the images it references are reachable and may be reliably accessed.
      */
     public Vector getSinks() {
-        Vector v = null;
+        Vector<Object> v = null;
 
         if (sinks != null) {
             synchronized (sinks) {
                 int size = sinks.size();
-                v = new Vector(size);
+                v = new Vector<>(size);
                 for (int i = 0; i < size; i++) {
-                    Object o = ((WeakReference) sinks.get(i)).get();
+                    Object o = sinks.get(i).get();
 
                     if (o != null) {
                         v.add(o);
@@ -1227,14 +1227,14 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
         }
 
         if (sinks == null) {
-            sinks = new Vector();
+            sinks = new Vector<>();
         }
 
         boolean result = false;
         if (sink instanceof PlanarImage) {
             result = sinks.add(((PlanarImage) sink).weakThis);
         } else {
-            result = sinks.add(new WeakReference(sink));
+            result = sinks.add(new WeakReference<>(sink));
         }
 
         return result;
@@ -1259,9 +1259,9 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
         if (sink instanceof PlanarImage) {
             result = sinks.remove(((PlanarImage) sink).weakThis);
         } else {
-            Iterator it = sinks.iterator();
+            Iterator<WeakReference<?>> it = sinks.iterator();
             while (it.hasNext()) {
-                Object referent = ((WeakReference) it.next()).get();
+                Object referent = it.next().get();
                 if (referent == sink) {
                     // Remove the sink.
                     it.remove();
@@ -1291,7 +1291,7 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
 
         if (sinks == null) {
             synchronized (this) {
-                sinks = new Vector();
+                sinks = new Vector<>();
             }
         }
 
@@ -1442,9 +1442,9 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
         eventManager.removePropertyChangeListener(propertyName.toLowerCase(), listener);
     }
 
-    private synchronized Set getTileComputationListeners(boolean createIfNull) {
+    private synchronized Set<TileComputationListener> getTileComputationListeners(boolean createIfNull) {
         if (createIfNull && tileListeners == null) {
-            tileListeners = Collections.synchronizedSet(new HashSet());
+            tileListeners = Collections.synchronizedSet(new HashSet<>());
         }
         return tileListeners;
     }
@@ -1461,7 +1461,7 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
             throw new IllegalArgumentException("The input argument(s) may not be null.");
         }
 
-        Set listeners = getTileComputationListeners(true);
+        Set<TileComputationListener> listeners = getTileComputationListeners(true);
 
         listeners.add(listener);
     }
@@ -1477,7 +1477,7 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
             throw new IllegalArgumentException("The input argument(s) may not be null.");
         }
 
-        Set listeners = getTileComputationListeners(false);
+        Set<TileComputationListener> listeners = getTileComputationListeners(false);
 
         if (listeners != null) {
             listeners.remove(listener);
@@ -1492,13 +1492,13 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
      */
     public TileComputationListener[] getTileComputationListeners() {
 
-        Set listeners = getTileComputationListeners(false);
+        Set<TileComputationListener> listeners = getTileComputationListeners(false);
 
         if (listeners == null) {
             return null;
         }
 
-        return (TileComputationListener[]) listeners.toArray(new TileComputationListener[listeners.size()]);
+        return listeners.toArray(new TileComputationListener[listeners.size()]);
     }
 
     /**
@@ -2216,7 +2216,7 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
         // Retrieve the sources as a Vector rather than using getSource()
         // to enable compatibility with subclasses which may have sources
         // which are not PlanarImages, e.g., as in RenderedOp.
-        Vector srcs = getSources();
+        Vector<?> srcs = getSources();
         if (srcs != null) {
             int numSources = srcs.size();
             for (int i = 0; i < numSources; i++) {

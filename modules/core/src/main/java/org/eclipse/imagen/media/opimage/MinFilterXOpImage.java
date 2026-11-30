@@ -37,7 +37,7 @@ final class MinFilterXOpImage extends MinFilterOpImage {
      * @param layout an ImageLayout optionally containing the tile grid layout, SampleModel, and ColorModel, or null.
      */
     public MinFilterXOpImage(
-            RenderedImage source, BorderExtender extender, Map config, ImageLayout layout, int maskSize) {
+            RenderedImage source, BorderExtender extender, Map<?, ?> config, ImageLayout layout, int maskSize) {
         super(source, extender, config, layout, MinFilterDescriptor.MIN_MASK_PLUS, maskSize);
     }
 

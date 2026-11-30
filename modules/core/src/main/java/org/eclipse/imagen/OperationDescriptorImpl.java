@@ -62,7 +62,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * A 2D array of source classes for each source for each mode. sourceClasses[m][i] specifies the <code>Class</code>
      * for supportedModes[m] and sourceNames[i].
      */
-    private Class[][] sourceClasses;
+    private Class<?>[][] sourceClasses;
 
     /**
      * A <code>CaselessStringArrayTable</code> mapping the source names to their indices in the above arrays in a
@@ -87,7 +87,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
 
     /** Do some of the initialization common to all constructors. */
     private String[] checkSources(
-            String[][] resources, String[] supportedModes, String[] sourceNames, Class[][] sourceClasses) {
+            String[][] resources, String[] supportedModes, String[] sourceNames, Class<?>[][] sourceClasses) {
 
         if ((resources == null) || (resources.length == 0))
             throw new IllegalArgumentException("resources: " + "The argument(s) may not be null or of zero length.");
@@ -340,7 +340,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
             Object[] paramDefaults,
             Object[] validParamValues) {
 
-        Class[][] sourceClasses = makeDefaultSourceClassList(supportedModes, numSources);
+        Class<?>[][] sourceClasses = makeDefaultSourceClassList(supportedModes, numSources);
 
         String[] sourceNames = checkSources(resources, supportedModes, null, sourceClasses);
 
@@ -640,7 +640,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
     public Class[] getSourceClasses(String modeName) {
         checkModeName(modeName);
 
-        Class[] sc = sourceClasses[modeIndices.indexOf(modeName)];
+        Class<?>[] sc = sourceClasses[modeIndices.indexOf(modeName)];
 
         if ((sc != null) && (sc.length <= 0)) return null;
 
@@ -869,11 +869,11 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
 
         int count = supportedModes.length;
 
-        Class classes[][] = new Class[count][numSources];
+        Class<?>[][] classes = new Class<?>[count][numSources];
 
         for (int i = 0; i < count; i++) {
 
-            Class sourceClass = getDefaultSourceClass(supportedModes[i]);
+            Class<?> sourceClass = getDefaultSourceClass(supportedModes[i]);
 
             for (int j = 0; j < numSources; j++) classes[i][j] = sourceClass;
         }
@@ -901,13 +901,13 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
     }
 
     /** Create a list of per mode source classes for use by deprecated constructors. */
-    private Class[][] makeSourceClassList(Class[] sourceClasses, Class[] renderableSourceClasses) {
+    private Class<?>[][] makeSourceClassList(Class<?>[] sourceClasses, Class<?>[] renderableSourceClasses) {
         int count = 0;
 
         if (isRenderedSupported()) count++;
         if (isRenderableSupported()) count++;
 
-        Class classes[][] = new Class[count][];
+        Class<?>[][] classes = new Class<?>[count][];
 
         count = 0;
 
@@ -918,7 +918,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
     }
 
     /** Create a list of valid parameter values, one for each param. */
-    private Object[] makeValidParamValueList(Class[] paramClasses) {
+    private Object[] makeValidParamValueList(Class<?>[] paramClasses) {
 
         if (paramClasses == null) return null;
 
@@ -982,7 +982,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
         this.deprecated = true;
 
         String[] supportedModes = makeSupportedModeList();
-        Class[][] sourceClassList = makeSourceClassList(sourceClasses, renderableSourceClasses);
+        Class<?>[][] sourceClassList = makeSourceClassList(sourceClasses, renderableSourceClasses);
 
         String[] sourceNames = checkSources(resources, supportedModes, null, sourceClassList);
 
@@ -1041,7 +1041,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
         this.deprecated = true;
 
         String[] supportedModes = makeSupportedModeList();
-        Class[][] sourceClassList = makeDefaultSourceClassList(supportedModes, numSources);
+        Class<?>[][] sourceClassList = makeDefaultSourceClassList(supportedModes, numSources);
 
         String[] sourceNames = checkSources(resources, supportedModes, null, sourceClassList);
 
@@ -1519,7 +1519,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
         return numParams;
     }
 
-    private boolean validateSources(Class[] sources, ParameterBlock args, StringBuffer msg) {
+    private boolean validateSources(Class<?>[] sources, ParameterBlock args, StringBuffer msg) {
 
         if ((args == null) || (msg == null))
             throw new IllegalArgumentException("The input argument(s) may not be null.");
@@ -1547,7 +1547,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
             }
 
             // Check for the correct class of each supplied source.
-            Class c = sources[i];
+            Class<?> c = sources[i];
             if (!c.isInstance(s)) {
                 msg.append(MessageFormat.format(
                         "operation \"{0}\" requires source at index {1,number,integer} to be an object of {2}; an object of {3} was supplied.",

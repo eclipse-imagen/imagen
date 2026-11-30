@@ -48,7 +48,7 @@ final class OverlayOpImage extends PointOpImage {
      * OverlayOpImage always has the bounds of the sourceUnder image. The image bounds specified in the "layout" are
      * always ignored. Hence unset the image bounds so that PointImage.layoutHelper checks dont fail.
      */
-    private static ImageLayout layoutHelper(ImageLayout layout, Vector sources, Map config) {
+    private static ImageLayout layoutHelper(ImageLayout layout, Vector<?> sources, Map<?, ?> config) {
 
         if (layout != null) {
             layout = (ImageLayout) layout.clone();

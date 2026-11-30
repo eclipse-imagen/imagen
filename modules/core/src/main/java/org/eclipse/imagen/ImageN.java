@@ -499,7 +499,7 @@ public class ImageN implements AutoCloseable {
         } else if (defaultHints == null || defaultHints.isEmpty()) {
             mergedHints = hints;
         } else { // Both parameters are non-null and non-empty.
-            mergedHints = new RenderingHints((Map) defaultHints);
+            mergedHints = (RenderingHints) defaultHints.clone();
             mergedHints.add(hints);
         }
 
@@ -869,7 +869,7 @@ public class ImageN implements AutoCloseable {
                     + "No OperationDescriptor is registered in the current operation registry under this name.");
         }
 
-        Class destClass = odesc.getDestClass(modeName);
+        Class<?> destClass = odesc.getDestClass(modeName);
 
         if (!RenderedImage.class.isAssignableFrom(destClass) && !CollectionImage.class.isAssignableFrom(destClass)) {
             throw new IllegalArgumentException(
@@ -888,7 +888,7 @@ public class ImageN implements AutoCloseable {
         args = (ParameterBlock) args.clone();
         if (odesc.validateArguments(modeName, args, msg)) {
             if (RenderedImage.class.isAssignableFrom(destClass)) {
-                Vector v = new Vector(1);
+                Vector<RenderedOp> v = new Vector<>(1);
                 v.add(new RenderedOp(
                         operationRegistry, opName,
                         args, mergedHints));
@@ -900,7 +900,7 @@ public class ImageN implements AutoCloseable {
 
                 // If the operation requests immediate rendering, do so.
                 if (odesc.isImmediate()) {
-                    Collection coll = null;
+                    Collection<?> coll = null;
                     coll = cOp.getCollection();
                     if (coll == null) {
                         return null;
@@ -912,13 +912,13 @@ public class ImageN implements AutoCloseable {
 
         } else {
             int numSources = odesc.getNumSources();
-            Vector sources = args.getSources();
+            Vector<Object> sources = args.getSources();
 
             // Get the iterator of all the sources that are collection.
             //  Get the iterator for the collection that has the least elements.
 
-            Iterator[] iters = new Iterator[numSources];
-            Iterator iter = null;
+            Iterator<?>[] iters = new Iterator<?>[numSources];
+            Iterator<?> iter = null;
             int size = Integer.MAX_VALUE;
             for (int i = 0; i < numSources; i++) {
                 Object s = sources.elementAt(i);
@@ -959,7 +959,7 @@ public class ImageN implements AutoCloseable {
             }
 
             // Get the source types.
-            Class[] sourceClasses = odesc.getSourceClasses(modeName);
+            Class<?>[] sourceClasses = odesc.getSourceClasses(modeName);
 
             while (iter.hasNext()) {
                 ParameterBlock pb = new ParameterBlock();
@@ -985,9 +985,9 @@ public class ImageN implements AutoCloseable {
                     pb.addSource(nextSource);
                 }
 
-                Collection c = createCollectionNS(opName, pb, mergedHints);
-                if (c instanceof Vector && c.size() == 1 && ((Vector) c).elementAt(0) instanceof RenderedOp) {
-                    col.add(((Vector) c).elementAt(0));
+                Collection<?> c = createCollectionNS(opName, pb, mergedHints);
+                if (c instanceof Vector && c.size() == 1 && ((Vector<?>) c).elementAt(0) instanceof RenderedOp) {
+                    col.add(((Vector<?>) c).elementAt(0));
                 } else {
                     col.add(c);
                 }
@@ -1934,7 +1934,7 @@ public class ImageN implements AutoCloseable {
                     + "No OperationDescriptor is registered in the current operation registry under this name.");
         }
 
-        Class destClass = odesc.getDestClass(modeName);
+        Class<?> destClass = odesc.getDestClass(modeName);
 
         if (!RenderableImage.class.isAssignableFrom(destClass) && !CollectionImage.class.isAssignableFrom(destClass)) {
             throw new IllegalArgumentException(
@@ -1951,7 +1951,7 @@ public class ImageN implements AutoCloseable {
         RenderingHints mergedHints = mergeRenderingHints(renderingHints, hints);
         if (odesc.validateArguments(modeName, args, msg)) {
             if (RenderableImage.class.isAssignableFrom(destClass)) {
-                Vector v = new Vector(1);
+                Vector<RenderableOp> v = new Vector<>(1);
                 RenderableOp op = new RenderableOp(operationRegistry, opName, args, mergedHints);
                 v.add(op);
                 return v;
@@ -1960,7 +1960,7 @@ public class ImageN implements AutoCloseable {
 
                 // If the operation requests immediate rendering, do so.
                 if (odesc.isImmediate()) {
-                    Collection coll = null;
+                    Collection<?> coll = null;
                     coll = cOp.getCollection();
                     if (coll == null) {
                         return null;
@@ -1972,13 +1972,13 @@ public class ImageN implements AutoCloseable {
 
         } else {
             int numSources = odesc.getNumSources();
-            Vector sources = args.getSources();
+            Vector<Object> sources = args.getSources();
 
             // Get the iterator of all the sources that are collection.
             // Get the iterator for the collection that has the least elements.
 
-            Iterator[] iters = new Iterator[numSources];
-            Iterator iter = null;
+            Iterator<?>[] iters = new Iterator<?>[numSources];
+            Iterator<?> iter = null;
             int size = Integer.MAX_VALUE;
             for (int i = 0; i < numSources; i++) {
                 Object s = sources.elementAt(i);
@@ -2019,7 +2019,7 @@ public class ImageN implements AutoCloseable {
             }
 
             // Get the source types.
-            Class[] sourceClasses = odesc.getSourceClasses(modeName);
+            Class<?>[] sourceClasses = odesc.getSourceClasses(modeName);
 
             while (iter.hasNext()) {
                 ParameterBlock pb = new ParameterBlock();
@@ -2045,9 +2045,9 @@ public class ImageN implements AutoCloseable {
                     pb.addSource(nextSource);
                 }
 
-                Collection c = createRenderableCollectionNS(opName, pb, mergedHints);
-                if (c instanceof Vector && c.size() == 1 && ((Vector) c).elementAt(0) instanceof RenderableOp) {
-                    col.add(((Vector) c).elementAt(0));
+                Collection<?> c = createRenderableCollectionNS(opName, pb, mergedHints);
+                if (c instanceof Vector && c.size() == 1 && ((Vector<?>) c).elementAt(0) instanceof RenderableOp) {
+                    col.add(((Vector<?>) c).elementAt(0));
                 } else {
                     col.add(c);
                 }
@@ -2067,11 +2067,11 @@ public class ImageN implements AutoCloseable {
         // the instances of RenderingKey.  So when ImageN is loaded next
         // time, the keys can be recreated without any exception.
         // Fix bug: 4754807
-        private static Class ImageNclass = ImageN.class;
+        private static Class<?> ImageNclass = ImageN.class;
 
-        private Class objectClass;
+        private Class<?> objectClass;
 
-        RenderingKey(int privateKey, Class objectClass) {
+        RenderingKey(int privateKey, Class<?> objectClass) {
             super(privateKey);
             this.objectClass = objectClass;
         }
