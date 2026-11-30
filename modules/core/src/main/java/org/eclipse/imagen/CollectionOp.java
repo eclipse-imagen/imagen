@@ -636,11 +636,11 @@ public class CollectionOp extends CollectionImage implements OperationNode, Prop
         }
 
         Collection cOut;
-        if (cIn instanceof Set) {
-            cOut = Collections.synchronizedSet(new HashSet(cIn.size()));
-        } else if (cIn instanceof SortedSet) {
+        if (cIn instanceof SortedSet) {
             Comparator comparator = ((SortedSet) cIn).comparator();
             cOut = Collections.synchronizedSortedSet(new TreeSet(comparator));
+        } else if (cIn instanceof Set) {
+            cOut = Collections.synchronizedSet(new HashSet(cIn.size()));
         } else {
             cOut = new Vector(cIn.size());
         }
@@ -649,7 +649,7 @@ public class CollectionOp extends CollectionImage implements OperationNode, Prop
         while (it.hasNext()) {
             Object element = it.next();
             if (element instanceof RenderableImage) {
-                cOut.add(((RenderableImage) cIn).createRendering(rc));
+                cOut.add(((RenderableImage) element).createRendering(rc));
             } else if (element instanceof Collection) {
                 cOut.add(renderCollection((Collection) element, rc));
             } else {
