@@ -67,13 +67,13 @@ public class OperationNodeSupport implements Serializable {
      * Stores local property environment modifications sequentially as a PropertyGenerator, a String, or a CopyDirective
      * depending on which local property environment mutator method was invoked.
      */
-    private Vector localPropEnv = new Vector();
+    private Vector<Object> localPropEnv = new Vector<>();
 
     /**
      * <code>Map</code> of <code>ParamObserver</code>s of instances of <code>DeferredData</code> in the parameter <code>
      * Vector</code>.
      */
-    private Hashtable paramObservers = new Hashtable();
+    private Hashtable<Integer, Observer> paramObservers = new Hashtable<>();
 
     /** Compare the contents of two <code>ParameterBlock</code>s. */
     private static int compare(ParameterBlock pb1, ParameterBlock pb2) {
@@ -228,9 +228,9 @@ public class OperationNodeSupport implements Serializable {
 
             // Do nothing unless the DeferredData was already evaluated.
             if (arg != null && eventManager != null) {
-                Vector params = pb.getParameters();
-                Vector oldParams = (Vector) params.clone();
-                Vector newParams = (Vector) params.clone();
+                Vector<Object> params = pb.getParameters();
+                Vector<Object> oldParams = (Vector) params.clone();
+                Vector<Object> newParams = (Vector) params.clone();
 
                 oldParams.set(paramIndex, arg);
                 newParams.set(paramIndex, dd.getData());
@@ -244,7 +244,7 @@ public class OperationNodeSupport implements Serializable {
      * Updates the <code>Map</code> of <code>Observer</code>s of <code>DeferredData</code> instances in the parameter
      * <code>Vector</code>.
      */
-    private void updateObserverMap(Vector parameters) {
+    private void updateObserverMap(Vector<?> parameters) {
         if (parameters == null) {
             return;
         }

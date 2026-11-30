@@ -150,10 +150,10 @@ public abstract class CollectionImage implements ImageImageN, Collection {
         }
 
         if (sinks == null) {
-            sinks = new HashSet();
+            sinks = new HashSet<>();
         }
 
-        return sinks.add(new WeakReference(sink));
+        return sinks.add(new WeakReference<>(sink));
     }
 
     /**
@@ -171,7 +171,7 @@ public abstract class CollectionImage implements ImageImageN, Collection {
         }
 
         boolean result = false;
-        Iterator it = sinks.iterator();
+        Iterator<?> it = sinks.iterator();
         while (it.hasNext()) {
             Object referent = ((WeakReference) it.next()).get();
             if (referent == sink) {
@@ -190,12 +190,12 @@ public abstract class CollectionImage implements ImageImageN, Collection {
 
     /** Retrieves the set of sinks or <code>null</code> if there are none. */
     public synchronized Set getSinks() {
-        Set v = null;
+        Set<Object> v = null;
 
         if (sinks != null && sinks.size() > 0) {
-            v = new HashSet(sinks.size());
+            v = new HashSet<>(sinks.size());
 
-            Iterator it = sinks.iterator();
+            Iterator<?> it = sinks.iterator();
             while (it.hasNext()) {
                 Object o = ((WeakReference) it.next()).get();
 

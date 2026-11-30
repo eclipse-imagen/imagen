@@ -51,7 +51,7 @@ abstract class MedianFilterOpImage extends AreaOpImage {
     public MedianFilterOpImage(
             RenderedImage source,
             BorderExtender extender,
-            Map config,
+            Map<?, ?> config,
             ImageLayout layout,
             MedianFilterShape maskType,
             int maskSize) {

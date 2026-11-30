@@ -53,7 +53,7 @@ public abstract class UntiledOpImage extends OpImage {
      *     new <code>ImageLayout</code>.
      * @return The <code>ImageLayout</code> to be used.
      */
-    private static ImageLayout layoutHelper(ImageLayout layout, Vector sources) {
+    private static ImageLayout layoutHelper(ImageLayout layout, Vector<?> sources) {
         if (sources.size() < 1) {
             throw new IllegalArgumentException("Source Vector must contain at least one element.");
         }

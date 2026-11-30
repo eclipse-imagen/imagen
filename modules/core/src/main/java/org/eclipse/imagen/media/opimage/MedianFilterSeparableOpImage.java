@@ -39,7 +39,7 @@ final class MedianFilterSeparableOpImage extends MedianFilterOpImage {
      * @param maskSize the mask size.
      */
     public MedianFilterSeparableOpImage(
-            RenderedImage source, BorderExtender extender, Map config, ImageLayout layout, int maskSize) {
+            RenderedImage source, BorderExtender extender, Map<?, ?> config, ImageLayout layout, int maskSize) {
         super(source, extender, config, layout, MedianFilterDescriptor.MEDIAN_MASK_SQUARE, maskSize);
     }
 

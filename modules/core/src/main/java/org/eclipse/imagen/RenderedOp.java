@@ -248,13 +248,13 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
     /** Names of synthesized properties. */
     // XXX Synthetic properties should never be inherited. This might imply
     // a need for setting non-inheritable in addition to suppressed properties.
-    private static List synthProps;
+    private static List<CaselessStringKey> synthProps;
 
     /** Synthesized properties. */
-    private Hashtable synthProperties = null;
+    private Hashtable<CaselessStringKey, Object> synthProperties = null;
 
     /** Node event names. */
-    private static Set nodeEventNames = null;
+    private static Set<String> nodeEventNames = null;
 
     /** Whether dispose() has been invoked. */
     private boolean isDisposed = false;
@@ -270,7 +270,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
         };
         synthProps = Arrays.asList(propKeys);
 
-        nodeEventNames = new HashSet();
+        nodeEventNames = new HashSet<>();
         nodeEventNames.add("operationname");
         nodeEventNames.add("operationregistry");
         nodeEventNames.add("parameterblock");
@@ -331,9 +331,9 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
         addPropertyChangeListener("RenderingHints", this);
 
         // Add self as a sink of any PlanarImage or CollectionImage sources.
-        Vector nodeSources = pb.getSources();
+        Vector<Object> nodeSources = pb.getSources();
         if (nodeSources != null) {
-            Iterator it = nodeSources.iterator();
+            Iterator<Object> it = nodeSources.iterator();
             while (it.hasNext()) {
                 Object src = it.next();
                 if (src instanceof PlanarImage) {
@@ -514,9 +514,9 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
      * @param pb The new <code>ParameterBlock</code> to be set; it may be <code>null</code>.
      */
     public synchronized void setParameterBlock(ParameterBlock pb) {
-        Vector nodeSources = nodeSupport.getParameterBlock().getSources();
+        Vector<Object> nodeSources = nodeSupport.getParameterBlock().getSources();
         if (nodeSources != null && nodeSources.size() > 0) {
-            Iterator it = nodeSources.iterator();
+            Iterator<Object> it = nodeSources.iterator();
             while (it.hasNext()) {
                 Object src = it.next();
                 if (src instanceof PlanarImage) {
@@ -528,10 +528,10 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
         }
 
         if (pb != null) {
-            Vector newSources = pb.getSources();
+            Vector<Object> newSources = pb.getSources();
             ;
             if (newSources != null && newSources.size() > 0) {
-                Iterator it = newSources.iterator();
+                Iterator<Object> it = newSources.iterator();
                 while (it.hasNext()) {
                     Object src = it.next();
                     if (src instanceof PlanarImage) {
@@ -757,7 +757,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
         eventManager.firePropertyChange(rcEvent);
 
         // Fire an event to all PropertyChangeListener sinks.
-        Vector sinks = getSinks();
+        Vector<?> sinks = getSinks();
         if (sinks != null) {
             int numSinks = sinks.size();
             for (int i = 0; i < numSinks; i++) {
@@ -796,7 +796,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
 
         // Cache event and node sources.
         Object evtSrc = evt.getSource();
-        Vector nodeSources = nodeSupport.getParameterBlock().getSources();
+        Vector<Object> nodeSources = nodeSupport.getParameterBlock().getSources();
 
         // Get the name of the bean property and convert it to lower
         // case now for efficiency later.
@@ -896,7 +896,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
                     // ----- Determine invalid destination region. -----
 
                     boolean saveAllTiles = false;
-                    ArrayList validTiles = null;
+                    ArrayList<Point> validTiles = null;
                     if (srcInvalidBounds.isEmpty()) {
                         invalidRegion = srcInvalidRegion;
                         saveAllTiles = true;
@@ -933,7 +933,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
                                 }
                             } else {
                                 if (validTiles == null) {
-                                    validTiles = new ArrayList();
+                                    validTiles = new ArrayList<>();
                                 }
                                 validTiles.add(indices[i]);
                             }
@@ -973,7 +973,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
                             } else { // save some, but not all, tiles
                                 int numValidTiles = validTiles.size();
                                 for (int i = 0; i < numValidTiles; i++) {
-                                    Point tileIndex = (Point) validTiles.get(i);
+                                    Point tileIndex = validTiles.get(i);
                                     Raster tile = oldCache.getTile(oldOpImage, tileIndex.x, tileIndex.y);
                                     if (tile != null) {
                                         newCache.add(newOpImage, tileIndex.x, tileIndex.y, tile, tileCacheMetric);
@@ -994,7 +994,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
                     checkInvalidRegion = true;
                 } else if (propName.equals("sources")) {
                     // Replace source(s)
-                    Vector params = nodeSupport.getParameterBlock().getParameters();
+                    Vector<Object> params = nodeSupport.getParameterBlock().getParameters();
                     oldPB = new ParameterBlock((Vector) evt.getOldValue(), params);
                     newPB = new ParameterBlock((Vector) evt.getNewValue(), params);
                     checkInvalidRegion = true;
@@ -1011,12 +1011,12 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
 
                     // Replace appropriate source.
                     int collectionIndex = nodeSources.indexOf(evtSrc);
-                    Vector oldSources = (Vector) nodeSources.clone();
-                    Vector newSources = (Vector) nodeSources.clone();
+                    Vector<Object> oldSources = (Vector) nodeSources.clone();
+                    Vector<Object> newSources = (Vector) nodeSources.clone();
                     oldSources.set(collectionIndex, evt.getOldValue());
                     newSources.set(collectionIndex, evt.getNewValue());
 
-                    Vector params = nodeSupport.getParameterBlock().getParameters();
+                    Vector<Object> params = nodeSupport.getParameterBlock().getParameters();
 
                     oldPB = new ParameterBlock(oldSources, params);
                     newPB = new ParameterBlock(newSources, params);
@@ -1136,7 +1136,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
                 eventManager.firePropertyChange(rcEvent);
 
                 // Fire an event to all PropertyChangeListener sinks.
-                Vector sinks = getSinks();
+                Vector<?> sinks = getSinks();
                 if (sinks != null) {
                     int numSinks = sinks.size();
                     for (int i = 0; i < numSinks; i++) {
@@ -1201,7 +1201,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
      */
     public synchronized Vector getParameters() {
         // In the Sun JDK ParameterBlock the parameter Vector is never null.
-        Vector params = nodeSupport.getParameterBlock().getParameters();
+        Vector<Object> params = nodeSupport.getParameterBlock().getParameters();
         return params == null ? null : (Vector) params.clone();
     }
 
@@ -1496,7 +1496,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
         createPropertySource();
 
         // Initialize names to synthetic property names.
-        Vector names = new Vector(synthProps);
+        Vector<CaselessStringKey> names = new Vector<>(synthProps);
 
         // Create a dummy key for later use.
         CaselessStringKey key = new CaselessStringKey("");
@@ -1511,7 +1511,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
 
                 // Check for duplicates being inserted
                 if (!names.contains(key)) {
-                    names.add(key.clone());
+                    names.add((CaselessStringKey) key.clone());
                 }
             }
         }
@@ -1522,7 +1522,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
         if (numNames > 0) {
             propertyNames = new String[numNames];
             for (int i = 0; i < numNames; i++) {
-                propertyNames[i] = ((CaselessStringKey) names.get(i)).getName();
+                propertyNames[i] = names.get(i).getName();
             }
         }
 
@@ -1545,7 +1545,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
     /** Initialize the synthProperties Hashtable if needed. */
     private synchronized void createSynthProperties() {
         if (synthProperties == null) {
-            synthProperties = new Hashtable();
+            synthProperties = new Hashtable<>();
             synthProperties.put(new CaselessStringKey("image_width"), new Integer(theImage.getWidth()));
             synthProperties.put(new CaselessStringKey("image_height"), new Integer(theImage.getHeight()));
             synthProperties.put(new CaselessStringKey("image_min_x_coord"), new Integer(theImage.getMinX()));
@@ -2107,7 +2107,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
 
         ParameterBlock pb = (ParameterBlock) nodeSupport.getParameterBlock().clone();
 
-        Vector nodeSources = pb.getSources();
+        Vector<Object> nodeSources = pb.getSources();
         if (nodeSources.contains(source)) {
             if (source instanceof PlanarImage) {
                 ((PlanarImage) source).removeSink(this);
@@ -2163,7 +2163,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
      * This may differ from the source vector of the rendering of the node.
      */
     public synchronized Vector getSources() {
-        Vector srcs = nodeSupport.getParameterBlock().getSources();
+        Vector<Object> srcs = nodeSupport.getParameterBlock().getSources();
         return srcs == null ? null : (Vector) srcs.clone();
     }
 
@@ -2184,7 +2184,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
 
         ParameterBlock pb = (ParameterBlock) nodeSupport.getParameterBlock().clone();
 
-        Iterator it = pb.getSources().iterator();
+        Iterator<Object> it = pb.getSources().iterator();
         while (it.hasNext()) {
             Object priorSource = it.next();
             if (!sourceList.contains(priorSource)) {
@@ -2221,7 +2221,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
      */
     public synchronized void removeSources() {
         ParameterBlock pb = (ParameterBlock) nodeSupport.getParameterBlock().clone();
-        Iterator it = pb.getSources().iterator();
+        Iterator<Object> it = pb.getSources().iterator();
         while (it.hasNext()) {
             Object priorSource = it.next();
             if (priorSource instanceof PlanarImage) {

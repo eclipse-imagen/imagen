@@ -37,7 +37,7 @@ final class MaxFilterXOpImage extends MaxFilterOpImage {
      * @param layout an ImageLayout optionally containing the tile grid layout, SampleModel, and ColorModel, or null.
      */
     public MaxFilterXOpImage(
-            RenderedImage source, BorderExtender extender, Map config, ImageLayout layout, int maskSize) {
+            RenderedImage source, BorderExtender extender, Map<?, ?> config, ImageLayout layout, int maskSize) {
         super(source, extender, config, layout, MaxFilterDescriptor.MAX_MASK_PLUS, maskSize);
     }
 

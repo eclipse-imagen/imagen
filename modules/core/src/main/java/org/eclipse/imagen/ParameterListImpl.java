@@ -45,7 +45,7 @@ public class ParameterListImpl implements ParameterList, java.io.Serializable {
     private Object[] paramValues;
 
     /** The parameter classes obtained from <code>ParameterListDescriptor</code> */
-    private Class[] paramClasses;
+    private Class<?>[] paramClasses;
 
     /**
      * Creates a <code>ParameterListImpl</code> using the specified <code>ParameterListDescriptor</code>. Initializes

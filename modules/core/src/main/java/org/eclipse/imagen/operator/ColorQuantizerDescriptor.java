@@ -193,7 +193,7 @@ public class ColorQuantizerDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         org.eclipse.imagen.operator.ColorQuantizerType.class,
         java.lang.Integer.class,
         java.lang.Integer.class,

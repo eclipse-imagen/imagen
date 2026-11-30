@@ -22,7 +22,7 @@ import java.awt.image.DataBuffer;
 import java.awt.image.Raster;
 import java.awt.image.SampleModel;
 import java.io.Serializable;
-import java.util.LinkedList;
+import java.util.List;
 import java.util.ListIterator;
 
 /**
@@ -511,10 +511,9 @@ public class Histogram implements Serializable {
 
         Rectangle bounds = raster.getBounds();
 
-        LinkedList rectList;
+        List<?> rectList;
         if (roi == null) { // ROI is the whole Raster
-            rectList = new LinkedList();
-            rectList.addLast(bounds);
+            rectList = List.of(bounds);
         } else {
             rectList = roi.getAsRectangleList(
                     bounds.x, bounds.y,
@@ -526,7 +525,7 @@ public class Histogram implements Serializable {
 
         PixelAccessor accessor = new PixelAccessor(sampleModel, null);
 
-        ListIterator iterator = rectList.listIterator(0);
+        ListIterator<?> iterator = rectList.listIterator(0);
 
         while (iterator.hasNext()) {
             Rectangle r = (Rectangle) iterator.next();

@@ -45,7 +45,7 @@ class FilteredSubsamplePropertyGenerator extends PropertyGeneratorImpl {
 
     /** Constructor. */
     public FilteredSubsamplePropertyGenerator() {
-        super(new String[] {"FilteredSubsample"}, new Class[] {boolean.class}, new Class[] {
+        super(new String[] {"FilteredSubsample"}, new Class<?>[] {boolean.class}, new Class<?>[] {
             RenderedOp.class, RenderableOp.class
         });
     }
@@ -373,7 +373,7 @@ public class FilteredSubsampleDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         java.lang.Integer.class, java.lang.Integer.class, float[].class, Interpolation.class
     };
 

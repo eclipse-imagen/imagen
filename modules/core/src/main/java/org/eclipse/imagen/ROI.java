@@ -90,7 +90,7 @@ public class ROI implements Serializable {
             // origin and width with the current starting Rectangle.
             for (int mergeIndex = 0; mergeIndex < rectList.size() - 1; mergeIndex++) {
 
-                ListIterator rectIter = rectList.listIterator(mergeIndex);
+                ListIterator<?> rectIter = rectList.listIterator(mergeIndex);
                 Rectangle mergeRect = (Rectangle) rectIter.next();
 
                 while (rectIter.hasNext()) {
@@ -645,7 +645,7 @@ public class ROI implements Serializable {
 
         // Clone the ParameterBlock and insert a source
         ParameterBlock pb = (ParameterBlock) paramBlock.clone();
-        Vector sources = pb.getSources();
+        Vector<Object> sources = pb.getSources();
         sources.insertElementAt(this.getAsImage(), sourceIndex);
 
         // Create a new RenderedImage based on the RIF
@@ -676,7 +676,7 @@ public class ROI implements Serializable {
 
         // Clone the ParameterBlock and insert a source
         ParameterBlock pb = (ParameterBlock) paramBlock.clone();
-        Vector sources = pb.getSources();
+        Vector<Object> sources = pb.getSources();
         sources.insertElementAt(this.getAsImage(), sourceIndex);
 
         // Create a new RenderedImage based on the operation name
@@ -861,7 +861,7 @@ public class ROI implements Serializable {
         int leftover = width % 8;
         int mask = (leftover == 0) ? 0xff : ((1 << leftover) - 1) << (8 - leftover);
 
-        LinkedList rectList = new LinkedList();
+        LinkedList<Rectangle> rectList = new LinkedList<>();
 
         // Calculate the initial list of rectangles as a list of run
         // lengths which are in fact rectangles of unit height.

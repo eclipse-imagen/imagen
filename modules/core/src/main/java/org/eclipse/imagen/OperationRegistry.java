@@ -1278,7 +1278,7 @@ public class OperationRegistry implements Externalizable {
      */
     public Object getFactory(String modeName, String descriptorName) {
 
-        Iterator it = getFactoryIterator(modeName, descriptorName);
+        Iterator<?> it = getFactoryIterator(modeName, descriptorName);
 
         if ((it != null) && it.hasNext()) return it.next();
 
@@ -1300,7 +1300,7 @@ public class OperationRegistry implements Externalizable {
      */
     public Object invokeFactory(String modeName, String descriptorName, Object[] args) {
 
-        Iterator it = getFactoryIterator(modeName, descriptorName);
+        Iterator<?> it = getFactoryIterator(modeName, descriptorName);
 
         if (it == null) return null;
 
