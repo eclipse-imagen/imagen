@@ -42,7 +42,7 @@ final class SunCachedTile implements CachedTile {
     // method calls removeTiles().  It was suggested, that
     // the owner be a weak reference.
     Raster tile; // the tile to be cached
-    WeakReference owner; // the RenderedImage this tile belongs to
+    WeakReference<RenderedImage> owner; // the RenderedImage this tile belongs to
 
     int tileX; // tile X index
     int tileY; // tile Y index
@@ -65,7 +65,7 @@ final class SunCachedTile implements CachedTile {
      */
     SunCachedTile(RenderedImage owner, int tileX, int tileY, Raster tile, Object tileCacheMetric) {
 
-        this.owner = new WeakReference(owner);
+        this.owner = new WeakReference<>(owner);
         this.tile = tile;
         this.tileX = tileX;
         this.tileY = tileY;
@@ -148,7 +148,7 @@ final class SunCachedTile implements CachedTile {
 
     /** Returns the owner of the cached tile. */
     public RenderedImage getOwner() {
-        return (RenderedImage) owner.get();
+        return owner.get();
     }
 
     /** Returns the current time stamp */

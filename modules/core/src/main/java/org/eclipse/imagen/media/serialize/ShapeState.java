@@ -59,7 +59,7 @@ public class ShapeState extends SerializableStateImpl {
     private static final int SHAPE_RECTANGLE_FLOAT = 16;
 
     public static Class[] getSupportedClasses() {
-        return new Class[] {Shape.class};
+        return new Class<?>[] {Shape.class};
     }
 
     /**

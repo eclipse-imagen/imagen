@@ -32,7 +32,7 @@ import java.io.ObjectOutputStream;
  */
 public class RenderContextState extends SerializableStateImpl {
     public static Class[] getSupportedClasses() {
-        return new Class[] {RenderContext.class};
+        return new Class<?>[] {RenderContext.class};
     }
 
     /**

@@ -33,9 +33,9 @@ public abstract class PropertyGeneratorImpl implements PropertyGenerator {
 
     private String[] propertyNames;
 
-    private Class[] propertyClasses;
+    private Class<?>[] propertyClasses;
 
-    private Class[] supportedOpClasses;
+    private Class<?>[] supportedOpClasses;
 
     /**
      * Constructs a <code>PropertyGeneratorImpl</code>. All parameters are saved by reference.
