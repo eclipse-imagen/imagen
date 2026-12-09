@@ -190,6 +190,20 @@ public class PropertySourceImpl implements PropertySource, Serializable {
     }
 
     /**
+     * Returns the value of a property only if it is in the name-value mapping, that is, if it was set or already
+     * derived from a <code>PropertySource</code>. Unlike {@link #getProperty(String)}, it never derives the value.
+     *
+     * @param propertyName the name of the property, as a <code>String</code>.
+     * @return the stored value, or <code>java.awt.Image.UndefinedProperty</code> if there is none.
+     */
+    Object getStoredProperty(String propertyName) {
+        synchronized (properties) {
+            Object value = properties.get(new CaselessStringKey(propertyName));
+            return value == null ? java.awt.Image.UndefinedProperty : value;
+        }
+    }
+
+    /**
      * Returns the value of a property. If the property name is not recognized, <code>java.awt.Image.UndefinedProperty
      * </code> will be returned.
      *

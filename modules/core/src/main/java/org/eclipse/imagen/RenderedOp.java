@@ -245,6 +245,16 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
     /** The RenderingHints when the node was last rendered, i.e., when "theImage" was set to its current value. */
     private transient RenderingHints oldHints;
 
+    /** A ROI clipped to the image bounds, keyed on the ROI instance and the bounds */
+    private record ClippedROI(ROI source, Rectangle bounds, ROI result) {
+        boolean matches(ROI roi, Rectangle imageBounds) {
+            return source == roi && bounds.equals(imageBounds);
+        }
+    }
+
+    /** The last ROI clipped by {@link #getProperty(String)}, or null if none was clipped yet */
+    private transient ClippedROI lastClip;
+
     /** Names of synthesized properties. */
     // XXX Synthetic properties should never be inherited. This might imply
     // a need for setting non-inheritable in addition to suppressed properties.
@@ -1617,10 +1627,48 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
             ROI roi = (ROI) value;
             Rectangle imageBounds = getBounds();
             if (!imageBounds.contains(roi.getBounds())) {
-                value = roi.intersect(new ROIShape(imageBounds));
+                // clipping a raster ROI rasterizes the bounds, do it once per ROI and bounds
+                if (lastClip == null || !lastClip.matches(roi, imageBounds)) {
+                    // getBounds() updates and returns the same rectangle on every call, keep a copy
+                    lastClip =
+                            new ClippedROI(roi, new Rectangle(imageBounds), roi.intersect(new ROIShape(imageBounds)));
+                }
+                value = lastClip.result();
             }
         }
 
+        return value;
+    }
+
+    /**
+     * Returns the value {@link #getProperty(String)} would return, only if it is available without any computation,
+     * that is, if the property was set or already derived, and, for the ROI, already clipped to the image bounds. This
+     * method never renders the node, never derives the property from the property environment and never clips the ROI.
+     *
+     * @param name A <code>String</code> naming the property.
+     * @return the property value, or <code>java.awt.Image.UndefinedProperty</code> if it is not available without
+     *     computation.
+     * @throws IllegalArgumentException if <code>name</code> is <code>null</code>.
+     */
+    public synchronized Object getStoredProperty(String name) {
+        if (name == null) throw new IllegalArgumentException("The input argument(s) may not be null.");
+
+        CaselessStringKey key = new CaselessStringKey(name);
+        if (synthProps.contains(key)) {
+            return synthProperties == null ? java.awt.Image.UndefinedProperty : synthProperties.get(key);
+        }
+
+        Object value = properties.getStoredProperty(name);
+        if (value != java.awt.Image.UndefinedProperty && name.equalsIgnoreCase("roi") && value instanceof ROI) {
+            // without a rendering the bounds are not known, and getProperty would render the node
+            if (theImage == null) return java.awt.Image.UndefinedProperty;
+            ROI roi = (ROI) value;
+            Rectangle imageBounds = theImage.getBounds();
+            if (!imageBounds.contains(roi.getBounds())) {
+                boolean clipped = lastClip != null && lastClip.matches(roi, imageBounds);
+                return clipped ? lastClip.result() : java.awt.Image.UndefinedProperty;
+            }
+        }
         return value;
     }
 
@@ -2409,6 +2457,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
         if (theImage != null) {
             theImage.dispose();
         }
+        lastClip = null;
 
         super.dispose();
     }
