@@ -31,13 +31,13 @@ public class ImagingListenerProxy {
             Class jaiClass = Class.forName("org.eclipse.imagen.ImageN");
             if (jaiClass == null) return defaultImpl(message, thrown, where, isRetryable);
 
-            Method jaiInstance = jaiClass.getMethod("getDefaultInstance", null);
-            Method getListener = jaiClass.getMethod("getImagingListener", null);
+            Method jaiInstance = jaiClass.getMethod("getDefaultInstance");
+            Method getListener = jaiClass.getMethod("getImagingListener");
 
-            Object jai = jaiInstance.invoke(null, null);
+            Object jai = jaiInstance.invoke(null);
             if (jai == null) return defaultImpl(message, thrown, where, isRetryable);
 
-            listener = getListener.invoke(jai, null);
+            listener = getListener.invoke(jai);
             Class listenerClass = listener.getClass();
 
             errorOccurred = listenerClass.getMethod(
