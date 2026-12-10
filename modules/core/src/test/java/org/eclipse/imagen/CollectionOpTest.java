@@ -11,6 +11,7 @@ package org.eclipse.imagen;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import java.awt.Image;
@@ -26,6 +27,8 @@ import java.util.List;
 import java.util.SortedSet;
 import java.util.TreeSet;
 import java.util.Vector;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 import org.junit.Test;
 
 public class CollectionOpTest {
@@ -53,6 +56,22 @@ public class CollectionOpTest {
         assertTrue(result instanceof SortedSet);
         assertSame(sorted.comparator(), ((SortedSet<?>) result).comparator());
         assertEquals(List.of("c", "b", "a"), List.copyOf(result));
+    }
+
+    @Test
+    public void setImageFactoryOnlyOnce() {
+        CollectionOp op = renderableOp(List.of());
+        op.setImageFactory(null);
+
+        assertThrows(IllegalStateException.class, () -> op.setImageFactory(null));
+    }
+
+    @Test
+    public void setImageFactoryNotBlockedBySharedBooleanMonitor() throws Exception {
+        CollectionOp op = renderableOp(List.of());
+        synchronized (Boolean.FALSE) {
+            CompletableFuture.runAsync(() -> op.setImageFactory(null)).get(5, TimeUnit.SECONDS);
+        }
     }
 
     private static CollectionOp renderableOp(Collection<?> collection) {
