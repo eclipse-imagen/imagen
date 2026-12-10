@@ -867,16 +867,16 @@ public class Histogram implements Serializable {
                     // Cache the mean value for this band.
                     double mu = mean[band];
 
-                    if (isAbsolute && moment % 2 == 0) {
-                        // Even moment so absolute value has no effect.
-                        for (int b = 0; b < nBins; b++) {
-                            mmt += Math.pow(level - mu, moment) * counts[b] / total;
-                            level += bw;
-                        }
-                    } else {
+                    if (isAbsolute && moment % 2 != 0) {
                         // Odd moment so need to use absolute value.
                         for (int b = 0; b < nBins; b++) {
                             mmt += Math.abs(Math.pow(level - mu, moment)) * counts[b] / total;
+                            level += bw;
+                        }
+                    } else {
+                        // Even or non-absolute central moment.
+                        for (int b = 0; b < nBins; b++) {
+                            mmt += Math.pow(level - mu, moment) * counts[b] / total;
                             level += bw;
                         }
                     }

@@ -177,7 +177,7 @@ public class HistogramTest {
         assertArrayEquals(new double[] {1.0, 1.0}, h.getMoment(2, true, true), DELTA);
         assertArrayEquals(new double[] {13.4, 4.6}, h.getMoment(3, false, false), DELTA);
         assertArrayEquals(new double[] {13.4, 4.6}, h.getMoment(3, true, false), DELTA);
-        assertArrayEquals(new double[] {1.4, 1.4}, h.getMoment(3, false, true), DELTA);
+        assertArrayEquals(new double[] {-0.6, 0.6}, h.getMoment(3, false, true), DELTA);
         assertArrayEquals(new double[] {1.4, 1.4}, h.getMoment(3, true, true), DELTA);
         assertThrows(IllegalArgumentException.class, () -> h.getMoment(0, false, false));
     }
