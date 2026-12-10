@@ -190,8 +190,8 @@ public class HistogramTest {
         assertArrayEquals(new double[] {49.0}, h.getPTileThreshold(0.25), DELTA);
         assertArrayEquals(new double[] {66.0}, h.getPTileThreshold(0.5), DELTA);
         assertArrayEquals(new double[] {212.0}, h.getPTileThreshold(0.9), DELTA);
-        assertArrayEquals(new double[] {126.0}, h.getModeThreshold(1), DELTA);
-        assertArrayEquals(new double[] {127.0}, h.getModeThreshold(2), DELTA);
+        assertArrayEquals(new double[] {116.5}, h.getModeThreshold(1), DELTA);
+        assertArrayEquals(new double[] {116.5}, h.getModeThreshold(2), DELTA);
         assertArrayEquals(new double[] {124.99875881023095}, h.getIterativeThreshold(), DELTA);
         assertArrayEquals(new double[] {116.0}, h.getMaxVarianceThreshold(), DELTA);
         assertArrayEquals(new double[] {73.5}, h.getMaxEntropyThreshold(), DELTA);
@@ -205,6 +205,25 @@ public class HistogramTest {
         assertArrayEquals(new double[] {2.1666666666666665, 1.380952380952381}, h.getIterativeThreshold(), DELTA);
         assertArrayEquals(new double[] {2.0, 1.0}, h.getMinErrorThreshold(), DELTA);
         assertArrayEquals(new double[] {2.0}, new Histogram(4, 0, 4, 1).getIterativeThreshold(), DELTA);
+    }
+
+    @Test
+    public void testModeThreshold() {
+        Histogram h = new Histogram(6, 10, 22, 1);
+        h.getBins()[0] = new int[] {1, 8, 3, 2, 6, 1};
+        assertArrayEquals(new double[] {17.0}, h.getModeThreshold(1), DELTA);
+
+        h = new Histogram(5, 0, 5, 1);
+        h.getBins()[0] = new int[] {6, 2, 3, 8, 1};
+        assertArrayEquals(new double[] {1.5}, h.getModeThreshold(1), DELTA);
+
+        h = new Histogram(5, 0, 5, 1);
+        h.getBins()[0] = new int[] {5, 0, 0, 0, 4};
+        assertArrayEquals(new double[] {2.5}, h.getModeThreshold(1), DELTA);
+
+        h = new Histogram(4, 0, 4, 1);
+        h.getBins()[0] = new int[] {0, 5, 0, 0};
+        assertArrayEquals(new double[] {1.5}, h.getModeThreshold(1), DELTA);
     }
 
     @Test

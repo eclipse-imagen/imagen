@@ -1241,16 +1241,22 @@ public class Histogram implements Serializable {
             }
 
             // Find the minimum value between the two peaks.
-            int min = mode1;
-            int minCount = counts[mode1];
-            for (int b = mode1 + 1; b <= mode2; b++) {
+            int from = mode2 < 0 ? mode1 : Math.min(mode1, mode2);
+            int to = Math.max(mode1, mode2);
+            int min = from;
+            int minCount = counts[from];
+            int runLength = 0;
+            for (int b = from + 1; b <= to; b++) {
                 if (counts[b] < minCount) {
                     min = b;
                     minCount = counts[b];
+                    runLength = 0;
+                } else if (counts[b] == minCount && b == min + runLength + 1) {
+                    runLength++;
                 }
             }
 
-            thresholds[band] = (int) ((mode1 + mode2) / 2.0 + 0.5);
+            thresholds[band] = getLowValue(band) + (min + runLength / 2.0 + 0.5) * binWidth[band];
         }
 
         return thresholds;
