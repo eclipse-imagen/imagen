@@ -21,6 +21,7 @@ import java.awt.geom.AffineTransform;
 import java.awt.geom.NoninvertibleTransformException;
 import java.awt.geom.Point2D;
 import java.io.Serializable;
+import java.util.Arrays;
 
 /**
  * A 2D perspective (or projective) transform, used by various OpImages.
@@ -48,6 +49,8 @@ import java.io.Serializable;
  * </pre>
  */
 public final class PerspectiveTransform implements Cloneable, Serializable {
+
+    private static final long serialVersionUID = -386107368777983928L;
 
     private static final double PERSPECTIVE_DIVIDE_EPSILON = 1.0e-10;
 
@@ -1393,5 +1396,13 @@ public final class PerspectiveTransform implements Cloneable, Serializable {
                 && (m02 == a.m02)
                 && (m12 == a.m12)
                 && (m22 == a.m22));
+    }
+
+    @Override
+    public int hashCode() {
+        // + 0.0 maps -0.0 to 0.0, matching == in equals
+        return Arrays.hashCode(new double[] {
+            m00 + 0.0, m01 + 0.0, m02 + 0.0, m10 + 0.0, m11 + 0.0, m12 + 0.0, m20 + 0.0, m21 + 0.0, m22 + 0.0
+        });
     }
 }
