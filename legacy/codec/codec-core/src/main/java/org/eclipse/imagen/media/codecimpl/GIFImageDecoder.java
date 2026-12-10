@@ -396,13 +396,7 @@ class GIFImage extends SimpleRenderedImage {
                     if (bitsLeft < 0) return eofCode;
                     else return code;
                 } else {
-                    int left = blockLength;
-                    int off = 0;
-                    while (left > 0) {
-                        int nbytes = input.read(block, off, left);
-                        off += nbytes;
-                        left -= nbytes;
-                    }
+                    input.readFully(block, 0, blockLength);
 
                     bitsLeft += blockLength << 3;
                     nextByte = 0;
@@ -433,7 +427,7 @@ class GIFImage extends SimpleRenderedImage {
     }
 
     private Point outputPixels(byte[] string, int len, Point streamPos, byte[] rowBuf) {
-        if (interlacePass < 0 || interlacePass > 3) {
+        if (interlacePass < 0 || interlacePass > 3 || streamPos.y >= height) {
             return streamPos;
         }
 
@@ -459,6 +453,9 @@ class GIFImage extends SimpleRenderedImage {
                     }
                 } else {
                     ++streamPos.y;
+                    if (streamPos.y >= height) {
+                        return streamPos;
+                    }
                 }
             }
         }
@@ -495,13 +492,7 @@ class GIFImage extends SimpleRenderedImage {
 
             // Read first data block
             this.blockLength = input.readUnsignedByte();
-            int left = blockLength;
-            int off = 0;
-            while (left > 0) {
-                int nbytes = input.read(block, off, left);
-                left -= nbytes;
-                off += nbytes;
-            }
+            input.readFully(block, 0, blockLength);
 
             this.bitPos = 0;
             this.nextByte = 0;
@@ -579,9 +570,8 @@ class GIFImage extends SimpleRenderedImage {
             String message = "Error reading GIF image data.";
             ImagingListenerProxy.errorOccurred(message, new ImagingException(message, e), this, false);
             //            throw new RuntimeException("Error reading GIF image data.");
-        } finally {
-            return theTile;
         }
+        return theTile;
     }
 
     public void dispose() {

@@ -9,6 +9,7 @@
  */
 package org.eclipse.imagen.operator;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
@@ -16,10 +17,12 @@ import java.awt.image.BufferedImage;
 import java.awt.image.Raster;
 import java.awt.image.WritableRaster;
 import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.Set;
 import java.util.TreeSet;
 import javax.imageio.ImageIO;
@@ -29,6 +32,7 @@ import org.eclipse.imagen.ParameterBlockImageN;
 import org.eclipse.imagen.RegistryMode;
 import org.eclipse.imagen.RenderedOp;
 import org.eclipse.imagen.media.codec.ByteArraySeekableStream;
+import org.eclipse.imagen.media.codecimpl.util.ImagingException;
 import org.junit.Test;
 
 public class CodecTest {
@@ -78,5 +82,40 @@ public class CodecTest {
         Raster data = op.getData();
         assertEquals(image.getRGB(3, 1), op.getAsBufferedImage().getRGB(3, 1));
         assertEquals(3, data.getNumBands());
+    }
+
+    @Test
+    public void testGIF() throws Exception {
+        byte[] gif = gifBytes();
+        RenderedOp op =
+                ImageN.create("GIF", new ParameterBlockImageN("GIF").set(new ByteArraySeekableStream(gif), "stream"));
+
+        Raster expected = ImageIO.read(new ByteArrayInputStream(gif)).getRaster();
+        Raster actual = op.getData();
+        assertEquals(4, actual.getWidth());
+        assertEquals(2, actual.getHeight());
+        assertArrayEquals(expected.getPixels(0, 0, 4, 2, (int[]) null), actual.getPixels(0, 0, 4, 2, (int[]) null));
+    }
+
+    @Test(expected = ImagingException.class)
+    public void testGIFTruncated() throws Exception {
+        byte[] gif = gifBytes();
+        byte[] truncated = Arrays.copyOf(gif, gif.length - 4);
+        RenderedOp op = ImageN.create(
+                "GIF", new ParameterBlockImageN("GIF").set(new ByteArraySeekableStream(truncated), "stream"));
+        op.getData();
+    }
+
+    private static byte[] gifBytes() throws Exception {
+        BufferedImage image = new BufferedImage(4, 2, BufferedImage.TYPE_BYTE_INDEXED);
+        WritableRaster raster = image.getRaster();
+        for (int y = 0; y < 2; y++) {
+            for (int x = 0; x < 4; x++) {
+                raster.setSample(x, y, 0, x + y * 4);
+            }
+        }
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        assertTrue(ImageIO.write(image, "gif", bytes));
+        return bytes.toByteArray();
     }
 }
