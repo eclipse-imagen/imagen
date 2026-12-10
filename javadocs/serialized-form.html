@@ -749,7 +749,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li class="block-list">
 <h5>sourceClasses</h5>
-<pre><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>[][] sourceClasses</pre>
+<pre><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;[][] sourceClasses</pre>
 <div class="block">A 2D array of source classes for each source for each mode. sourceClasses[m][i] specifies the <code>Class</code>
  for supportedModes[m] and sourceNames[i].</div>
 </li>
@@ -821,7 +821,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li class="block-list">
 <h5>localPropEnv</h5>
-<pre><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Vector.html" title="class or interface in java.util" class="external-link">Vector</a> localPropEnv</pre>
+<pre><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Vector.html" title="class or interface in java.util" class="external-link">Vector</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt; localPropEnv</pre>
 <div class="block">Stores local property environment modifications sequentially as a PropertyGenerator, a String, or a CopyDirective
  depending on which local property environment mutator method was invoked.</div>
 </li>
@@ -831,7 +831,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li class="block-list">
 <h5>paramObservers</h5>
-<pre><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Hashtable.html" title="class or interface in java.util" class="external-link">Hashtable</a> paramObservers</pre>
+<pre><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Hashtable.html" title="class or interface in java.util" class="external-link">Hashtable</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Observer.html" title="class or interface in java.util" class="external-link">Observer</a>&gt; paramObservers</pre>
 <div class="block"><code>Map</code> of <code>ParamObserver</code>s of instances of <code>DeferredData</code> in the parameter <code>
  Vector</code>.</div>
 </li>
@@ -1013,7 +1013,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li class="block-list">
 <h5>paramClasses</h5>
-<pre><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>[] paramClasses</pre>
+<pre><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;[] paramClasses</pre>
 <div class="block">The Class types of the parameters.</div>
 </li>
 <li class="block-list">
@@ -1034,7 +1034,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li class="block-list">
 <h5>sourceClasses</h5>
-<pre><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>[] sourceClasses</pre>
+<pre><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;[] sourceClasses</pre>
 <div class="block">The Class types of the sources.</div>
 </li>
 <li class="block-list">
@@ -1070,7 +1070,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li class="block-list">
 <h5>paramClasses</h5>
-<pre><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>[] paramClasses</pre>
+<pre><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;[] paramClasses</pre>
 <div class="block">The <code>Class</code> type of each parameter. There is one-to-one mapping between this and <code>paramNames
  </code>.</div>
 </li>
@@ -1119,7 +1119,7 @@ loadScripts(document, 'script');</script>
 <ul class="block-list">
 <li class="block-list">
 <h5>paramClasses</h5>
-<pre><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>[] paramClasses</pre>
+<pre><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;[] paramClasses</pre>
 <div class="block">The parameter classes obtained from <code>ParameterListDescriptor</code></div>
 </li>
 <li class="block-list">
@@ -1325,7 +1325,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li class="block-list">
 <h5>synthProperties</h5>
-<pre><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Hashtable.html" title="class or interface in java.util" class="external-link">Hashtable</a> synthProperties</pre>
+<pre><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Hashtable.html" title="class or interface in java.util" class="external-link">Hashtable</a>&lt;<a href="org/eclipse/imagen/util/CaselessStringKey.html" title="class in org.eclipse.imagen.util">CaselessStringKey</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt; synthProperties</pre>
 <div class="block">Synthesized properties.</div>
 </li>
 </ul>
@@ -4439,7 +4439,7 @@ loadScripts(document, 'script');</script>
 <ul class="block-list">
 <li class="block-list">
 <h5>elementClass</h5>
-<pre><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a> elementClass</pre>
+<pre><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt; elementClass</pre>
 </li>
 <li class="block-list">
 <h5>isMaxIncluded</h5>
