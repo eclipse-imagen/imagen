@@ -45,11 +45,11 @@ public class DisposableNullOpImage extends NullOpImage {
             Method disposeMethod = null;
             try {
                 Class cls = trueSrc.getClass();
-                disposeMethod = cls.getMethod("dispose", null);
+                disposeMethod = cls.getMethod("dispose");
                 if (!disposeMethod.isAccessible()) {
                     AccessibleObject.setAccessible(new AccessibleObject[] {disposeMethod}, true);
                 }
-                disposeMethod.invoke(trueSrc, null);
+                disposeMethod.invoke(trueSrc);
             } catch (Exception e) {
                 // Ignore it.
             }
