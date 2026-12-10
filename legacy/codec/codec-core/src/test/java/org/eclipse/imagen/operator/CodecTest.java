@@ -31,7 +31,7 @@ import org.eclipse.imagen.RenderedOp;
 import org.eclipse.imagen.media.codec.ByteArraySeekableStream;
 import org.junit.Test;
 
-public class BMPTest {
+public class CodecTest {
 
     @Test
     public void testDescriptorsRegistered() throws Exception {
