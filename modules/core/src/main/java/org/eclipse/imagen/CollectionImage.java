@@ -48,7 +48,7 @@ public abstract class CollectionImage implements ImageImageN, Collection {
      */
     protected CollectionImageFactory imageFactory;
 
-    private Boolean isFactorySet = Boolean.FALSE;
+    private boolean isFactorySet;
 
     /** A helper object to manage firing events. */
     protected PropertyChangeSupportImageN eventManager = null;
@@ -121,24 +121,20 @@ public abstract class CollectionImage implements ImageImageN, Collection {
      * @param imageFactory The creating <code>CollectionImageFactory</code> or <code>null</code>
      * @throws IllegalStateException if the corresponding instance variable was already set.
      */
-    public void setImageFactory(CollectionImageFactory imageFactory) {
-        synchronized (isFactorySet) {
-            if (isFactorySet.booleanValue()) {
-                throw new IllegalStateException();
-            }
-            this.imageFactory = imageFactory;
-            isFactorySet = Boolean.TRUE;
+    public synchronized void setImageFactory(CollectionImageFactory imageFactory) {
+        if (isFactorySet) {
+            throw new IllegalStateException();
         }
+        this.imageFactory = imageFactory;
+        isFactorySet = true;
     }
 
     /**
      * If this <code>CollectionImage</code> was created by a <code>CollectionImageFactory</code> then return a reference
      * to that factory; otherwise return <code>null</code>.
      */
-    public CollectionImageFactory getImageFactory() {
-        synchronized (isFactorySet) {
-            return imageFactory;
-        }
+    public synchronized CollectionImageFactory getImageFactory() {
+        return imageFactory;
     }
 
     /* ----- Sink methods. ----- */
