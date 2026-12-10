@@ -1017,7 +1017,7 @@ public class Histogram implements Serializable {
                 for (int b = 0; b < nBins; b++) {
                     // Determine clipped range.
                     int min = Math.max(b - k, 0);
-                    int max = Math.min(b + k, nBins);
+                    int max = Math.min(b + k + 1, nBins);
 
                     // Calculate the offset into the weight array.
                     int offset = k > b ? k - b : 0;
@@ -1041,7 +1041,7 @@ public class Histogram implements Serializable {
                 for (int b = 0; b < nBins; b++) {
                     // Determine clipped range.
                     int min = Math.max(b - k, 0);
-                    int max = Math.min(b + k, nBins);
+                    int max = Math.min(b + k + 1, nBins);
 
                     // Accumulate the total for the range.
                     int acc = 0;
@@ -1050,7 +1050,7 @@ public class Histogram implements Serializable {
                     }
 
                     // Calculate the average for the range.
-                    smoothedCounts[b] = (int) (acc / (double) (max - min + 1) + 0.5);
+                    smoothedCounts[b] = (int) (acc / (double) (max - min) + 0.5);
 
                     // Accumulate total for band.
                     sum += smoothedCounts[b];
@@ -1124,7 +1124,7 @@ public class Histogram implements Serializable {
             for (int b = 0; b < nBins; b++) {
                 // Determine clipped range.
                 int min = Math.max(b - m, 0);
-                int max = Math.min(b + m, nBins);
+                int max = Math.min(b + m + 1, nBins);
 
                 // Calculate the offset into the weight array.
                 int offset = m > b ? m - b : 0;

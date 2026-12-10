@@ -217,16 +217,14 @@ public class HistogramTest {
     @Test
     public void testSmoothed() {
         assertArrayEquals(
-                new int[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 225, 225, 225, 225, 0, 0, 0, 0, 0, 0, 0, 0},
+                new int[] {0, 0, 0, 0, 0, 0, 0, 0, 180, 180, 180, 180, 180, 0, 0, 0, 0, 0, 0, 0, 0},
                 spike().getSmoothed(false, 2).getBins(0));
         assertArrayEquals(
-                new int[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 225, 338, 225, 113, 0, 0, 0, 0, 0, 0, 0, 0},
+                new int[] {0, 0, 0, 0, 0, 0, 0, 0, 100, 200, 300, 200, 100, 0, 0, 0, 0, 0, 0, 0, 0},
                 spike().getSmoothed(true, 2).getBins(0));
-        assertArrayEquals(
-                new int[] {9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10},
-                flat().getSmoothed(false, 2).getBins(0));
         int[] ten = new int[21];
         Arrays.fill(ten, 10);
+        assertArrayEquals(ten, flat().getSmoothed(false, 2).getBins(0));
         assertArrayEquals(ten, flat().getSmoothed(true, 2).getBins(0));
 
         Histogram h = spike();
@@ -237,7 +235,7 @@ public class HistogramTest {
     @Test
     public void testGaussianSmoothed() {
         assertArrayEquals(
-                new int[] {0, 0, 0, 0, 0, 0, 0, 33, 99, 194, 242, 194, 99, 33, 7, 0, 0, 0, 0, 0, 0},
+                new int[] {0, 0, 0, 0, 0, 0, 7, 32, 99, 192, 240, 192, 99, 32, 7, 0, 0, 0, 0, 0, 0},
                 spike().getGaussianSmoothed(1.5).getBins(0));
         int[] ten = new int[21];
         Arrays.fill(ten, 10);
