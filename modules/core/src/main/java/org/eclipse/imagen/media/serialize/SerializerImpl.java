@@ -69,8 +69,8 @@ public final class SerializerImpl implements Serializer {
         ImagingListener listener = ImageUtil.getImagingListener((RenderingHints) null);
         Class<?>[] classes = null;
         try {
-            Method m1 = ssi.getMethod("getSupportedClasses", null);
-            classes = (Class<?>[]) m1.invoke(null, null);
+            Method m1 = ssi.getMethod("getSupportedClasses");
+            classes = (Class<?>[]) m1.invoke(null);
         } catch (java.lang.NoSuchMethodException e) {
             String message = "Unable to retrieve getSupportedClasses() by reflection.";
             listener.errorOccurred(message, new ImagingException(message, e), SerializerImpl.class, false);
@@ -84,8 +84,8 @@ public final class SerializerImpl implements Serializer {
 
         boolean supportsSubclasses = false;
         try {
-            Method m2 = ssi.getMethod("permitsSubclasses", null);
-            Boolean b = (Boolean) m2.invoke(null, null);
+            Method m2 = ssi.getMethod("permitsSubclasses");
+            Boolean b = (Boolean) m2.invoke(null);
             supportsSubclasses = b.booleanValue();
         } catch (java.lang.NoSuchMethodException e) {
             String message = "Unable to retrieve permitsSubclasses() by reflection.";

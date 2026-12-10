@@ -146,7 +146,7 @@ public class ColorModelState extends SerializableStateImpl {
                 try {
                     Class<?> cls = Class.forName(name);
                     Method getInstance = cls.getMethod("getInstance");
-                    cs = (ColorSpace) getInstance.invoke(null, null);
+                    cs = (ColorSpace) getInstance.invoke(null);
 
                 } catch (Exception e) {
                     e.printStackTrace();

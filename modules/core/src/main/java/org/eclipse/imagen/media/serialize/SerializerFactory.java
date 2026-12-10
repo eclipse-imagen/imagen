@@ -138,9 +138,9 @@ public final class SerializerFactory {
                 Vector<Serializer> v = (Vector<Serializer>) value;
                 v.add(0, s);
             } else {
-                Vector<Object> v = new Vector<>(2);
+                Vector<Serializer> v = new Vector<>(2);
                 v.add(0, s);
-                v.add(1, value);
+                v.add(1, (Serializer) value);
                 repository.put(c, v);
             }
         } else {
