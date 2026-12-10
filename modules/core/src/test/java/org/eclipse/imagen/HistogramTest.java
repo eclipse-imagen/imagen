@@ -23,7 +23,7 @@ import java.io.ObjectOutputStream;
 import java.util.Arrays;
 import org.junit.Test;
 
-/** Unit tests for the Histogram class, expected values verified against JAI 1.1.3. */
+/** Unit tests for the Histogram class. */
 public class HistogramTest {
 
     private static final double DELTA = 1E-9;
@@ -273,6 +273,16 @@ public class HistogramTest {
             h.countPixels(raster(dataType), null, 9, 19, 2, 2);
             assertArrayEquals("type " + dataType, bins(5, 7, 13, 15), h.getBins(0));
             assertArrayEquals("type " + dataType, bins(10, 8, 2, 0), h.getBins(1));
+
+            h = new Histogram(16, 0, 16, 2);
+            h.countPixels(raster(dataType), null, 11, 21, 2, 2);
+            assertArrayEquals("type " + dataType, bins(5, 7, 13, 15), h.getBins(0));
+            assertArrayEquals("type " + dataType, bins(10, 8, 2, 0), h.getBins(1));
+
+            h = new Histogram(16, 0, 16, 2);
+            h.countPixels(raster(dataType), null, 13, 23, 2, 2);
+            assertArrayEquals("type " + dataType, bins(15), h.getBins(0));
+            assertArrayEquals("type " + dataType, bins(0), h.getBins(1));
         }
     }
 

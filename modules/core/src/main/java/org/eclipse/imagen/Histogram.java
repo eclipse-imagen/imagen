@@ -788,6 +788,9 @@ public class Histogram implements Serializable {
 
     /** Finds the first pixel at or after <code>pos</code> to be counted. */
     private int startPosition(int pos, int start, int Period) {
+        if (pos <= start) {
+            return start;
+        }
         int t = (pos - start) % Period;
         return t == 0 ? pos : pos + (Period - t);
     }
