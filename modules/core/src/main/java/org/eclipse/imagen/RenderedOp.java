@@ -1021,8 +1021,8 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
 
                     // Replace appropriate source.
                     int collectionIndex = nodeSources.indexOf(evtSrc);
-                    Vector<Object> oldSources = (Vector) nodeSources.clone();
-                    Vector<Object> newSources = (Vector) nodeSources.clone();
+                    Vector<Object> oldSources = new Vector<>(nodeSources);
+                    Vector<Object> newSources = new Vector<>(nodeSources);
                     oldSources.set(collectionIndex, evt.getOldValue());
                     newSources.set(collectionIndex, evt.getNewValue());
 

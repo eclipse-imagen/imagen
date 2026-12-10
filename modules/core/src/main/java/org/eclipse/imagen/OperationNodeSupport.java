@@ -229,8 +229,8 @@ public class OperationNodeSupport implements Serializable {
             // Do nothing unless the DeferredData was already evaluated.
             if (arg != null && eventManager != null) {
                 Vector<Object> params = pb.getParameters();
-                Vector<Object> oldParams = (Vector) params.clone();
-                Vector<Object> newParams = (Vector) params.clone();
+                Vector<Object> oldParams = new Vector<>(params);
+                Vector<Object> newParams = new Vector<>(params);
 
                 oldParams.set(paramIndex, arg);
                 newParams.set(paramIndex, dd.getData());

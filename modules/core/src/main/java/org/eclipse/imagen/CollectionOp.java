@@ -801,8 +801,8 @@ public class CollectionOp extends CollectionImage implements OperationNode, Prop
 
                         // Replace appropriate source.
                         int renderingIndex = nodeSources.indexOf(evt.getSource());
-                        Vector<Object> oldSources = (Vector) nodeSources.clone();
-                        Vector<Object> newSources = (Vector) nodeSources.clone();
+                        Vector<Object> oldSources = new Vector<>(nodeSources);
+                        Vector<Object> newSources = new Vector<>(nodeSources);
                         oldSources.set(renderingIndex, evt.getOldValue());
                         newSources.set(renderingIndex, evt.getNewValue());
 
