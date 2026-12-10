@@ -43,6 +43,10 @@ public final class SimpleCMYKColorSpace extends ColorSpace {
         return o != null && o instanceof SimpleCMYKColorSpace;
     }
 
+    public int hashCode() {
+        return SimpleCMYKColorSpace.class.hashCode();
+    }
+
     public float[] toRGB(float[] colorvalue) {
         float C = colorvalue[0];
         float M = colorvalue[1];
