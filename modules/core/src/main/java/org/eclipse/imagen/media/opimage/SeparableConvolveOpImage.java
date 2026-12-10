@@ -54,7 +54,7 @@ final class SeparableConvolveOpImage extends AreaOpImage {
      * @param kernel a pre-rotated convolution kernel
      */
     public SeparableConvolveOpImage(
-            RenderedImage source, BorderExtender extender, Map config, ImageLayout layout, KernelImageN kernel) {
+            RenderedImage source, BorderExtender extender, Map<?, ?> config, ImageLayout layout, KernelImageN kernel) {
         super(
                 source,
                 layout,

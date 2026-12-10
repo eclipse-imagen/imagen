@@ -265,7 +265,7 @@ public class SubsampleAverageDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {java.lang.Double.class, java.lang.Double.class};
+    private static final Class<?>[] paramClasses = {java.lang.Double.class, java.lang.Double.class};
 
     /** The parameter name list for this operation. */
     private static final String[] paramNames = {"scaleX", "scaleY"};

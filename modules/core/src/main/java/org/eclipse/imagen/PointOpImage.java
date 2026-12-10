@@ -81,7 +81,7 @@ public abstract class PointOpImage extends OpImage {
     // END in-place fields.
 
     /** Fills in the default layout settings. */
-    private static ImageLayout layoutHelper(ImageLayout layout, Vector sources, Map config) {
+    private static ImageLayout layoutHelper(ImageLayout layout, Vector<?> sources, Map<?, ?> config) {
         int numSources = sources.size();
 
         if (numSources < 1) {
@@ -437,7 +437,7 @@ public abstract class PointOpImage extends OpImage {
             //      (source0 instanceof WritableRenderedImage &&
             //       isInPlaceHintSet))
             //
-            Vector source0Sinks = source0.getSinks();
+            Vector<?> source0Sinks = source0.getSinks();
             isInPlaceEnabled = source0 != null
                     && getTileGridXOffset() == source0.getTileGridXOffset()
                     && getTileGridYOffset() == source0.getTileGridYOffset()
@@ -460,9 +460,9 @@ public abstract class PointOpImage extends OpImage {
             // class of which source0 is an instance.
             if (isInPlaceEnabled) {
                 try {
-                    Method getTileMethod = source0.getClass().getMethod("getTile", new Class[] {int.class, int.class});
-                    Class opImageClass = OpImage.class;
-                    Class declaringClass = getTileMethod.getDeclaringClass();
+                    Method getTileMethod = source0.getClass().getMethod("getTile", int.class, int.class);
+                    Class<?> opImageClass = OpImage.class;
+                    Class<?> declaringClass = getTileMethod.getDeclaringClass();
 
                     // Unset in-place flag if getTile() is overridden.
                     if (!declaringClass.equals(opImageClass)) {
@@ -593,8 +593,8 @@ public abstract class PointOpImage extends OpImage {
         // Retrieve the in-place property.
         Object inPlaceProperty = null;
         try {
-            inPlaceProperty = AccessController.doPrivileged(new PrivilegedAction() {
-                public Object run() {
+            inPlaceProperty = AccessController.doPrivileged(new PrivilegedAction<String>() {
+                public String run() {
                     String name = "org.eclipse.imagen.PointOpImage.InPlace";
                     return System.getProperty(name);
                 }

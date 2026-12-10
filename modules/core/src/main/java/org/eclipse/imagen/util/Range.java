@@ -43,7 +43,7 @@ import java.io.Serializable;
 public class Range implements Serializable {
 
     // The class of the elements in this Range.
-    private Class elementClass;
+    private Class<?> elementClass;
 
     // The minimum and maximum values of the range.
     private Comparable minValue, maxValue;
@@ -73,7 +73,7 @@ public class Range implements Serializable {
         // If both minValue and maxValue are null, check whether elementClass
         // is an instanceof Comparable.
         if ((minValue == null) && (maxValue == null)) {
-            Class c = null;
+            Class<?> c = null;
             try {
                 c = Class.forName("java.lang.Comparable");
             } catch (ClassNotFoundException e) {

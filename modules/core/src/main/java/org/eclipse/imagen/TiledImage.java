@@ -222,7 +222,7 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
         if (parent == null) {
             this.tiles = new WritableRaster[tilesX][tilesY];
             this.writers = new int[tilesX][tilesY];
-            tileObservers = new Vector();
+            tileObservers = new Vector<>();
             numWritableTiles = new int[1];
             numWritableTiles[0] = 0;
             ancestorSampleModel = sampleModel;
@@ -421,7 +421,7 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
     private void overlayPixels(WritableRaster tile, RenderedImage im, Area a) {
         ROIShape rs = new ROIShape(a);
         Rectangle bounds = rs.getBounds();
-        LinkedList rectList = rs.getAsRectangleList(
+        LinkedList<?> rectList = rs.getAsRectangleList(
                 bounds.x, bounds.y,
                 bounds.width, bounds.height);
         int numRects = rectList.size();
@@ -967,7 +967,7 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
         if (writers[tileX - minTileX][tileY - minTileY] == 1) {
             numWritableTiles[0]++;
 
-            Enumeration e = tileObservers.elements();
+            Enumeration<?> e = tileObservers.elements();
             while (e.hasMoreElements()) {
                 TileObserver t = (TileObserver) e.nextElement();
                 t.tileUpdate(this, tileX, tileY, true);
@@ -1007,7 +1007,7 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
         if (writers[tileX - minTileX][tileY - minTileY] == 0) {
             numWritableTiles[0]--;
 
-            Enumeration e = tileObservers.elements();
+            Enumeration<?> e = tileObservers.elements();
             while (e.hasMoreElements()) {
                 TileObserver t = (TileObserver) e.nextElement();
                 t.tileUpdate(this, tileX, tileY, false);
@@ -1117,7 +1117,7 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
         }
 
         // Get the Rectangle list representation of the ROI.
-        LinkedList rectList = roi.getAsRectangleList(
+        LinkedList<?> rectList = roi.getAsRectangleList(
                 rBounds.x, rBounds.y,
                 rBounds.width, rBounds.height);
 
@@ -1188,7 +1188,7 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
         Point[] indices = null;
 
         if (hasTileWriters()) {
-            Vector v = new Vector();
+            Vector<Point> v = new Vector<>();
             int count = 0;
 
             for (int j = 0; j < tilesY; j++) {
@@ -1202,7 +1202,7 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
 
             indices = new Point[count];
             for (int k = 0; k < count; k++) {
-                indices[k] = (Point) v.elementAt(k);
+                indices[k] = v.elementAt(k);
             }
         }
 
@@ -1396,9 +1396,9 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
                 if (roiShape != null) {
                     invalidArea.intersect(new Area(roiShape));
                 } else {
-                    LinkedList rectList = srcROI.getAsRectangleList(
+                    LinkedList<?> rectList = srcROI.getAsRectangleList(
                             invalidBounds.x, invalidBounds.y, invalidBounds.width, invalidBounds.height);
-                    Iterator it = rectList.iterator();
+                    Iterator<?> it = rectList.iterator();
                     while (it.hasNext() && !invalidArea.isEmpty()) {
                         invalidArea.intersect(new Area((Rectangle) it.next()));
                     }
@@ -1437,12 +1437,12 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
                         oldInvalidArea.subtract(new Area(roiShape));
                     } else {
                         Rectangle oldInvalidBounds = oldInvalidArea.getBounds();
-                        LinkedList rectList = srcROI.getAsRectangleList(
+                        LinkedList<?> rectList = srcROI.getAsRectangleList(
                                 oldInvalidBounds.x,
                                 oldInvalidBounds.y,
                                 oldInvalidBounds.width,
                                 oldInvalidBounds.height);
-                        Iterator it = rectList.iterator();
+                        Iterator<?> it = rectList.iterator();
                         while (it.hasNext() && !oldInvalidArea.isEmpty()) {
                             oldInvalidArea.subtract(new Area((Rectangle) it.next()));
                         }
@@ -1458,7 +1458,7 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
                 eventManager.firePropertyChange(irEvt);
 
                 // Fire an event to all PropertyChangeListener sinks.
-                Vector sinks = getSinks();
+                Vector<?> sinks = getSinks();
                 if (sinks != null) {
                     int numSinks = sinks.size();
                     for (int i = 0; i < numSinks; i++) {

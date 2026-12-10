@@ -231,7 +231,7 @@ public class WritablePropertySourceImpl extends PropertySourceImpl implements Wr
     public void addProperties(Map propertyMap) {
         if (propertyMap != null) {
             synchronized (properties) {
-                Iterator keys = propertyMap.keySet().iterator();
+                Iterator<?> keys = propertyMap.keySet().iterator();
                 while (keys.hasNext()) {
                     Object key = keys.next();
                     if (key instanceof String) {
@@ -298,7 +298,7 @@ public class WritablePropertySourceImpl extends PropertySourceImpl implements Wr
      */
     public void clearPropertyMap() {
         synchronized (properties) {
-            Iterator keys = properties.keySet().iterator();
+            Iterator<?> keys = properties.keySet().iterator();
             while (keys.hasNext()) {
                 CaselessStringKey key = (CaselessStringKey) keys.next();
                 Object oldValue = properties.get(key);
@@ -334,7 +334,7 @@ public class WritablePropertySourceImpl extends PropertySourceImpl implements Wr
      */
     public void clearCachedProperties() {
         synchronized (properties) {
-            Iterator names = cachedPropertyNames.iterator();
+            Iterator<?> names = cachedPropertyNames.iterator();
             while (names.hasNext()) {
                 CaselessStringKey name = (CaselessStringKey) names.next();
                 Object oldValue = properties.remove(name);
@@ -355,7 +355,7 @@ public class WritablePropertySourceImpl extends PropertySourceImpl implements Wr
      */
     public void removePropertySource(PropertySource propertySource) {
         synchronized (properties) {
-            Iterator keys = propertySources.keySet().iterator();
+            Iterator<?> keys = propertySources.keySet().iterator();
             while (keys.hasNext()) {
                 Object ps = propertySources.get(keys.next());
                 if (ps.equals(propertySource)) {

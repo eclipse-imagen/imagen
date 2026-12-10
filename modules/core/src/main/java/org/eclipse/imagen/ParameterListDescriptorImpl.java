@@ -43,7 +43,7 @@ public class ParameterListDescriptorImpl implements ParameterListDescriptor, jav
      * The <code>Class</code> type of each parameter. There is one-to-one mapping between this and <code>paramNames
      * </code>.
      */
-    private Class[] paramClasses;
+    private Class<?>[] paramClasses;
 
     /**
      * The default values for of each parameter. There is one-to-one mapping between this and <code>paramNames</code>.
@@ -94,7 +94,7 @@ public class ParameterListDescriptorImpl implements ParameterListDescriptor, jav
 
         // Look for all parameters which are instance of EnumeratedParameter.
         int numFields = fields.length;
-        Set valueSet = null;
+        Set<Object> valueSet = null;
 
         // Look for all fields which are static, final
         // instances of the class of this parameter.
@@ -110,7 +110,7 @@ public class ParameterListDescriptorImpl implements ParameterListDescriptor, jav
                 }
                 if (paramClass.isInstance(fieldValue)) {
                     if (valueSet == null) {
-                        valueSet = new HashSet();
+                        valueSet = new HashSet<>();
                     }
 
                     if (valueSet.contains(fieldValue)) {
@@ -142,7 +142,7 @@ public class ParameterListDescriptorImpl implements ParameterListDescriptor, jav
                 validParamValues = new Object[numParams];
             }
 
-            Class enumeratedClass = EnumeratedParameter.class;
+            Class<?> enumeratedClass = EnumeratedParameter.class;
 
             for (int i = 0; i < numParams; i++) {
                 if (validParamValues[i] != null) continue;
@@ -268,7 +268,7 @@ public class ParameterListDescriptorImpl implements ParameterListDescriptor, jav
             //
             if (validParamValues != null) {
 
-                Class enumeratedClass = EnumeratedParameter.class;
+                Class<?> enumeratedClass = EnumeratedParameter.class;
 
                 for (int i = 0; i < numParams; i++) {
 
@@ -385,7 +385,7 @@ public class ParameterListDescriptorImpl implements ParameterListDescriptor, jav
      */
     public String[] getEnumeratedParameterNames() {
 
-        Vector v = new Vector();
+        Vector<String> v = new Vector<>();
 
         for (int i = 0; i < numParams; i++) {
             if (EnumeratedParameter.class.isAssignableFrom(paramClasses[i])) v.add(paramNames[i]);
@@ -393,7 +393,7 @@ public class ParameterListDescriptorImpl implements ParameterListDescriptor, jav
 
         if (v.size() <= 0) return null;
 
-        return (String[]) v.toArray(new String[0]);
+        return v.toArray(new String[0]);
     }
 
     /**
@@ -416,7 +416,7 @@ public class ParameterListDescriptorImpl implements ParameterListDescriptor, jav
         if (!EnumeratedParameter.class.isAssignableFrom(paramClasses[i]))
             throw new IllegalArgumentException(parameterName + ": is not an enumerated parameter.");
 
-        Set enumSet = (Set) getValidParamValue(i);
+        Set<?> enumSet = (Set<?>) getValidParamValue(i);
 
         if (enumSet == null) return null;
 

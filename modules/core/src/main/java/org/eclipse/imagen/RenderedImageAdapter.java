@@ -74,7 +74,7 @@ public class RenderedImageAdapter extends PlanarImage {
             // Merge the name arrays.
 
             // Allocate a Set.
-            Set nameSet = new HashSet((localNames.length + sourceNames.length) / 2);
+            Set<CaselessStringKey> nameSet = new HashSet<>((localNames.length + sourceNames.length) / 2);
 
             // Add source names first as they have lower priority.
             int numSourceNames = sourceNames.length;
@@ -186,7 +186,7 @@ public class RenderedImageAdapter extends PlanarImage {
      */
     public final Class getPropertyClass(String name) {
         // Get the class if the property is local.
-        Class propClass = super.getPropertyClass(name);
+        Class<?> propClass = super.getPropertyClass(name);
 
         // If not local ...
         if (propClass == null) {

@@ -94,7 +94,8 @@ public class ConstantDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {java.lang.Float.class, java.lang.Float.class, java.lang.Number[].class
+    private static final Class<?>[] paramClasses = {
+        java.lang.Float.class, java.lang.Float.class, java.lang.Number[].class
     };
 
     /** The parameter name list for this operation. */

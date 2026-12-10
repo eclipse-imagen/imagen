@@ -126,7 +126,7 @@ public class RecyclingTileFactory extends Observable implements TileFactory, Til
      * corresponding to each key is an <code>ArrayList</code> of <code>SoftReferences</code> to the internal data banks
      * of <code>DataBuffer</code>s of tiles wherein the data bank array has the type and dimensions implied by the key.
      */
-    private HashMap recycledArrays = new HashMap(32);
+    private HashMap<Long, ArrayList<SoftReference<Object>>> recycledArrays = new HashMap<>(32);
 
     /** The amount of memory currrently used for array storage. */
     private long memoryUsed = 0L;
@@ -160,7 +160,7 @@ public class RecyclingTileFactory extends Observable implements TileFactory, Til
     }
 
     /** Returns a <code>SoftReference</code> to the internal bank data of the <code>DataBuffer</code>. */
-    private static SoftReference getBankReference(DataBuffer db) {
+    private static SoftReference<Object> getBankReference(DataBuffer db) {
         Object array = null;
 
         switch (db.getDataType()) {
@@ -186,7 +186,7 @@ public class RecyclingTileFactory extends Observable implements TileFactory, Til
                 throw new UnsupportedOperationException("Unsupported data type.");
         }
 
-        return new SoftReference(array);
+        return new SoftReference<>(array);
     }
 
     /** Returns the amount of memory (in bytes) used by the supplied data bank array. */
@@ -368,21 +368,15 @@ public class RecyclingTileFactory extends Observable implements TileFactory, Til
         }
 
         synchronized (recycledArrays) {
-            Object value = recycledArrays.get(key);
-            ArrayList arrays = null;
-            if (value != null) {
-                arrays = (ArrayList) value;
-            } else {
-                arrays = new ArrayList();
+            ArrayList<SoftReference<Object>> arrays = recycledArrays.get(key);
+            if (arrays == null) {
+                arrays = new ArrayList<>();
+                recycledArrays.put(key, arrays);
             }
 
             memoryUsed += getDataBankSize(db.getDataType(), db.getNumBanks(), db.getSize());
 
             arrays.add(getBankReference(db));
-
-            if (value == null) {
-                recycledArrays.put(key, arrays);
-            }
         }
     }
 
@@ -396,12 +390,11 @@ public class RecyclingTileFactory extends Observable implements TileFactory, Til
         }
 
         synchronized (recycledArrays) {
-            Object value = recycledArrays.get(key);
+            ArrayList<SoftReference<Object>> arrays = recycledArrays.get(key);
 
-            if (value != null) {
-                ArrayList arrays = (ArrayList) value;
+            if (arrays != null) {
                 for (int idx = arrays.size() - 1; idx >= 0; idx--) {
-                    SoftReference bankRef = (SoftReference) arrays.remove(idx);
+                    SoftReference<Object> bankRef = arrays.remove(idx);
                     memoryUsed -= getDataBankSize(arrayType, (int) numBanks, (int) arrayLength);
                     if (idx == 0) {
                         recycledArrays.remove(key);

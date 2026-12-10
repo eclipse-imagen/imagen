@@ -39,7 +39,7 @@ class TransposePropertyGenerator extends PropertyGeneratorImpl {
 
     /** Constructor. */
     public TransposePropertyGenerator() {
-        super(new String[] {"ROI"}, new Class[] {ROI.class}, new Class[] {RenderedOp.class});
+        super(new String[] {"ROI"}, new Class<?>[] {ROI.class}, new Class<?>[] {RenderedOp.class});
     }
 
     /**
@@ -174,7 +174,7 @@ public class TransposeDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {TransposeType.class};
+    private static final Class<?>[] paramClasses = {TransposeType.class};
 
     /** The parameter name list for this operation. */
     private static final String[] paramNames = {"type"};

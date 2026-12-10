@@ -109,7 +109,7 @@ final class Snapshot extends PlanarImage {
     Snapshot prev;
 
     /** A set of cached TileCopy elements. */
-    Hashtable tiles = new Hashtable();
+    Hashtable<Point, TileCopy> tiles = new Hashtable<>();
 
     /** True if <code>dispose()</code> has been called. */
     boolean disposed = false;
@@ -225,7 +225,7 @@ final class Snapshot extends PlanarImage {
             // If there is a previous node, push tiles back to it
             if (prev != null) {
                 // Push tiles back to the previous Snapshot
-                Enumeration enumeration = tiles.elements();
+                Enumeration<TileCopy> enumeration = tiles.elements();
                 while (enumeration.hasMoreElements()) {
                     TileCopy tc = (TileCopy) enumeration.nextElement();
                     if (!prev.hasTile(tc.tileX, tc.tileY)) {
@@ -292,7 +292,7 @@ public class SnapshotImage extends PlanarImage implements TileObserver {
     private Snapshot tail = null;
 
     /** The set of active tiles, represented as a HashSet of Points. */
-    private HashSet activeTiles = new HashSet();
+    private HashSet<Point> activeTiles = new HashSet<>();
 
     /**
      * Constructs a <code>SnapshotImage</code> from a <code>PlanarImage</code> source.
@@ -382,7 +382,7 @@ public class SnapshotImage extends PlanarImage implements TileObserver {
             Snapshot snap = new Snapshot(this);
 
             // For each active tile:
-            Iterator iter = activeTiles.iterator();
+            Iterator<Point> iter = activeTiles.iterator();
             while (iter.hasNext()) {
                 Point p = (Point) iter.next();
 
