@@ -17,6 +17,8 @@
  */
 package org.eclipse.imagen;
 
+import java.util.Objects;
+
 /**
  * A class which associates a <code>PlanarImage</code> with an attribute of unspecified type. The class is itself a
  * <code>PlanarImage</code> equivalent to the one which it wraps.
@@ -64,6 +66,11 @@ public class AttributedImage extends RenderedImageAdapter {
         }
 
         return false;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getImage(), attribute);
     }
 
     /** toString() method. */

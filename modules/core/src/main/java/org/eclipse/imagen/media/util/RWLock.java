@@ -112,6 +112,11 @@ public final class RWLock {
         public boolean equals(Object o) {
             return key == ((ReaderWriter) o).key;
         }
+
+        @Override
+        public int hashCode() {
+            return System.identityHashCode(key);
+        }
     }
 
     /**
