@@ -21,6 +21,7 @@ import java.awt.RenderingHints;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Hashtable;
+import java.util.List;
 import java.util.Vector;
 
 /**
@@ -95,7 +96,7 @@ public final class SerializerFactory {
      * <code>Serializer</code> hashed by supported <code>Class</code>. The value is a <code>Serializer</code> if there
      * is only one for the given <code>Class</code> or a <code>Vector</code> if there are more.
      */
-    private static Hashtable repository = new Hashtable();
+    private static Hashtable<Class<?>, Object> repository = new Hashtable<>();
 
     /** Singleton instance of <code>Serializer</code> for use with already <code>Serializable</code> classes. */
     private static Serializer serializableSerializer = new SerSerializer();
@@ -128,16 +129,18 @@ public final class SerializerFactory {
             throw new IllegalArgumentException("The method parameter(s) may not be null.");
         }
 
-        Class c = s.getSupportedClass();
+        Class<?> c = s.getSupportedClass();
 
         if (repository.containsKey(c)) {
             Object value = repository.get(c);
             if (value instanceof Vector) {
-                ((Vector) value).add(0, s);
-            } else {
-                Vector v = new Vector(2);
+                @SuppressWarnings("unchecked")
+                Vector<Serializer> v = (Vector<Serializer>) value;
                 v.add(0, s);
-                v.add(1, value);
+            } else {
+                Vector<Serializer> v = new Vector<>(2);
+                v.add(0, s);
+                v.add(1, (Serializer) value);
                 repository.put(c, v);
             }
         } else {
@@ -156,11 +159,11 @@ public final class SerializerFactory {
             throw new IllegalArgumentException("The method parameter(s) may not be null.");
         }
 
-        Class c = s.getSupportedClass();
+        Class<?> c = s.getSupportedClass();
         Object value = repository.get(c);
         if (value != null) {
             if (value instanceof Vector) {
-                Vector v = (Vector) value;
+                Vector<?> v = (Vector<?>) value;
                 v.remove(s);
                 if (v.size() == 1) {
                     repository.put(c, v.get(0));
@@ -188,7 +191,7 @@ public final class SerializerFactory {
         if (value == null && Serializable.class.isAssignableFrom(c)) {
             result = new Serializer[] {serializableSerializer};
         } else if (value instanceof Vector) {
-            result = (Serializer[]) ((Vector) value).toArray(new Serializer[0]);
+            result = ((Vector<?>) value).toArray(new Serializer[0]);
         } else if (value != null) {
             result = new Serializer[] {(Serializer) value};
         }
@@ -218,9 +221,9 @@ public final class SerializerFactory {
 
         // If null, attempt to find a superclass Serializer.
         if (value == null) {
-            Class theClass = c;
+            Class<?> theClass = c;
             while (theClass != java.lang.Object.class) {
-                Class theSuperclass = theClass.getSuperclass();
+                Class<?> theSuperclass = theClass.getSuperclass();
                 if (isSupportedClass(theSuperclass)) {
                     Serializer s = getSerializer(theSuperclass);
                     if (s.permitsSubclasses()) {
@@ -237,7 +240,7 @@ public final class SerializerFactory {
         }
 
         // Return the highest priority Serializer or null.
-        return value instanceof Vector ? (Serializer) ((Vector) value).get(0) : (Serializer) value;
+        return value instanceof Vector ? (Serializer) ((Vector<?>) value).get(0) : (Serializer) value;
     }
 
     /**
@@ -265,7 +268,7 @@ public final class SerializerFactory {
      * @return An array of all supported classes and interfaces.
      */
     public static Class[] getSupportedClasses() {
-        Class[] classes = new Class[repository.size() + 1];
+        Class<?>[] classes = new Class<?>[repository.size() + 1];
         repository.keySet().toArray(classes);
         classes[classes.length - 1] = Serializable.class;
         return classes;
@@ -288,15 +291,15 @@ public final class SerializerFactory {
             throw new IllegalArgumentException("The method parameter(s) may not be null.");
         }
 
-        Class deserializedClass = null;
+        Class<?> deserializedClass = null;
 
         // Try to find a superclass Serializer.
         if (isSupportedClass(c)) {
             deserializedClass = c;
         } else {
-            Class theClass = c;
+            Class<?> theClass = c;
             while (theClass != java.lang.Object.class) {
-                Class theSuperclass = theClass.getSuperclass();
+                Class<?> theSuperclass = theClass.getSuperclass();
                 if (isSupportedClass(theSuperclass)) {
                     Serializer s = getSerializer(theSuperclass);
                     if (s.permitsSubclasses()) {
@@ -336,7 +339,7 @@ public final class SerializerFactory {
             return NULL_STATE;
         }
 
-        Class c = o.getClass();
+        Class<?> c = o.getClass();
         SerializableState state = null;
         if (isSupportedClass(c)) {
             // Found an explicit Serializer.
@@ -344,9 +347,9 @@ public final class SerializerFactory {
             state = s.getState(o, h);
         } else {
             // Try to find a superclass Serializer.
-            Class theClass = c;
+            Class<?> theClass = c;
             while (theClass != java.lang.Object.class) {
-                Class theSuperclass = theClass.getSuperclass();
+                Class<?> theSuperclass = theClass.getSuperclass();
                 if (isSupportedClass(theSuperclass)) {
                     Serializer s = getSerializer(theSuperclass);
                     if (s.permitsSubclasses()) {
@@ -360,14 +363,14 @@ public final class SerializerFactory {
             if (state == null) {
 
                 // Try an interface Serializer.
-                Class[] interfaces = getInterfaces(c);
-                Vector serializers = null;
+                Class<?>[] interfaces = getInterfaces(c);
+                Vector<Serializer> serializers = null;
                 int numInterfaces = (interfaces == null) ? 0 : interfaces.length;
                 for (int i = 0; i < numInterfaces; i++) {
-                    Class iface = interfaces[i];
+                    Class<?> iface = interfaces[i];
                     if (isSupportedClass(iface)) {
                         if (serializers == null) {
-                            serializers = new Vector();
+                            serializers = new Vector<>();
                         }
                         serializers.add(getSerializer(iface));
                     }
@@ -378,9 +381,9 @@ public final class SerializerFactory {
                     throw new IllegalArgumentException(
                             "The supplied Object is not an instance of a supported class and does not implement a supported interface.");
                 } else if (numSupportedInterfaces == 1) {
-                    state = ((Serializer) serializers.get(0)).getState(o, h);
+                    state = serializers.get(0).getState(o, h);
                 } else {
-                    Serializer[] sArray = (Serializer[]) serializers.toArray(new Serializer[0]);
+                    Serializer[] sArray = serializers.toArray(new Serializer[0]);
                     state = new InterfaceState(o, sArray, h);
                 }
             }
@@ -390,15 +393,15 @@ public final class SerializerFactory {
     }
 
     /** Retrieve the interfaces implemented by the specified class and all its superclasses. */
-    private static Class[] getInterfaces(Class c) {
+    private static Class<?>[] getInterfaces(Class<?> c) {
         if (c == null) {
             throw new IllegalArgumentException("The method parameter(s) may not be null.");
         }
 
-        ArrayList interfaces = new ArrayList();
-        Class laClasse = c;
+        List<Class<?>> interfaces = new ArrayList<>();
+        Class<?> laClasse = c;
         while (!(laClasse == java.lang.Object.class)) {
-            Class[] iFaces = laClasse.getInterfaces();
+            Class<?>[] iFaces = laClasse.getInterfaces();
             if (iFaces != null) {
                 for (int i = 0; i < iFaces.length; i++) {
                     interfaces.add(iFaces[i]);
@@ -407,7 +410,7 @@ public final class SerializerFactory {
             laClasse = laClasse.getSuperclass();
         }
 
-        return interfaces.size() == 0 ? null : (Class[]) interfaces.toArray(new Class[interfaces.size()]);
+        return interfaces.size() == 0 ? null : interfaces.toArray(new Class<?>[interfaces.size()]);
     }
 
     /**

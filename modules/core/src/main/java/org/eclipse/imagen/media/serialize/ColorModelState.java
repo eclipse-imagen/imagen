@@ -117,8 +117,8 @@ public class ColorModelState extends SerializableStateImpl {
             Object object = cs;
             boolean flag = false;
             try {
-                Class cls = cs.getClass();
-                Method getInstance = cls.getMethod("getInstance", null);
+                Class<?> cls = cs.getClass();
+                Method getInstance = cls.getMethod("getInstance");
                 if (Modifier.isPublic(cls.getModifiers())) {
                     flag = true;
                     object = cls.getName();
@@ -144,9 +144,9 @@ public class ColorModelState extends SerializableStateImpl {
             if (in.readBoolean()) {
                 String name = (String) in.readObject();
                 try {
-                    Class cls = Class.forName(name);
-                    Method getInstance = cls.getMethod("getInstance", null);
-                    cs = (ColorSpace) getInstance.invoke(null, null);
+                    Class<?> cls = Class.forName(name);
+                    Method getInstance = cls.getMethod("getInstance");
+                    cs = (ColorSpace) getInstance.invoke(null);
 
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -162,7 +162,7 @@ public class ColorModelState extends SerializableStateImpl {
     }
 
     public static Class[] getSupportedClasses() {
-        return new Class[] {
+        return new Class<?>[] {
             ComponentColorModel.class,
             FloatDoubleColorModel.class,
             IndexColorModel.class,

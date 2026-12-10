@@ -111,11 +111,11 @@ public final class Service {
 
     private Service() {}
 
-    private static void fail(Class service, String msg) throws ServiceConfigurationError {
+    private static void fail(Class<?> service, String msg) throws ServiceConfigurationError {
         throw new ServiceConfigurationError(service.getName() + ": " + msg);
     }
 
-    private static void fail(Class service, URL u, int line, String msg) throws ServiceConfigurationError {
+    private static void fail(Class<?> service, URL u, int line, String msg) throws ServiceConfigurationError {
         fail(service, u + ":" + line + ": " + msg);
     }
 
@@ -123,7 +123,8 @@ public final class Service {
      * Parse a single line from the given configuration file, adding the name on the line to both the names list and the
      * returned set iff the name is not already a member of the returned set.
      */
-    private static int parseLine(Class service, URL u, BufferedReader r, int lc, List names, Set returned)
+    private static int parseLine(
+            Class<?> service, URL u, BufferedReader r, int lc, List<String> names, Set<String> returned)
             throws IOException, ServiceConfigurationError {
         String ln = r.readLine();
         if (ln == null) {
@@ -163,10 +164,11 @@ public final class Service {
      * @throws ServiceConfigurationError If an I/O error occurs while reading from the given URL, or if a
      *     configuration-file format error is detected
      */
-    private static Iterator parse(Class service, URL u, Set returned) throws ServiceConfigurationError {
+    private static Iterator<String> parse(Class<?> service, URL u, Set<String> returned)
+            throws ServiceConfigurationError {
         InputStream in = null;
         BufferedReader r = null;
-        ArrayList names = new ArrayList();
+        List<String> names = new ArrayList<>();
         try {
             in = u.openStream();
             r = new BufferedReader(new InputStreamReader(in, "utf-8"));
@@ -187,16 +189,16 @@ public final class Service {
     }
 
     /** Private inner class implementing fully-lazy provider lookup */
-    private static class LazyIterator implements Iterator {
+    private static class LazyIterator implements Iterator<Object> {
 
-        Class service;
+        Class<?> service;
         ClassLoader loader;
-        Enumeration configs = null;
-        Iterator pending = null;
-        Set returned = new TreeSet();
+        Enumeration<URL> configs = null;
+        Iterator<String> pending = null;
+        Set<String> returned = new TreeSet<>();
         String nextName = null;
 
-        private LazyIterator(Class service, ClassLoader loader) {
+        private LazyIterator(Class<?> service, ClassLoader loader) {
             this.service = service;
             this.loader = loader;
         }
@@ -220,9 +222,9 @@ public final class Service {
                     if (!configs.hasMoreElements()) {
                         return false;
                     }
-                    pending = parse(service, (URL) configs.nextElement(), returned);
+                    pending = parse(service, configs.nextElement(), returned);
                 }
-                String cn = (String) pending.next();
+                String cn = pending.next();
                 if (allowedServiceProviderClasses.contains(cn)) {
                     nextName = cn;
                 } else {

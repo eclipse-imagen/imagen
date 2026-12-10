@@ -28,7 +28,7 @@ import org.eclipse.imagen.RenderedOp;
 public class AreaOpPropertyGenerator extends PropertyGeneratorImpl {
     /** Constructor. */
     public AreaOpPropertyGenerator() {
-        super(new String[] {"ROI"}, new Class[] {ROI.class}, new Class[] {RenderedOp.class});
+        super(new String[] {"ROI"}, new Class<?>[] {ROI.class}, new Class<?>[] {RenderedOp.class});
     }
 
     /**

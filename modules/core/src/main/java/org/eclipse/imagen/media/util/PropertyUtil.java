@@ -25,7 +25,6 @@ import java.io.InputStream;
 import java.security.AccessController;
 import java.security.PrivilegedAction;
 import java.util.Hashtable;
-import java.util.Iterator;
 import java.util.Objects;
 import java.util.PropertyResourceBundle;
 import java.util.ResourceBundle;
@@ -84,8 +83,8 @@ public class PropertyUtil {
         // try to load the file from either $java_home/ext/jai_core.jar
         // or $java_home/jai_core.jar.  The ext is where it should be
         // when the bug finally gets fixed.
-        PrivilegedAction p = new PrivilegedAction() {
-            public Object run() {
+        PrivilegedAction<InputStream> p = new PrivilegedAction<>() {
+            public InputStream run() {
                 String localHome = null;
                 String localUrlHeader = null;
                 if (home != null) {
@@ -116,7 +115,7 @@ public class PropertyUtil {
             }
         };
 
-        return (InputStream) AccessController.doPrivileged(p);
+        return AccessController.doPrivileged(p);
     }
 
     private static InputStream getFileFromJar(String jarFilename, String path) throws Exception {
@@ -223,7 +222,7 @@ public class PropertyUtil {
 
         prefix = prefix.toLowerCase();
 
-        Vector names = new Vector();
+        Vector<String> names = new Vector<>();
         for (int i = 0; i < propertyNames.length; i++) {
             if (propertyNames[i].toLowerCase().startsWith(prefix)) {
                 names.addElement(propertyNames[i]);
@@ -235,12 +234,6 @@ public class PropertyUtil {
         }
 
         // Copy the strings from the Vector over to a String array.
-        String prefixNames[] = new String[names.size()];
-        int count = 0;
-        for (Iterator it = names.iterator(); it.hasNext(); ) {
-            prefixNames[count++] = (String) it.next();
-        }
-
-        return prefixNames;
+        return names.toArray(new String[0]);
     }
 }

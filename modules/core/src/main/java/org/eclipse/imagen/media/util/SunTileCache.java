@@ -66,13 +66,13 @@ public final class SunTileCache extends Observable implements TileCache, CacheDi
      * The tile cache. A Hashtable is used to cache the tiles. The "key" is a <code>Object</code> determined based on
      * tile owner's UID if any or hashCode if the UID doesn't exist, and tile index. The "value" is a SunCachedTile.
      */
-    private Hashtable cache;
+    private Hashtable<Object, SunCachedTile> cache;
 
     /**
      * Sorted (Tree) Set used with tile metrics. Adds another level of metrics used to determine which tiles are removed
      * during memoryControl().
      */
-    private SortedSet cacheSortedSet;
+    private SortedSet<SunCachedTile> cacheSortedSet;
 
     /** The memory capacity of the cache. */
     private long memoryCapacity;
@@ -155,7 +155,7 @@ public final class SunTileCache extends Observable implements TileCache, CacheDi
 
         // try to get a prime number (more efficient?)
         // lower values of LOAD_FACTOR increase speed, decrease space efficiency
-        cache = new Hashtable(DEFAULT_HASHTABLE_CAPACITY, LOAD_FACTOR);
+        cache = new Hashtable<>(DEFAULT_HASHTABLE_CAPACITY, LOAD_FACTOR);
     }
 
     /**
@@ -196,7 +196,7 @@ public final class SunTileCache extends Observable implements TileCache, CacheDi
         // This tile is not in the cache; create a new SunCachedTile.
         // else just update. (code inlined for performance).
         Object key = SunCachedTile.hashKey(owner, tileX, tileY);
-        SunCachedTile ct = (SunCachedTile) cache.get(key);
+        SunCachedTile ct = cache.get(key);
 
         if (ct != null) {
             // tile is cached, inlines update()
@@ -285,7 +285,7 @@ public final class SunTileCache extends Observable implements TileCache, CacheDi
         }
 
         Object key = SunCachedTile.hashKey(owner, tileX, tileY);
-        SunCachedTile ct = (SunCachedTile) cache.get(key);
+        SunCachedTile ct = cache.get(key);
 
         if (ct != null) {
             // Notify observers that a tile is about to be removed.
@@ -298,7 +298,7 @@ public final class SunTileCache extends Observable implements TileCache, CacheDi
             setChanged();
             notifyObservers(ct);
 
-            ct = (SunCachedTile) cache.remove(key);
+            ct = cache.remove(key);
 
             // recalculate memoryUsage only if tile is actually removed
             if (ct != null) {
@@ -369,7 +369,7 @@ public final class SunTileCache extends Observable implements TileCache, CacheDi
         }
 
         Object key = SunCachedTile.hashKey(owner, tileX, tileY);
-        SunCachedTile ct = (SunCachedTile) cache.get(key);
+        SunCachedTile ct = cache.get(key);
 
         if (ct == null) {
             missCount++;
@@ -432,7 +432,7 @@ public final class SunTileCache extends Observable implements TileCache, CacheDi
             int maxTy = minTy + owner.getNumYTiles();
 
             // arbitrarily set a temporary vector size
-            Vector temp = new Vector(10, 20);
+            Vector<Raster> temp = new Vector<>(10, 20);
 
             for (int y = minTy; y < maxTy; y++) {
                 for (int x = minTx; x < maxTx; x++) {
@@ -441,7 +441,7 @@ public final class SunTileCache extends Observable implements TileCache, CacheDi
                     // ************************
                     Raster raster = null;
                     Object key = SunCachedTile.hashKey(owner, x, y);
-                    SunCachedTile ct = (SunCachedTile) cache.get(key);
+                    SunCachedTile ct = cache.get(key);
 
                     if (ct == null) {
                         raster = null;
@@ -487,7 +487,7 @@ public final class SunTileCache extends Observable implements TileCache, CacheDi
 
             int tmpsize = temp.size();
             if (tmpsize > 0) {
-                tiles = (Raster[]) temp.toArray(new Raster[tmpsize]);
+                tiles = temp.toArray(new Raster[tmpsize]);
             }
         }
 
@@ -539,7 +539,7 @@ public final class SunTileCache extends Observable implements TileCache, CacheDi
             Raster tile = tiles[i];
 
             Object key = SunCachedTile.hashKey(owner, tileX, tileY);
-            SunCachedTile ct = (SunCachedTile) cache.get(key);
+            SunCachedTile ct = cache.get(key);
 
             if (ct != null) {
                 // tile is cached, inlines update()
@@ -639,7 +639,7 @@ public final class SunTileCache extends Observable implements TileCache, CacheDi
             int tileY = tileIndices[i].y;
 
             Object key = SunCachedTile.hashKey(owner, tileX, tileY);
-            SunCachedTile ct = (SunCachedTile) cache.get(key);
+            SunCachedTile ct = cache.get(key);
 
             if (ct == null) {
                 tiles[i] = null;
@@ -692,7 +692,7 @@ public final class SunTileCache extends Observable implements TileCache, CacheDi
         // to it in the hash map is null. It is not enough
         // to just set the object to null.
         //
-        Enumeration keys = cache.keys(); // all keys in Hashtable
+        Enumeration<Object> keys = cache.keys(); // all keys in Hashtable
 
         // reset counters before diagnostics
         hitCount = 0;
@@ -700,7 +700,7 @@ public final class SunTileCache extends Observable implements TileCache, CacheDi
 
         while (keys.hasMoreElements()) {
             Object key = keys.nextElement();
-            SunCachedTile ct = (SunCachedTile) cache.remove(key);
+            SunCachedTile ct = cache.remove(key);
 
             // recalculate memoryUsage only if tile is actually removed
             if (ct != null) {
@@ -736,12 +736,12 @@ public final class SunTileCache extends Observable implements TileCache, CacheDi
         }
 
         if (memoryCapacity > 0) {
-            cache = new Hashtable(DEFAULT_HASHTABLE_CAPACITY, LOAD_FACTOR);
+            cache = new Hashtable<>(DEFAULT_HASHTABLE_CAPACITY, LOAD_FACTOR);
         }
 
         if (cacheSortedSet != null) {
             cacheSortedSet.clear();
-            cacheSortedSet = Collections.synchronizedSortedSet(new TreeSet(comparator));
+            cacheSortedSet = createSortedSet();
         }
 
         // force reset after diagnostics
@@ -887,10 +887,10 @@ public final class SunTileCache extends Observable implements TileCache, CacheDi
         long limit = (long) (memoryCapacity * memoryThreshold);
 
         while (memoryUsage > limit && last != null) {
-            SunCachedTile ct = (SunCachedTile) cache.get(last.key);
+            SunCachedTile ct = cache.get(last.key);
 
             if (ct != null) {
-                ct = (SunCachedTile) cache.remove(last.key);
+                ct = cache.remove(last.key);
 
                 memoryUsage -= last.memorySize;
                 tileCount--;
@@ -917,11 +917,11 @@ public final class SunTileCache extends Observable implements TileCache, CacheDi
     // comparator based memory control (TreeSet)
     private final void custom_memory_control() {
         long limit = (long) (memoryCapacity * memoryThreshold);
-        Iterator iter = cacheSortedSet.iterator();
+        Iterator<SunCachedTile> iter = cacheSortedSet.iterator();
         SunCachedTile ct;
 
         while (iter.hasNext() && (memoryUsage > limit)) {
-            ct = (SunCachedTile) iter.next();
+            ct = iter.next();
 
             memoryUsage -= ct.memorySize;
             tileCount--;
@@ -1013,16 +1013,15 @@ public final class SunTileCache extends Observable implements TileCache, CacheDi
             }
         } else {
             // copy tiles from hashtable to sorted tree set
-            cacheSortedSet = Collections.synchronizedSortedSet(new TreeSet(comparator));
+            cacheSortedSet = createSortedSet();
 
-            Enumeration keys = cache.keys();
-
-            while (keys.hasMoreElements()) {
-                Object key = keys.nextElement();
-                Object ct = cache.get(key);
-                cacheSortedSet.add(ct);
-            }
+            cacheSortedSet.addAll(cache.values());
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    private SortedSet<SunCachedTile> createSortedSet() {
+        return Collections.synchronizedSortedSet(new TreeSet<SunCachedTile>(comparator));
     }
 
     /**
@@ -1040,11 +1039,9 @@ public final class SunTileCache extends Observable implements TileCache, CacheDi
         System.out.println("first = " + first);
         System.out.println("last  = " + last);
 
-        Iterator iter = cacheSortedSet.iterator();
         int k = 0;
 
-        while (iter.hasNext()) {
-            SunCachedTile ct = (SunCachedTile) iter.next();
+        for (SunCachedTile ct : cacheSortedSet) {
             System.out.println(k++);
             System.out.println(ct);
         }

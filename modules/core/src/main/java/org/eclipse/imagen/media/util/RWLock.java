@@ -49,16 +49,16 @@ public final class RWLock {
     // upgrade their lock or have been granted locks.
     private WaitingList waitingList = new WaitingList();
 
-    private class WaitingList extends LinkedList {
+    private class WaitingList extends LinkedList<ReaderWriter> {
 
         // Return index of the first writer in the list.
         int indexOfFirstWriter() {
 
-            ListIterator iter = listIterator(0);
+            ListIterator<ReaderWriter> iter = listIterator(0);
             int index = 0;
 
             while (iter.hasNext()) {
-                if (((ReaderWriter) iter.next()).lockType == WRITE) return index;
+                if (iter.next().lockType == WRITE) return index;
                 index++;
             }
 
@@ -68,11 +68,11 @@ public final class RWLock {
         // Return the index of the last thread granted a lock
         int indexOfLastGranted() {
 
-            ListIterator iter = listIterator(size());
+            ListIterator<ReaderWriter> iter = listIterator(size());
             int index = size() - 1;
 
             while (iter.hasPrevious()) {
-                if (((ReaderWriter) iter.previous()).granted == true) return index;
+                if (iter.previous().granted == true) return index;
                 index--;
             }
 
@@ -145,7 +145,7 @@ public final class RWLock {
         int index = waitingList.findMe();
 
         if (index != NOT_FOUND) {
-            element = (ReaderWriter) waitingList.get(index);
+            element = waitingList.get(index);
 
         } else {
             element = new ReaderWriter(READ);
@@ -243,7 +243,7 @@ public final class RWLock {
         int index = waitingList.findMe();
 
         if (index != NOT_FOUND) {
-            element = (ReaderWriter) waitingList.get(index);
+            element = waitingList.get(index);
 
         } else {
             element = new ReaderWriter(WRITE);
@@ -355,7 +355,7 @@ public final class RWLock {
 
         // Get the actual element. If the lock type is already WRITE,
         // just return.
-        ReaderWriter element = (ReaderWriter) waitingList.get(index);
+        ReaderWriter element = waitingList.get(index);
 
         if (element.lockType == WRITE) return true;
 
@@ -370,7 +370,7 @@ public final class RWLock {
         // ourselves as such.
         if (index != lastGranted) {
             waitingList.remove(index);
-            ListIterator iter = waitingList.listIterator(lastGranted);
+            ListIterator<ReaderWriter> iter = waitingList.listIterator(lastGranted);
             iter.add(element);
         }
 
@@ -461,7 +461,7 @@ public final class RWLock {
         if (index == NOT_FOUND) throw new LockNotHeld();
 
         // Get the element for this thread
-        ReaderWriter e = (ReaderWriter) waitingList.get(index);
+        ReaderWriter e = waitingList.get(index);
 
         // Downgrade the WRITE lock and notify all threads of the change.
         if (e.lockType == WRITE) {
@@ -488,7 +488,7 @@ public final class RWLock {
         if (index == NOT_FOUND) throw new LockNotHeld();
 
         // Get the element for this thread
-        ReaderWriter e = (ReaderWriter) waitingList.get(index);
+        ReaderWriter e = waitingList.get(index);
 
         // If the lock count goes down to zero,
         // remove the lock and notify all threads of the change.

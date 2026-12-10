@@ -38,9 +38,9 @@ import org.eclipse.imagen.util.ImagingListener;
  * @since 1.1
  */
 public final class SerializerImpl implements Serializer {
-    private Class theClass;
+    private Class<?> theClass;
     private boolean areSubclassesPermitted;
-    private Constructor ctor;
+    private Constructor<?> ctor;
 
     /** Registers all known <code>Serializer</code>s with the <code>SerializerFactory</code>. */
     public static final void registerSerializers() {
@@ -67,10 +67,10 @@ public final class SerializerImpl implements Serializer {
         }
 
         ImagingListener listener = ImageUtil.getImagingListener((RenderingHints) null);
-        Class[] classes = null;
+        Class<?>[] classes = null;
         try {
-            Method m1 = ssi.getMethod("getSupportedClasses", null);
-            classes = (Class[]) m1.invoke(null, null);
+            Method m1 = ssi.getMethod("getSupportedClasses");
+            classes = (Class<?>[]) m1.invoke(null);
         } catch (java.lang.NoSuchMethodException e) {
             String message = "Unable to retrieve getSupportedClasses() by reflection.";
             listener.errorOccurred(message, new ImagingException(message, e), SerializerImpl.class, false);
@@ -84,8 +84,8 @@ public final class SerializerImpl implements Serializer {
 
         boolean supportsSubclasses = false;
         try {
-            Method m2 = ssi.getMethod("permitsSubclasses", null);
-            Boolean b = (Boolean) m2.invoke(null, null);
+            Method m2 = ssi.getMethod("permitsSubclasses");
+            Boolean b = (Boolean) m2.invoke(null);
             supportsSubclasses = b.booleanValue();
         } catch (java.lang.NoSuchMethodException e) {
             String message = "Unable to retrieve permitsSubclasses() by reflection.";
@@ -119,7 +119,7 @@ public final class SerializerImpl implements Serializer {
         this.areSubclassesPermitted = areSubclassesPermitted;
 
         try {
-            Class[] paramTypes = new Class[] {Class.class, Object.class, RenderingHints.class};
+            Class<?>[] paramTypes = new Class<?>[] {Class.class, Object.class, RenderingHints.class};
             ctor = ssi.getConstructor(paramTypes);
         } catch (java.lang.NoSuchMethodException e) {
             String message = theClass.getName() + ": "

@@ -22,7 +22,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.HashSet;
-import java.util.Iterator;
 
 /**
  * This class is a serializable proxy for a HashSet object. <br>
@@ -33,7 +32,7 @@ import java.util.Iterator;
 public class HashSetState extends SerializableStateImpl {
     /** Returns the classes supported by this SerializableState. */
     public static Class[] getSupportedClasses() {
-        return new Class[] {HashSet.class};
+        return new Class<?>[] {HashSet.class};
     }
 
     /**
@@ -50,18 +49,14 @@ public class HashSetState extends SerializableStateImpl {
     /** Serialize the HashSetState. */
     private void writeObject(ObjectOutputStream out) throws IOException {
         // -- Create a serializable form of the HashSet object. --
-        HashSet set = (HashSet) theObject;
+        HashSet<?> set = (HashSet<?>) theObject;
 
-        HashSet serializableSet = new HashSet();
+        HashSet<Object> serializableSet = new HashSet<>();
 
         // If there are hints, add them to the set.
         if (set != null && !set.isEmpty()) {
-            // Get an iterator for the set.
-            Iterator iterator = set.iterator();
-
             // Loop over the set.
-            while (iterator.hasNext()) {
-                Object object = iterator.next();
+            for (Object object : set) {
                 Object serializableObject = getSerializableForm(object);
                 serializableSet.add(serializableObject);
             }
@@ -74,10 +69,10 @@ public class HashSetState extends SerializableStateImpl {
     /** Deserialize the HashSetState. */
     private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
         // Read serialized form from the stream.
-        HashSet serializableSet = (HashSet) in.readObject();
+        HashSet<?> serializableSet = (HashSet<?>) in.readObject();
 
         // Create an empty HashSet object.
-        HashSet set = new HashSet();
+        HashSet<Object> set = new HashSet<>();
 
         // If the set is empty just return.
         if (serializableSet.isEmpty()) {
@@ -85,12 +80,8 @@ public class HashSetState extends SerializableStateImpl {
             return;
         }
 
-        Iterator iterator = serializableSet.iterator();
-
         // Loop over the set keys.
-        while (iterator.hasNext()) {
-            // Get the next key element.
-            Object serializableObject = iterator.next();
+        for (Object serializableObject : serializableSet) {
             Object object = getDeserializedFrom(serializableObject);
 
             // Add an entry to the set.
