@@ -589,9 +589,9 @@ public class ImageN implements AutoCloseable {
      * capacity of 0 may be used. An exception will be thrown if memCapacity is negative. Attempting to set either value
      * larger than the JVM size may result in an OutOfMemory exception.
      *
-     * @deprecated as of ImageN 0.4.0 Refer to createTileCache(long memCapacity).
+     * @deprecated as of JAI 1.1 Refer to createTileCache(long memCapacity).
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static TileCache createTileCache(int tileCapacity, long memCapacity) {
         if (memCapacity < 0) {
             throw new IllegalArgumentException("TileCache capacity must be a non-negative number.");
@@ -1042,9 +1042,9 @@ public class ImageN implements AutoCloseable {
      * @param opName The name of the operation.
      * @param param1 The <code>Object</code> parameter.
      * @param param2 The <code>int</code> parameter.
-     * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
+     * @deprecated as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static RenderedOp create(String opName, Object param1, int param2) {
         ParameterBlock args = new ParameterBlock();
         args.add(param1);
@@ -1059,9 +1059,9 @@ public class ImageN implements AutoCloseable {
      * @param param1 The first <code>Object</code> parameter.
      * @param param2 The second <code>Object</code> parameter.
      * @param param3 The third <code>Object</code> parameter.
-     * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
+     * @deprecated as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static RenderedOp create(String opName, Object param1, Object param2, Object param3) {
         ParameterBlock args = new ParameterBlock();
         args.add(param1);
@@ -1077,9 +1077,9 @@ public class ImageN implements AutoCloseable {
      * @param param1 The first <code>int</code> parameter.
      * @param param2 The second <code>int</code> parameter.
      * @param param3 The <code>Object</code> parameter.
-     * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
+     * @deprecated as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static RenderedOp create(String opName, int param1, int param2, Object param3) {
         ParameterBlock args = new ParameterBlock();
         args.add(param1);
@@ -1096,9 +1096,9 @@ public class ImageN implements AutoCloseable {
      * @param param2 The second <code>Object</code> parameter.
      * @param param3 The third <code>Object</code> parameter.
      * @param param4 The fourth <code>Object</code> parameter.
-     * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
+     * @deprecated as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static RenderedOp create(String opName, Object param1, Object param2, Object param3, Object param4) {
         ParameterBlock args = new ParameterBlock();
         args.add(param1);
@@ -1116,9 +1116,9 @@ public class ImageN implements AutoCloseable {
      * @param param2 The first <code>int</code> parameter.
      * @param param3 The second <code>Object</code> parameter.
      * @param param4 The second <code>int</code> parameter.
-     * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
+     * @deprecated as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static RenderedOp create(String opName, Object param1, int param2, Object param3, int param4) {
         ParameterBlock args = new ParameterBlock();
         args.add(param1);
@@ -1145,9 +1145,9 @@ public class ImageN implements AutoCloseable {
      *
      * @param opName The name of the operation.
      * @param srcCol The Collection src parameter.
-     * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
+     * @deprecated as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static RenderedOp create(String opName, Collection srcCol) {
         ParameterBlock args = new ParameterBlock();
         args.addSource(srcCol);
@@ -1176,9 +1176,9 @@ public class ImageN implements AutoCloseable {
      * @param opName The name of the operation.
      * @param src The <code>RenderedImage</code> src parameter.
      * @param param The <code>int</code> parameter.
-     * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
+     * @deprecated as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static RenderedOp create(String opName, RenderedImage src, int param) {
         ParameterBlock args = new ParameterBlock();
         args.addSource(src);
@@ -1211,9 +1211,9 @@ public class ImageN implements AutoCloseable {
      * @param src The <code>RenderedImage</code> src parameter.
      * @param param1 The <code>Object</code> parameter.
      * @param param2 The <code>float</code> parameter.
-     * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
+     * @deprecated as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static RenderedOp create(String opName, RenderedImage src, Object param1, float param2) {
         ParameterBlock args = new ParameterBlock();
         args.addSource(src);
@@ -1250,9 +1250,9 @@ public class ImageN implements AutoCloseable {
      * @param param1 The <code>Object</code> parameter.
      * @param param2 The first <code>int</code> parameter.
      * @param param3 The second <code>int</code> parameter.
-     * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
+     * @deprecated as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static RenderedOp create(String opName, RenderedImage src, Object param1, int param2, int param3) {
         ParameterBlock args = new ParameterBlock();
         args.addSource(src);
@@ -1271,9 +1271,9 @@ public class ImageN implements AutoCloseable {
      * @param param1 The first <code>float</code> parameter.
      * @param param2 The second <code>float</code> parameter.
      * @param param3 The <code>Object</code> parameter.
-     * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
+     * @deprecated as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static RenderedOp create(String opName, RenderedImage src, float param1, float param2, Object param3) {
         ParameterBlock args = new ParameterBlock();
         args.addSource(src);
@@ -1293,9 +1293,9 @@ public class ImageN implements AutoCloseable {
      * @param param2 The second <code>Object</code> parameter.
      * @param param3 The third <code>Object</code> parameter.
      * @param param4 The fourth <code>Object</code> parameter.
-     * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
+     * @deprecated as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static RenderedOp create(
             String opName, RenderedImage src, Object param1, Object param2, Object param3, Object param4) {
         ParameterBlock args = new ParameterBlock();
@@ -1317,9 +1317,9 @@ public class ImageN implements AutoCloseable {
      * @param param2 The second <code>Object</code> parameter.
      * @param param3 The first <code>int</code> parameter.
      * @param param4 The second <code>int</code> parameter.
-     * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
+     * @deprecated as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static RenderedOp create(
             String opName, RenderedImage src, Object param1, Object param2, int param3, int param4) {
         ParameterBlock args = new ParameterBlock();
@@ -1341,9 +1341,9 @@ public class ImageN implements AutoCloseable {
      * @param param2 The second <code>int</code> parameter.
      * @param param3 The third <code>int</code> parameter.
      * @param param4 The fourth <code>int</code> parameter.
-     * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
+     * @deprecated as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static RenderedOp create(String opName, RenderedImage src, int param1, int param2, int param3, int param4) {
         ParameterBlock args = new ParameterBlock();
         args.addSource(src);
@@ -1364,9 +1364,9 @@ public class ImageN implements AutoCloseable {
      * @param param2 The second <code>float</code> parameter.
      * @param param3 The third <code>float</code> parameter.
      * @param param4 The <code>Object</code> parameter.
-     * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
+     * @deprecated as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static RenderedOp create(
             String opName, RenderedImage src, float param1, float param2, float param3, Object param4) {
         ParameterBlock args = new ParameterBlock();
@@ -1389,9 +1389,9 @@ public class ImageN implements AutoCloseable {
      * @param param3 The third <code>Object</code> parameter.
      * @param param4 The fourth <code>Object</code> parameter.
      * @param param5 The fifth <code>Object</code> parameter.
-     * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
+     * @deprecated as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static RenderedOp create(
             String opName,
             RenderedImage src,
@@ -1421,9 +1421,9 @@ public class ImageN implements AutoCloseable {
      * @param param3 The third <code>float</code> parameter.
      * @param param4 The fourth <code>float</code> parameter.
      * @param param5 The <code>Object</code> parameter.
-     * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
+     * @deprecated as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static RenderedOp create(
             String opName, RenderedImage src, float param1, float param2, float param3, float param4, Object param5) {
         ParameterBlock args = new ParameterBlock();
@@ -1447,9 +1447,9 @@ public class ImageN implements AutoCloseable {
      * @param param3 The second <code>float</code> parameter.
      * @param param4 The third <code>float</code> parameter.
      * @param param5 The <code>Object</code> parameter.
-     * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
+     * @deprecated as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static RenderedOp create(
             String opName, RenderedImage src, float param1, int param2, float param3, float param4, Object param5) {
         ParameterBlock args = new ParameterBlock();
@@ -1474,9 +1474,9 @@ public class ImageN implements AutoCloseable {
      * @param param4 The fourth <code>Object</code> parameter.
      * @param param5 The fifth <code>Object</code> parameter.
      * @param param6 The sixth <code>Object</code> parameter.
-     * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
+     * @deprecated as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static RenderedOp create(
             String opName,
             RenderedImage src,
@@ -1509,9 +1509,9 @@ public class ImageN implements AutoCloseable {
      * @param param4 The fourth <code>int</code> parameter.
      * @param param5 The fifth <code>int</code> parameter.
      * @param param6 The <code>Object</code> parameter.
-     * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
+     * @deprecated as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static RenderedOp create(
             String opName,
             RenderedImage src,
@@ -1557,9 +1557,9 @@ public class ImageN implements AutoCloseable {
      * @param param2 The second <code>Object</code> parameter.
      * @param param3 The third <code>Object</code> parameter.
      * @param param4 The fourth <code>Object</code> parameter.
-     * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
+     * @deprecated as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static RenderedOp create(
             String opName,
             RenderedImage src1,
@@ -1773,10 +1773,10 @@ public class ImageN implements AutoCloseable {
      * @throws IllegalArgumentException if the specified operation is unable to handle the sources and parameters
      *     specified in <code>args</code>.
      * @return A <code>RenderableOp</code> that represents the named operation.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>createRenderableNS(String,ParameterBlock,RenderingHints)</code>.
+     * @deprecated as of JAI 1.1 in favor of <code>createRenderableNS(String,ParameterBlock,RenderingHints)</code>.
      * @see ImageN#createRenderableNS(String,ParameterBlock,RenderingHints)
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public RenderableOp createRenderableNS(String opName, ParameterBlock args) {
         return createRenderableNS(opName, args, null);
     }
@@ -1881,12 +1881,12 @@ public class ImageN implements AutoCloseable {
      * @throws IllegalArgumentException if the specified operation is unable to handle the sources and parameters
      *     specified in <code>args</code>.
      * @return A <code>Collection</code> that represents the named operation.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>
+     * @deprecated as of JAI 1.1 in favor of <code>
      *     createRenderableCollectionNS(String,ParameterBlock,RenderingHints)
      *     </code>.
      * @see ImageN#createRenderableCollectionNS(String,ParameterBlock,RenderingHints)
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public Collection createRenderableCollectionNS(String opName, ParameterBlock args) {
         return createRenderableCollectionNS(opName, args, null);
     }

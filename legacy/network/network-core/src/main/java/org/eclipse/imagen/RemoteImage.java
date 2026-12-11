@@ -45,9 +45,9 @@ import org.eclipse.imagen.remote.SerializableRenderedImage;
  *
  * <p>Image layout attributes, once requested, are cached locally for speed.
  *
- * @deprecated as of ImageN 0.4.0 in favor of <code>org.eclipse.imagen.remote.RemoteJAI</code>.
+ * @deprecated as of JAI 1.1 in favor of <code>org.eclipse.imagen.remote.RemoteJAI</code>.
  */
-@Deprecated
+@Deprecated(since = "JAI 1.1")
 public class RemoteImage extends PlanarImage {
 
     /** The amount of time to wait between retries. */

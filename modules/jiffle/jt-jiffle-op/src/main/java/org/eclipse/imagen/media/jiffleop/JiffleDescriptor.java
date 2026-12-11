@@ -224,13 +224,12 @@ public class JiffleDescriptor extends OperationDescriptorImpl {
     }
 
     /**
-     * RenderedOp creation method that takes all the parameters. Kept for backwards compatibility and deprecated, please
-     * use {@link #create(RenderedImage[], String[], String, String, Rectangle, Integer, Integer, CoordinateTransform[],
-     * BandTransform[], RenderingHints)}
+     * RenderedOp creation method without destination bands or no data.
      *
-     * @deprecated
+     * @deprecated as of JAI-Ext 1.1.17, use {@link #create(RenderedImage[], String[], String, String, Rectangle,
+     *     Integer, Integer, CoordinateTransform[], BandTransform[], Range[], RenderingHints)} instead.
      */
-    @Deprecated
+    @Deprecated(since = "JAI-Ext 1.1.17")
     public static RenderedOp create(
             RenderedImage[] sources,
             String[] sourceImageNames,

@@ -105,7 +105,7 @@ import org.eclipse.imagen.util.ImagingListener;
  * @see org.eclipse.imagen.RenderedOp
  */
 // NB: This class was added in EA3 to org.eclipse.imagen.media.rmi and made
-// public only in ImageN 0.4.0.
+// public only in JAI 1.1.
 public final class SerializableRenderedImage implements RenderedImage, Serializable {
     /** Value to indicate the server socket timeout period (milliseconds). */
     private static final int SERVER_TIMEOUT = 60000; // XXX 1 minute?

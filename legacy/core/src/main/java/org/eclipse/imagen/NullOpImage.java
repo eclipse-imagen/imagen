@@ -109,9 +109,9 @@ public class NullOpImage extends PointOpImage {
      * @throws IllegalArgumentException if <code>source</code> is <code>null</code>.
      * @throws IllegalArgumentException if <code>computeType</code> is not one of the known <code>OP_*_BOUND</code>
      *     values.
-     * @deprecated as of ImageN 0.4.0.
+     * @deprecated as of JAI 1.1.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public NullOpImage(RenderedImage source, TileCache cache, int computeType, ImageLayout layout) {
         this(source, layout, cache != null ? new RenderingHints(ImageN.KEY_TILE_CACHE, cache) : null, computeType);
     }

@@ -286,9 +286,9 @@ public abstract class WarpOpImage extends GeometricOpImage {
      * Returns the number of samples required to the left of the center.
      *
      * @return The left padding factor.
-     * @deprecated as of ImageN 0.4.0.
+     * @deprecated as of JAI 1.1.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public int getLeftPadding() {
         return interp == null ? 0 : interp.getLeftPadding();
     }
@@ -297,9 +297,9 @@ public abstract class WarpOpImage extends GeometricOpImage {
      * Returns the number of samples required to the right of the center.
      *
      * @return The right padding factor.
-     * @deprecated as of ImageN 0.4.0.
+     * @deprecated as of JAI 1.1.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public int getRightPadding() {
         return interp == null ? 0 : interp.getRightPadding();
     }
@@ -308,9 +308,9 @@ public abstract class WarpOpImage extends GeometricOpImage {
      * Returns the number of samples required above the center.
      *
      * @return The top padding factor.
-     * @deprecated as of ImageN 0.4.0.
+     * @deprecated as of JAI 1.1.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public int getTopPadding() {
         return interp == null ? 0 : interp.getTopPadding();
     }
@@ -319,9 +319,9 @@ public abstract class WarpOpImage extends GeometricOpImage {
      * Returns the number of samples required below the center.
      *
      * @return The bottom padding factor.
-     * @deprecated as of ImageN 0.4.0.
+     * @deprecated as of JAI 1.1.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public int getBottomPadding() {
         return interp == null ? 0 : interp.getBottomPadding();
     }

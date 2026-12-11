@@ -269,9 +269,9 @@ public abstract class CollectionImage implements ImageImageN, Collection {
      * Returns the specified property. The default implementation returns <code>java.awt.Image.UndefinedProperty</code>.
      *
      * @exception IllegalArgumentException if <code>name</code> is <code>null</code>.
-     * @deprecated as of ImageN 0.4.0.
+     * @deprecated as of JAI 1.1.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public Object getProperty(String name, Collection collection) {
         return Image.UndefinedProperty;
     }

@@ -45,9 +45,9 @@ package org.eclipse.imagen;
  * }</pre>
  *
  * @see ImageSequence
- * @deprecated Use <code>AttributedImage</code> instead.
+ * @deprecated as of JAI 1.1. Use <code>AttributedImage</code> instead.
  */
-@Deprecated
+@Deprecated(since = "JAI 1.1")
 public class SequentialImage {
 
     /** The image. */

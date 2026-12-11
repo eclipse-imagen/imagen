@@ -249,9 +249,9 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
      * @param sampleModel A <code>SampleModel</code> with which to be compatible.
      * @param tileWidth The desired tile width.
      * @param tileHeight The desired tile height.
-     * @deprecated as of ImageN 0.4.0.
+     * @deprecated as of JAI 1.1.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public TiledImage(Point origin, SampleModel sampleModel, int tileWidth, int tileHeight) {
         this(
                 origin.x,
@@ -272,9 +272,9 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
      * @param sampleModel A <code>SampleModel</code> with which to be compatible.
      * @param tileWidth The desired tile width.
      * @param tileHeight The desired tile height.
-     * @deprecated as of ImageN 0.4.0.
+     * @deprecated as of JAI 1.1.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public TiledImage(SampleModel sampleModel, int tileWidth, int tileHeight) {
         this(
                 0,
@@ -348,9 +348,9 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
      * @param tileHeight The tile height.
      * @param bandOffsets An array of non-duplicated integers between 0 and <code>numBands - 1</code> of length <code>
      *     numBands</code> indicating the relative offset of each band.
-     * @deprecated as of ImageN 0.4.0.
+     * @deprecated as of JAI 1.1.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static TiledImage createInterleaved(
             int minX,
             int minY,
@@ -383,9 +383,9 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
      *     indices may be duplicated.
      * @param bandOffsets An array of integers indicating the starting offset of each band within its bank. Bands stored
      *     in the same bank must have sufficiently different offsets so as not to overlap.
-     * @deprecated as of ImageN 0.4.0.
+     * @deprecated as of JAI 1.1.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static TiledImage createBanded(
             int minX,
             int minY,
@@ -654,9 +654,9 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
      * </code>. The <code>TiledImage</code> must be of integral data type or an <code>UnsupportedOperationException
      * </code> will be thrown.
      *
-     * @deprecated as of ImageN 0.4.0.
+     * @deprecated as of JAI 1.1.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public Graphics getGraphics() {
         return createGraphics();
     }
@@ -774,9 +774,9 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
      * @param bandSelect an array of band indices; if null, all bands are selected.
      * @return The requested sub-image or <code>null</code> if either the specified rectangular area or its intersection
      *     with the current image is empty.
-     * @deprecated as of ImageN 0.4.0.
+     * @deprecated as of JAI 1.1.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public TiledImage getSubImage(int x, int y, int w, int h, int[] bandSelect) {
         SampleModel sm = bandSelect != null ? getSampleModel().createSubsetSampleModel(bandSelect) : getSampleModel();
         return getSubImage(x, y, w, h, bandSelect, createColorModel(sm));
@@ -823,9 +823,9 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
      * </code> could be <code>null</code>.
      *
      * @param bandSelect an array of band indices.
-     * @deprecated as of ImageN 0.4.0.
+     * @deprecated as of JAI 1.1.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public TiledImage getSubImage(int[] bandSelect) {
         if (bandSelect == null) {
             throw new IllegalArgumentException("The input argument(s) may not be null.");

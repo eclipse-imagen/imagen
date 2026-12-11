@@ -24,7 +24,7 @@ import org.eclipse.imagen.util.ImagingException;
  * encountered during remote image processing. All methods which might encounter error conditions during remote image
  * processing should be tagged as throwing this exception, as this is something an application might want to catch.
  *
- * <p>From ImageN 0.4.0 on, this class is re-parented to <code>ImagingException</code> which behaves as a chained
+ * <p>From JAI 1.1.2 on, this class is re-parented to <code>ImagingException</code> which behaves as a chained
  * exception. Thus, the cause of a <code>RemoteImagingException</code> can be retrieved by using the method <code>
  * getCause</code>.
  */

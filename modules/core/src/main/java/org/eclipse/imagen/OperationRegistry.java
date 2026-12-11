@@ -1587,10 +1587,10 @@ public class OperationRegistry implements Externalizable {
      *
      * @param odesc an <code>OperationDescriptor</code> containing information about the operation.
      * @param operationName the operation name as a String.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>registerDescriptor(odesc)</code>
+     * @deprecated as of JAI 1.1 in favor of <code>registerDescriptor(odesc)</code>
      * @see #registerDescriptor(RegistryElementDescriptor) registerDescriptor - for list of exceptions thrown.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void registerOperationDescriptor(OperationDescriptor odesc, String operationName) {
         registerDescriptor(odesc);
     }
@@ -1599,11 +1599,11 @@ public class OperationRegistry implements Externalizable {
      * Unregisters an <code>OperationDescriptor</code> from the registry.
      *
      * @param operationName the operation name as a String.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>unregisterDescriptor(...)
+     * @deprecated as of JAI 1.1 in favor of <code>unregisterDescriptor(...)
      * 	</code> which accepts an <code>OperationDescriptor</code> and not a <code>operationName</code>.
      * @see #unregisterDescriptor(RegistryElementDescriptor) unregisterDescriptor - for list of exceptions thrown.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void unregisterOperationDescriptor(String operationName) {
 
         String[] operationModes = RegistryMode.getModeNames(OperationDescriptor.class);
@@ -1623,11 +1623,11 @@ public class OperationRegistry implements Externalizable {
      * @param operationName the String to be queried.
      * @return an <code>OperationDescriptor</code>.
      * @throws IllegalArgumentException if operationName is null.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>getDescriptor(...)</code> where the mode name is explicitly
+     * @deprecated as of JAI 1.1 in favor of <code>getDescriptor(...)</code> where the mode name is explicitly
      *     specified.
      * @see #getDescriptor(Class, String)
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public OperationDescriptor getOperationDescriptor(String operationName) {
         return (OperationDescriptor) getDescriptor(OperationDescriptor.class, operationName);
     }
@@ -1636,12 +1636,12 @@ public class OperationRegistry implements Externalizable {
      * Returns a Vector of all currently registered <code>OperationDescriptor</code>s.
      *
      * @return a Vector of <code>OperationDescriptor</code>s.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>getDescriptors(
+     * @deprecated as of JAI 1.1 in favor of <code>getDescriptors(
      * OperationDescriptor.class)</code> which returns a <code>List</code> and not a <code>Vector</code>. This is
      *     currently equivalent to <code>new Vector(getDescriptors(OperationDescriptor.class))</code>
      * @see #getDescriptors(Class)
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public Vector getOperationDescriptors() {
         List<?> list = getDescriptors(OperationDescriptor.class);
 
@@ -1652,11 +1652,11 @@ public class OperationRegistry implements Externalizable {
      * Returns a list of names under which all the <code>OperationDescriptor</code>s in the registry are registered.
      *
      * @return a list of currently existing operation names.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>getDescriptorNames(
+     * @deprecated as of JAI 1.1 in favor of <code>getDescriptorNames(
      * 	OperationDescriptor.class)</code>.
      * @see #getDescriptorNames(Class)
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public String[] getOperationNames() {
         return getDescriptorNames(OperationDescriptor.class);
     }
@@ -1669,13 +1669,13 @@ public class OperationRegistry implements Externalizable {
      * @param operationName the operation name as a String.
      * @param productName the product name, as a String.
      * @param RIF the <code>RenderedImageFactory</code> to be registered.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>RIFRegistry.register(...)
+     * @deprecated as of JAI 1.1 in favor of <code>RIFRegistry.register(...)
      *     </code>. This is currently equivalent to <code>
      *     RIFRegistry.register(this, operationName, productName, RIF)</code>
      * @see #registerFactory registerFactory - for list of exceptions thrown.
      * @see RIFRegistry#register
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void registerRIF(String operationName, String productName, RenderedImageFactory RIF) {
 
         registerFactory(RenderedRegistryMode.MODE_NAME, operationName, productName, RIF);
@@ -1687,13 +1687,13 @@ public class OperationRegistry implements Externalizable {
      * @param operationName the operation name as a String.
      * @param productName the product name, as a String.
      * @param RIF the <code>RenderedImageFactory</code> to be unregistered.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>RIFRegistry.unregister(...)
+     * @deprecated as of JAI 1.1 in favor of <code>RIFRegistry.unregister(...)
      *     </code>. This is currently equivalent to <code>
      *     RIFRegistry.unregister(this, operationName, productName, RIF)</code>
      * @see #unregisterFactory unregisterFactory - for list of exceptions thrown.
      * @see RIFRegistry#unregister
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void unregisterRIF(String operationName, String productName, RenderedImageFactory RIF) {
 
         unregisterFactory(RenderedRegistryMode.MODE_NAME, operationName, productName, RIF);
@@ -1704,13 +1704,13 @@ public class OperationRegistry implements Externalizable {
      *
      * @param operationName the operation name as a String.
      * @param CRIF the <code>ContextualRenderedImageFactory</code> to be registered.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>CRIFRegistry.register(...)
+     * @deprecated as of JAI 1.1 in favor of <code>CRIFRegistry.register(...)
      *     </code>. This is currently equivalent to <code>
      *     CRIFRegistry.register(this, operationName, productName, CRIF)</code>
      * @see #registerFactory registerFactory - for list of exceptions thrown.
      * @see CRIFRegistry#register
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void registerCRIF(String operationName, ContextualRenderedImageFactory CRIF) {
 
         registerFactory(RenderableRegistryMode.MODE_NAME, operationName, null, CRIF);
@@ -1721,13 +1721,13 @@ public class OperationRegistry implements Externalizable {
      *
      * @param operationName the operation name as a String.
      * @param CRIF the <code>ContextualRenderedImageFactory</code> to be unregistered.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>CRIFRegistry.unregister(...)
+     * @deprecated as of JAI 1.1 in favor of <code>CRIFRegistry.unregister(...)
      *     </code>. This is currently equivalent to <code>
      *     CRIFRegistry.unregister(this, operationName, productName, CRIF)</code>
      * @see #unregisterFactory unregisterFactory - for list of exceptions thrown.
      * @see CRIFRegistry#unregister
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void unregisterCRIF(String operationName, ContextualRenderedImageFactory CRIF) {
 
         unregisterFactory(RenderableRegistryMode.MODE_NAME, operationName, null, CRIF);
@@ -1739,13 +1739,13 @@ public class OperationRegistry implements Externalizable {
      * @param operationName the operation name as a String.
      * @param productName the product name, as a String.
      * @param CIF the <code>CollectionImageFactory</code> to be registered.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>CIFRegistry.register(...)
+     * @deprecated as of JAI 1.1 in favor of <code>CIFRegistry.register(...)
      *     </code>. This is currently equivalent to <code>
      *     CIFRegistry.register(this, operationName, productName, CIF)</code>
      * @see #registerFactory registerFactory - for list of exceptions thrown.
      * @see CIFRegistry#register
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void registerCIF(String operationName, String productName, CollectionImageFactory CIF) {
 
         registerFactory(CollectionRegistryMode.MODE_NAME, operationName, productName, CIF);
@@ -1757,13 +1757,13 @@ public class OperationRegistry implements Externalizable {
      * @param operationName the operation name as a String.
      * @param productName the product name, as a String.
      * @param CIF the <code>CollectionImageFactory</code> to be unregistered.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>CIFRegistry.unregister(...)
+     * @deprecated as of JAI 1.1 in favor of <code>CIFRegistry.unregister(...)
      *     </code>. This is currently equivalent to <code>
      *     CIFRegistry.unregister(this, operationName, productName, CIF)</code>
      * @see #unregisterFactory unregisterFactory - for list of exceptions thrown.
      * @see CIFRegistry#unregister
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void unregisterCIF(String operationName, String productName, CollectionImageFactory CIF) {
 
         unregisterFactory(CollectionRegistryMode.MODE_NAME, operationName, productName, CIF);
@@ -1778,13 +1778,13 @@ public class OperationRegistry implements Externalizable {
      * @param operationName the operation name as a String.
      * @param preferredProductName the product to be preferred.
      * @param otherProductName the other product.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>setProductPreference(...)
+     * @deprecated as of JAI 1.1 in favor of <code>setProductPreference(...)
      *     </code> which specifies a <code>modeName</code> also. This is currently equivalent to <code>
      *     setProductPreference("rendered",
      *     operationName, preferredProductName, otherProductName)</code>
      * @see #setProductPreference setProductPreference - for list of exceptions thrown.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void setProductPreference(String operationName, String preferredProductName, String otherProductName) {
 
         setProductPreference(RenderedRegistryMode.MODE_NAME, operationName, preferredProductName, otherProductName);
@@ -1796,13 +1796,13 @@ public class OperationRegistry implements Externalizable {
      * @param operationName the operation name as a String.
      * @param preferredProductName the product formerly preferred.
      * @param otherProductName the other product.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>unsetProductPreference(...)
+     * @deprecated as of JAI 1.1 in favor of <code>unsetProductPreference(...)
      *     </code> which specifies a <code>modeName</code> also. This is currently equivalent to <code>
      *     unsetProductPreference("rendered",
      *     operationName, preferredProductName, otherProductName)</code>
      * @see #unsetProductPreference unsetProductPreference - for list of exceptions thrown.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void unsetProductPreference(String operationName, String preferredProductName, String otherProductName) {
 
         unsetProductPreference(RenderedRegistryMode.MODE_NAME, operationName, preferredProductName, otherProductName);
@@ -1812,12 +1812,12 @@ public class OperationRegistry implements Externalizable {
      * Removes all preferences between products registered under a common <code>OperationDescriptor</code>.
      *
      * @param operationName the operation name as a String.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>clearProductPreferences(...)
+     * @deprecated as of JAI 1.1 in favor of <code>clearProductPreferences(...)
      *     </code> which specifies a <code>modeName</code> also. This is currently equivalent to <code>
      *     clearProductPreferences("rendered", operationName)</code>
      * @see #clearProductPreferences clearProductPreferences - for list of exceptions thrown.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void clearProductPreferences(String operationName) {
 
         clearProductPreferences(RenderedRegistryMode.MODE_NAME, operationName);
@@ -1829,12 +1829,12 @@ public class OperationRegistry implements Externalizable {
      *
      * @param operationName the operation name as a String.
      * @return an array of 2-element arrays of Strings.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>getProductPreferences(...)
+     * @deprecated as of JAI 1.1 in favor of <code>getProductPreferences(...)
      *     </code> which accepts a <code>modeName</code> also. This is currently equivalent to <code>
      *     getProductPreferences("rendered", operationName)</code>
      * @see #getProductPreferences getProductPreferences - for list of exceptions thrown.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public String[][] getProductPreferences(String operationName) {
 
         return getProductPreferences(RenderedRegistryMode.MODE_NAME, operationName);
@@ -1848,12 +1848,12 @@ public class OperationRegistry implements Externalizable {
      *
      * @param operationName the operation name as a String.
      * @return a Vector of Strings representing product names.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>getOrderedProductList(...)
+     * @deprecated as of JAI 1.1 in favor of <code>getOrderedProductList(...)
      *     </code> which accepts a <code>modeName</code> also. This is currently equivalent to <code>
      *     getOrderedProductList("rendered", operationName)</code>
      * @see #getOrderedProductList getOrderedProductList - for list of exceptions thrown.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public Vector getOrderedProductList(String operationName) {
 
         return getOrderedProductList(RenderedRegistryMode.MODE_NAME, operationName);
@@ -1869,14 +1869,14 @@ public class OperationRegistry implements Externalizable {
      * @param productName the name of the product.
      * @param preferredRIF the preferred <code>RenderedImageFactory</code>.
      * @param otherRIF the other <code>RenderedImageFactory</code>.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>RIFRegistry.setPreference(...)
+     * @deprecated as of JAI 1.1 in favor of <code>RIFRegistry.setPreference(...)
      *     </code>. This is currently equivalent to <code>
      *     RIFRegistry.setPreference(this, operationName, productName,
      *     preferredRIF, otherRIF)</code>
      * @see #setFactoryPreference setFactoryPreference - for list of exceptions thrown.
      * @see RIFRegistry#setPreference
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void setRIFPreference(
             String operationName,
             String productName,
@@ -1894,14 +1894,14 @@ public class OperationRegistry implements Externalizable {
      * @param productName the name of the product.
      * @param preferredCIF the preferred CollectionRenderedImageFactory.
      * @param otherCIF the other CollectionRenderedImageFactory.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>CIFRegistry.setPreference(...)
+     * @deprecated as of JAI 1.1 in favor of <code>CIFRegistry.setPreference(...)
      *     </code>. This is currently equivalent to <code>
      *     CIFRegistry.setPreference(this, operationName, productName,
      *     preferredCIF, otherCIF)</code>
      * @see #setFactoryPreference setFactoryPreference - for list of exceptions thrown.
      * @see CIFRegistry#setPreference
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void setCIFPreference(
             String operationName,
             String productName,
@@ -1918,14 +1918,14 @@ public class OperationRegistry implements Externalizable {
      * @param productName the name of the product.
      * @param preferredRIF the formerly preferred <code>RenderedImageFactory</code>.
      * @param otherRIF the other <code>RenderedImageFactory</code>.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>RIFRegistry.unsetPreference(...)
+     * @deprecated as of JAI 1.1 in favor of <code>RIFRegistry.unsetPreference(...)
      *     </code>. This is currently equivalent to <code>
      *     RIFRegistry.unsetPreference(this, operationName, productName,
      *     preferredRIF, otherRIF)</code>
      * @see #unsetFactoryPreference unsetFactoryPreference - for list of exceptions thrown.
      * @see RIFRegistry#unsetPreference
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void unsetRIFPreference(
             String operationName,
             String productName,
@@ -1942,14 +1942,14 @@ public class OperationRegistry implements Externalizable {
      * @param productName the name of the product.
      * @param preferredCIF the formerly preferred <code>CollectionImageFactory</code>.
      * @param otherCIF the other <code>CollectionImageFactory</code>.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>CIFRegistry.unsetPreference(...)
+     * @deprecated as of JAI 1.1 in favor of <code>CIFRegistry.unsetPreference(...)
      *     </code>. This is currently equivalent to <code>
      *     CIFRegistry.unsetPreference(this, operationName, productName,
      *     preferredCIF, otherCIF)</code>
      * @see #unsetFactoryPreference unsetFactoryPreference - for list of exceptions thrown.
      * @see CIFRegistry#unsetPreference
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void unsetCIFPreference(
             String operationName,
             String productName,
@@ -1965,13 +1965,13 @@ public class OperationRegistry implements Externalizable {
      *
      * @param operationName the operation name as a String.
      * @param productName the name of the product.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>RIFRegistry.clearPreferences(...)
+     * @deprecated as of JAI 1.1 in favor of <code>RIFRegistry.clearPreferences(...)
      *     </code>. This is currently equivalent to <code>
      *     RIFRegistry.clearPreferences(this, operationName, productName)</code>
      * @see #clearFactoryPreferences clearFactoryPreferences - for list of exceptions thrown.
      * @see RIFRegistry#clearPreferences
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void clearRIFPreferences(String operationName, String productName) {
 
         clearFactoryPreferences(RenderedRegistryMode.MODE_NAME, operationName, productName);
@@ -1983,13 +1983,13 @@ public class OperationRegistry implements Externalizable {
      *
      * @param operationName the operation name as a String.
      * @param productName the name of the product.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>CIFRegistry.clearPreferences(...)
+     * @deprecated as of JAI 1.1 in favor of <code>CIFRegistry.clearPreferences(...)
      *     </code>. This is currently equivalent to <code>
      *     CIFRegistry.clearPreferences(this, operationName, productName)</code>
      * @see #clearFactoryPreferences clearFactoryPreferences - for list of exceptions thrown.
      * @see CIFRegistry#clearPreferences
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void clearCIFPreferences(String operationName, String productName) {
 
         clearFactoryPreferences(CollectionRegistryMode.MODE_NAME, operationName, productName);
@@ -2001,13 +2001,13 @@ public class OperationRegistry implements Externalizable {
      *
      * @param operationName the operation name as a String.
      * @param productName the name of the product.
-     * @deprecated as of ImageN 0.4.0 in favor of calling <code>
+     * @deprecated as of JAI 1.1 in favor of calling <code>
      *     *IFRegistry.clearPreferences(..)</code> on all image operation related modes.
      * @see #clearFactoryPreferences clearFactoryPreferences - for list of exceptions thrown.
      * @see RIFRegistry#clearPreferences
      * @see CIFRegistry#clearPreferences
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void clearOperationPreferences(String operationName, String productName) {
 
         String[] operationModes = RegistryMode.getModeNames(OperationDescriptor.class);
@@ -2032,7 +2032,7 @@ public class OperationRegistry implements Externalizable {
      * @param operationName the operation name as a String.
      * @param productName the name of the product.
      * @return a Vector of RIFs.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>RIFRegistry.getOrderedList(...)
+     * @deprecated as of JAI 1.1 in favor of <code>RIFRegistry.getOrderedList(...)
      *     </code> which returns a <code>List</code> and not a <code>Vector</code>. This is currently equivalent to
      *     <code>
      *     new Vector(RIFRegistry.getOrderedList(this, operationName,
@@ -2040,7 +2040,7 @@ public class OperationRegistry implements Externalizable {
      * @see #getOrderedFactoryList getOrderedFactoryList - for list of exceptions thrown.
      * @see RIFRegistry#getOrderedList
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public Vector getOrderedRIFList(String operationName, String productName) {
 
         List<?> list = getOrderedFactoryList(RenderedRegistryMode.MODE_NAME, operationName, productName);
@@ -2056,7 +2056,7 @@ public class OperationRegistry implements Externalizable {
      * @param operationName the operation name as a String.
      * @param productName the name of the product.
      * @return a Vector of CIFs.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>CIFRegistry.getOrderedList(...)
+     * @deprecated as of JAI 1.1 in favor of <code>CIFRegistry.getOrderedList(...)
      *     </code> which returns a <code>List</code> and not a <code>Vector</code>. This is currently equivalent to
      *     <code>
      *     new Vector(CIFRegistry.getOrderedList(this, operationName,
@@ -2064,7 +2064,7 @@ public class OperationRegistry implements Externalizable {
      * @see #getOrderedFactoryList getOrderedFactoryList - for list of exceptions thrown.
      * @see CIFRegistry#getOrderedList
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public Vector getOrderedCIFList(String operationName, String productName) {
 
         List<?> list = getOrderedFactoryList(CollectionRegistryMode.MODE_NAME, operationName, productName);
@@ -2086,14 +2086,14 @@ public class OperationRegistry implements Externalizable {
      * @param paramBlock the operation's ParameterBlock.
      * @param renderHints a RenderingHints object containing rendering hints.
      * @throws IllegalArgumentException if operationName is null.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>RIFRegistry.create(...)
+     * @deprecated as of JAI 1.1 in favor of <code>RIFRegistry.create(...)
      *     </code> which returns a <code>RenderedImage</code> and not a <code>PlanarImage</code>. This is currently
      *     equivalent to <code>
      *     PlanarImage.wrapRenderedImage(RIFRegistry.create(this,
      *     operationName, paramBlock, renderHints))</code>
      * @see RIFRegistry#create
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public PlanarImage create(String operationName, ParameterBlock paramBlock, RenderingHints renderHints) {
         return PlanarImage.wrapRenderedImage(RIFRegistry.create(this, operationName, paramBlock, renderHints));
     }
@@ -2105,13 +2105,12 @@ public class OperationRegistry implements Externalizable {
      * @param operationName the operation name as a String.
      * @param paramBlock the operation's ParameterBlock.
      * @throws IllegalArgumentException if operationName is null.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>CRIFRegistry.get(...)</code> This is currently equivalent to
-     *     <code>
+     * @deprecated as of JAI 1.1 in favor of <code>CRIFRegistry.get(...)</code> This is currently equivalent to <code>
      *     CRIFRegistry.get(this,
      *     operationName)</code>
      * @see CRIFRegistry#get
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public ContextualRenderedImageFactory createRenderable(String operationName, ParameterBlock paramBlock) {
 
         return CRIFRegistry.get(this, operationName);
@@ -2129,12 +2128,12 @@ public class OperationRegistry implements Externalizable {
      * @param args The operation's input parameters.
      * @param hints A RenderingHints object containing rendering hints.
      * @throws IllegalArgumentException if operationName is null.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>CIFRegistry.create(...)
+     * @deprecated as of JAI 1.1 in favor of <code>CIFRegistry.create(...)
      *     </code>. This is currently equivalent to <code>
      *     CIFRegistry.create(this, operationName, args, hints))</code>
      * @see CIFRegistry#create
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public CollectionImage createCollection(String operationName, ParameterBlock args, RenderingHints hints) {
         return CIFRegistry.create(this, operationName, args, hints);
     }
@@ -2144,12 +2143,12 @@ public class OperationRegistry implements Externalizable {
     /**
      * Removes all property associated information from this <code>OperationRegistry</code>.
      *
-     * @deprecated as of ImageN 0.4.0 in factor of the version where the modeName is explicitly specified. This is
-     *     currently equivalent to <code>
+     * @deprecated as of JAI 1.1 in factor of the version where the modeName is explicitly specified. This is currently
+     *     equivalent to <code>
      * clearPropertyState("rendered")</code>
      * @see #clearPropertyState
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void clearPropertyState() {
 
         clearPropertyState(RenderedRegistryMode.MODE_NAME);
@@ -2161,11 +2160,11 @@ public class OperationRegistry implements Externalizable {
      *
      * @param operationName the operation name as a String.
      * @param generator the <code>PropertyGenerator</code> to be added.
-     * @deprecated as of ImageN 0.4.0 in favor of the version where the modeName is explicitly specified. This is
-     *     currently equivalent to <code>addPropertyGenerator("rendered", ...)</code>
+     * @deprecated as of JAI 1.1 in favor of the version where the modeName is explicitly specified. This is currently
+     *     equivalent to <code>addPropertyGenerator("rendered", ...)</code>
      * @see #addPropertyGenerator addPropertyGenerator - for list of exceptions thrown.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void addPropertyGenerator(String operationName, PropertyGenerator generator) {
 
         addPropertyGenerator(RenderedRegistryMode.MODE_NAME, operationName, generator);
@@ -2177,11 +2176,11 @@ public class OperationRegistry implements Externalizable {
      *
      * @param operationName the operation name as a String.
      * @param generator the <code>PropertyGenerator</code> to be removed.
-     * @deprecated as of ImageN 0.4.0 in favor of the version where the modeName is explicitly specified. This is
-     *     currently equivalent to <code>removePropertyGenerator("rendered", ...)</code>
+     * @deprecated as of JAI 1.1 in favor of the version where the modeName is explicitly specified. This is currently
+     *     equivalent to <code>removePropertyGenerator("rendered", ...)</code>
      * @see #removePropertyGenerator removePropertyGenerator - for list of exceptions thrown.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void removePropertyGenerator(String operationName, PropertyGenerator generator) {
 
         removePropertyGenerator(RenderedRegistryMode.MODE_NAME, operationName, generator);
@@ -2193,11 +2192,11 @@ public class OperationRegistry implements Externalizable {
      *
      * @param operationName the operation name as a String.
      * @param propertyName the name of the property to be suppressed.
-     * @deprecated as of ImageN 0.4.0 in favor of the version where the modeName is explicitly specified. This is
-     *     currently equivalent to <code>suppressProperty("rendered", ...)</code>
+     * @deprecated as of JAI 1.1 in favor of the version where the modeName is explicitly specified. This is currently
+     *     equivalent to <code>suppressProperty("rendered", ...)</code>
      * @see #suppressProperty suppressProperty - for list of exceptions thrown.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void suppressProperty(String operationName, String propertyName) {
 
         suppressProperty(RenderedRegistryMode.MODE_NAME, operationName, propertyName);
@@ -2208,11 +2207,11 @@ public class OperationRegistry implements Externalizable {
      * passed through operations unchanged.
      *
      * @param operationName the operation name as a String.
-     * @deprecated as of ImageN 0.4.0 in favor of the version where the modeName is explicitly specified. This is
-     *     currently equivalent to <code>suppressAllProperties("rendered", ...)</code>
+     * @deprecated as of JAI 1.1 in favor of the version where the modeName is explicitly specified. This is currently
+     *     equivalent to <code>suppressAllProperties("rendered", ...)</code>
      * @see #suppressAllProperties suppressAllProperties - for list of exceptions thrown.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void suppressAllProperties(String operationName) {
 
         suppressAllProperties(RenderedRegistryMode.MODE_NAME, operationName);
@@ -2226,11 +2225,11 @@ public class OperationRegistry implements Externalizable {
      * @param operationName the operation name as a String.
      * @param propertyName the name of the property to be copied.
      * @param sourceIndex the index of the source to copy the property from.
-     * @deprecated as of ImageN 0.4.0 in favor of the version where the modeName is explicitly specified. This is
-     *     currently equivalent to <code>copyPropertyFromSource("rendered", ...)</code>
+     * @deprecated as of JAI 1.1 in favor of the version where the modeName is explicitly specified. This is currently
+     *     equivalent to <code>copyPropertyFromSource("rendered", ...)</code>
      * @see #copyPropertyFromSource copyPropertyFromSource - for list of exceptions thrown.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void copyPropertyFromSource(String operationName, String propertyName, int sourceIndex) {
 
         copyPropertyFromSource(RenderedRegistryMode.MODE_NAME, operationName, propertyName, sourceIndex);
@@ -2242,11 +2241,11 @@ public class OperationRegistry implements Externalizable {
      *
      * @param operationName the operation name as a String.
      * @return an array of Strings.
-     * @deprecated as of ImageN 0.4.0 in favor of the version where the modeName is explicitly specified. This is
-     *     currently equivalent to <code>getGeneratedPropertyNames("rendered", ...)</code>
+     * @deprecated as of JAI 1.1 in favor of the version where the modeName is explicitly specified. This is currently
+     *     equivalent to <code>getGeneratedPropertyNames("rendered", ...)</code>
      * @see #getGeneratedPropertyNames getGeneratedPropertyNames - for list of exceptions thrown.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public String[] getGeneratedPropertyNames(String operationName) {
 
         return getGeneratedPropertyNames(RenderedRegistryMode.MODE_NAME, operationName);
@@ -2259,10 +2258,10 @@ public class OperationRegistry implements Externalizable {
      * getPropertySource()</code> may make use of deferred execution and caching.
      *
      * @param op the <code>RenderedOp</code> requesting its <code>PropertySource</code>.
-     * @deprecated as of ImageN 0.4.0 in favor <code>RIFRegistry.getPropertySource(op)</code>
+     * @deprecated as of JAI 1.1 in favor <code>RIFRegistry.getPropertySource(op)</code>
      * @see RIFRegistry#getPropertySource #getPropertySource - for list of exceptions thrown.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public PropertySource getPropertySource(RenderedOp op) {
 
         return RIFRegistry.getPropertySource(op);
@@ -2275,10 +2274,10 @@ public class OperationRegistry implements Externalizable {
      * getPropertySource()</code> may make use of deferred execution and caching.
      *
      * @param op the <code>RenderableOp</code> requesting its <code>PropertySource</code>.
-     * @deprecated as of ImageN 0.4.0 in favor <code>CRIFRegistry.getPropertySource(op)</code>
+     * @deprecated as of JAI 1.1 in favor <code>CRIFRegistry.getPropertySource(op)</code>
      * @see CRIFRegistry#getPropertySource
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public PropertySource getPropertySource(RenderableOp op) {
 
         return CRIFRegistry.getPropertySource(op);

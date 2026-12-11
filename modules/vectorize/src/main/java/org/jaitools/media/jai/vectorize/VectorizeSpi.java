@@ -55,7 +55,7 @@ import org.eclipse.imagen.registry.RenderedRegistryMode;
  * @version $Id$
  * @deprecated Vectorize is registered by {@code META-INF/registryFile.imagen}, so this class is not used
  */
-@Deprecated
+@Deprecated(since = "0.9.3")
 public class VectorizeSpi implements OperationRegistrySpi {
 
     /** The name of the product to which these operations belong. */

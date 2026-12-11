@@ -29,9 +29,9 @@ import java.util.Iterator;
  * <p>This class can be used to represent medical or geophysical images.
  *
  * @see PlanarImage
- * @deprecated Use <code>AttributedImageCollection</code> instead.
+ * @deprecated as of JAI 1.1. Use <code>AttributedImageCollection</code> instead.
  */
-@Deprecated
+@Deprecated(since = "JAI 1.1")
 public abstract class ImageStack extends CollectionImage {
 
     /** The default constructor. */

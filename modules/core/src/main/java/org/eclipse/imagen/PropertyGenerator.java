@@ -94,9 +94,9 @@ public interface PropertyGenerator extends Serializable {
      * @return the value of the property, as an <code>Object</code> or the value <code>java.awt.Image.UndefinedProperty
      *     </code>.
      * @exception IllegalArgumentException if <code>name</code> or <code>op</code> is <code>null</code>.
-     * @deprecated Use <code>getProperty(String,Object)</code> instead.
+     * @deprecated as of JAI 1.1. Use <code>getProperty(String,Object)</code> instead.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     Object getProperty(String name, RenderedOp op);
 
     /**
@@ -112,8 +112,8 @@ public interface PropertyGenerator extends Serializable {
      * @return the value of the property, as an <code>Object</code> or the value <code>java.awt.Image.UndefinedProperty
      *     </code>.
      * @exception IllegalArgumentException if <code>name</code> or <code>op</code> is <code>null</code>.
-     * @deprecated Use <code>getProperty(String,Object)</code> instead.
+     * @deprecated as of JAI 1.1. Use <code>getProperty(String,Object)</code> instead.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     Object getProperty(String name, RenderableOp op);
 }

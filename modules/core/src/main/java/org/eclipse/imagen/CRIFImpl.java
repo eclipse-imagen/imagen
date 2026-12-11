@@ -39,7 +39,7 @@ import org.eclipse.imagen.util.ImagingListener;
  * @see java.awt.image.renderable.RenderedImageFactory
  */
 // This class was actually added in ImageN EA2 but was then in
-// org.eclipse.imagen.media.opimage. It was moved to the public API in ImageN 0.4.0.
+// org.eclipse.imagen.media.opimage. It was moved to the public API in JAI 1.1.
 public abstract class CRIFImpl implements ContextualRenderedImageFactory {
 
     /**

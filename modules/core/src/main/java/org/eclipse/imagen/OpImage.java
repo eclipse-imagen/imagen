@@ -1510,9 +1510,9 @@ public abstract class OpImage extends PlanarImage {
      *
      * @param sourceIndex The index of the source in question.
      * @return <code>true</code> if the indicated source has an extender.
-     * @deprecated as of ImageN 0.4.0.
+     * @deprecated as of JAI 1.1.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public boolean hasExtender(int sourceIndex) {
         if (sourceIndex != 0) {
             throw new ArrayIndexOutOfBoundsException();
@@ -1530,9 +1530,9 @@ public abstract class OpImage extends PlanarImage {
      * IndexColorModel</code> the effective number of bands is given by <code>colorModel.getNumComponents()</code>,
      * since a single physical sample represents multiple color components.
      *
-     * @deprecated as of ImageN 0.4.0.
+     * @deprecated as of JAI 1.1.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public static int getExpandedNumBands(SampleModel sampleModel, ColorModel colorModel) {
         if (colorModel instanceof IndexColorModel) {
             return colorModel.getNumComponents();

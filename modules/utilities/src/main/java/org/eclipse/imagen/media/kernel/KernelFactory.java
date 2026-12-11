@@ -152,10 +152,10 @@ public class KernelFactory {
      * @param type a {@link ValueType} constant
      * @param centreValue the value to assign to the kernel centre (key element)
      * @return a new {@code KernelImageN} object
-     * @deprecated Please use {@link #createCircle(int, ValueType)} instead and set the centre element value on the
-     *     returned kernel if that is required.
+     * @deprecated as of JAITools 1.1.1, use {@link #createCircle(int, ValueType)} instead and set the centre element
+     *     value on the returned kernel if that is required.
      */
-    @Deprecated
+    @Deprecated(since = "JAITools 1.1.1")
     public static KernelImageN createCircle(int radius, ValueType type, float centreValue) {
         KernelImageN kernel = createCircle(radius, type);
         return KernelUtil.setElement(kernel, radius, radius, centreValue);
@@ -299,10 +299,10 @@ public class KernelFactory {
      * @param centreValue the value to assign to the kernel centre (key element)
      * @return a new {@code KernelImageN} object
      * @throws IllegalArgumentException if {@code outerRadius <= 0} or {@code innerRadius >= outerRadius}
-     * @deprecated Please use {@link #createAnnulus(int, int, ValueType)} instead and set the centre element value on
-     *     the returned kernel if that is required.
+     * @deprecated as of JAITools 1.1.1, use {@link #createAnnulus(int, int, ValueType)} instead and set the centre
+     *     element value on the returned kernel if that is required.
      */
-    @Deprecated
+    @Deprecated(since = "JAITools 1.1.1")
     public static KernelImageN createAnnulus(int outerRadius, int innerRadius, ValueType type, float centreValue) {
         KernelImageN kernel = createAnnulus(outerRadius, innerRadius, type);
         return KernelUtil.setElement(kernel, outerRadius, outerRadius, centreValue);
@@ -562,10 +562,10 @@ public class KernelFactory {
      * @return a new {@code KernelImageN} object
      * @throws IllegalArgumentException if either {@code width} or {@code height} are less than 1; or if {@code keyX} is
      *     not in the interval {@code [0,width)}; or if {@code keyY} is not in the interval {@code [0,height)};
-     * @deprecated Please use {@link #createRectangle(int, int, ValueType, int, int)} instead and set the centre element
-     *     value on the returned kernel if that is required.
+     * @deprecated as of JAITools 1.1.1, use {@link #createRectangle(int, int, ValueType, int, int)} instead and set the
+     *     centre element value on the returned kernel if that is required.
      */
-    @Deprecated
+    @Deprecated(since = "JAITools 1.1.1")
     public static KernelImageN createRectangle(
             int width, int height, ValueType type, int keyX, int keyY, float keyValue) {
 

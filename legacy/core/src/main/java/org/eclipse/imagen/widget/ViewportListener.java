@@ -24,9 +24,9 @@ package org.eclipse.imagen.widget;
  * @see ScrollingImagePanel
  *     <p>This class has been deprecated. The source code has been moved to the samples/widget directory. These widgets
  *     are no longer supported.
- * @deprecated as of ImageN 0.4.0
+ * @deprecated as of JAI 1.1
  */
-@Deprecated
+@Deprecated(since = "JAI 1.1")
 public interface ViewportListener {
 
     /**

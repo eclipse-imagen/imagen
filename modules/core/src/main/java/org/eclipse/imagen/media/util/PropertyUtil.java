@@ -197,7 +197,7 @@ public class PropertyUtil {
      *
      * @deprecated ImageN no longer ships message properties files; use string literals
      */
-    @Deprecated
+    @Deprecated(since = "0.9.3")
     public static String getString(String packageName, String key) {
         ResourceBundle b = bundles.get(packageName);
         if (b == null) {

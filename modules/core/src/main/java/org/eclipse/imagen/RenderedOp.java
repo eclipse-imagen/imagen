@@ -1167,9 +1167,9 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
      * setParameterBlock()</code> and so adheres to the same event firing behavior.
      *
      * @param source The source to be added to the <code>ParameterBlock</code>
-     * @deprecated as of ImageN 0.4.0 Use <code>addSource(Object)</code>.
+     * @deprecated as of JAI 1.1 Use <code>addSource(Object)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public synchronized void addNodeSource(Object source) {
         addSource(source);
     }
@@ -1183,9 +1183,9 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
      * @param index The Index at which it is to be set.
      * @throws IllegalArgumentException if <code>source</code> is <code>null</code>.
      * @throws ArrayIndexOutOfBoundsException if <code>index</code> is invalid.
-     * @deprecated as of ImageN 0.4.0 Use <code>setSource(Object,int)</code>.
+     * @deprecated as of JAI 1.1 Use <code>setSource(Object,int)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public synchronized void setNodeSource(Object source, int index) {
         setSource(source, index);
     }
@@ -1195,9 +1195,9 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
      * corresponding to the specified index, an <code>ArrayIndexOutOfBoundsException</code> will be thrown.
      *
      * @param index The index of the source.
-     * @deprecated as of ImageN 0.4.0 Use <code>getSourceObject(int)</code>.
+     * @deprecated as of JAI 1.1 Use <code>getSourceObject(int)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public synchronized Object getNodeSource(int index) {
         return nodeSupport.getParameterBlock().getSource(index);
     }
@@ -1990,9 +1990,9 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
      *
      * @param source The source to be added to the <code>ParameterBlock</code>
      * @throws IllegalArgumentException if <code>source</code> is <code>null</code>.
-     * @deprecated Use <code>addSource(Object)</code>.
+     * @deprecated as of JAI 1.1. Use <code>addSource(Object)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public synchronized void addSource(PlanarImage source) {
         Object sourceObject = source;
         addSource(sourceObject);
@@ -2020,9 +2020,9 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
      * @param index The index of the source.
      * @throws IllegalArgumentException if <code>source</code> is <code>null</code>.
      * @throws ArrayIndexOutOfBoundsException if <code>index</code> is invalid.
-     * @deprecated Use <code>setSource(Object, int)</code>.
+     * @deprecated as of JAI 1.1. Use <code>setSource(Object, int)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public synchronized void setSource(PlanarImage source, int index) {
         Object sourceObject = source;
         setSource(sourceObject, index);
@@ -2051,9 +2051,9 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
      * @return A <code>PlanarImage</code> source.
      * @throws ArrayIndexOutOfBoundsException if <code>index</code> is invalid.
      * @throws ClassCastException if the source at the indicated index is not a <code>PlanarImage</code>.
-     * @deprecated Use <code>getSourceObject()</code>.
+     * @deprecated as of JAI 1.1. Use <code>getSourceObject()</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public PlanarImage getSource(int index) {
         return (PlanarImage) nodeSupport.getParameterBlock().getSource(index);
     }
@@ -2076,9 +2076,9 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
      * @param source A <code>PlanarImage</code> to be removed.
      * @throws IllegalArgumentException if <code>source</code> is <code>null</code>.
      * @return <code>true</code> if the element was present, <code>false</code> otherwise.
-     * @deprecated Use <code>removeSource(Object)</code>.
+     * @deprecated as of JAI 1.1. Use <code>removeSource(Object)</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public synchronized boolean removeSource(PlanarImage source) {
         Object sourceObject = source;
         return removeSource(sourceObject);
