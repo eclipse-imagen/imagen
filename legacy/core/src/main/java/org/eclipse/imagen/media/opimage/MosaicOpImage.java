@@ -66,7 +66,7 @@ public class MosaicOpImage extends OpImage {
     private BorderExtender zeroExtender;
     private PlanarImage[] roiImage;
 
-    private static final ImageLayout getLayout(Vector sources, ImageLayout layout) {
+    private static final ImageLayout getLayout(Vector<?> sources, ImageLayout layout) {
 
         // Contingent variables.
         RenderedImage source0 = null;
@@ -451,7 +451,7 @@ public class MosaicOpImage extends OpImage {
         int numSources = sources.length;
 
         // Put all non-null sources in a list.
-        ArrayList sourceList = new ArrayList(numSources);
+        ArrayList<Raster> sourceList = new ArrayList<>(numSources);
         for (int i = 0; i < numSources; i++) {
             if (sources[i] != null) {
                 sourceList.add(sources[i]);
@@ -468,7 +468,7 @@ public class MosaicOpImage extends OpImage {
         // Determine the format tag id.
         SampleModel[] sourceSM = new SampleModel[numNonNullSources];
         for (int i = 0; i < numNonNullSources; i++) {
-            sourceSM[i] = ((Raster) sourceList.get(i)).getSampleModel();
+            sourceSM[i] = sourceList.get(i).getSampleModel();
         }
         int formatTagID = RasterAccessor.findCompatibleTag(sourceSM, dest.getSampleModel());
 

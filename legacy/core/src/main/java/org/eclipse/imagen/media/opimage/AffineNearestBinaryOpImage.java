@@ -44,9 +44,9 @@ final class AffineNearestBinaryOpImage extends AffineNearestOpImage {
 
     // Since this operation deals with packed binary data, we do not need
     // to expand the IndexColorModel
-    private static Map configHelper(Map configuration) {
+    private static Map<?, ?> configHelper(Map<?, ?> configuration) {
 
-        Map config;
+        Map<?, ?> config;
 
         if (configuration == null) {
 
@@ -57,9 +57,9 @@ final class AffineNearestBinaryOpImage extends AffineNearestOpImage {
             config = configuration;
 
             if (!(config.containsKey(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL))) {
-                RenderingHints hints = (RenderingHints) configuration;
-                config = (RenderingHints) hints.clone();
-                config.put(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL, Boolean.FALSE);
+                RenderingHints hints = (RenderingHints) ((RenderingHints) configuration).clone();
+                hints.put(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL, Boolean.FALSE);
+                config = hints;
             }
         }
 

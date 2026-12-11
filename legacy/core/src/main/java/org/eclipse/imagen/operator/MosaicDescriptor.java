@@ -253,7 +253,7 @@ public class MosaicDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         org.eclipse.imagen.operator.MosaicType.class,
         org.eclipse.imagen.PlanarImage[].class,
         org.eclipse.imagen.ROI[].class,

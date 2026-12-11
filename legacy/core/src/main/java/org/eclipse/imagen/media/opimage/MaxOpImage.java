@@ -55,7 +55,7 @@ final class MaxOpImage extends PointOpImage {
     private static long negativeZeroFloatBits = Float.floatToIntBits(-0.0f);
     private static long negativeZeroDoubleBits = Double.doubleToLongBits(-0.0d);
     private static byte[] byteTable = null;
-    private static SoftReference softRef = null;
+    private static SoftReference<byte[]> softRef = null;
 
     private synchronized void allocByteTable() {
         if ((softRef == null) || (softRef.get() == null)) {
@@ -65,7 +65,7 @@ final class MaxOpImage extends PointOpImage {
             // Create  the table and make a soft reference to it.
             //
             byteTable = new byte[256 * 256];
-            softRef = new SoftReference(byteTable);
+            softRef = new SoftReference<>(byteTable);
 
             // Initialize table which implements Min
             int idx = 0;

@@ -92,7 +92,7 @@ public class ErrorDiffusionDescriptor extends OperationDescriptorImpl {
     private static final String[] paramNames = {"colorMap", "errorKernel"};
 
     /** The parameter class types for the "ErrorDiffusion" operation. */
-    private static final Class[] paramClasses = {LookupTableImageN.class, KernelImageN.class};
+    private static final Class<?>[] paramClasses = {LookupTableImageN.class, KernelImageN.class};
 
     /** The parameter default values for the "ErrorDiffusion" operation. */
     private static final Object[] paramDefaults = {

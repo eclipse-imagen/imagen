@@ -68,7 +68,7 @@ final class OrderedDitherOpImage extends PointOpImage {
     private static final int DITHER_LUT_CACHE_LENGTH_MAX = 4;
 
     /** A cache of <code>SoftReference</code>s to <code>DitherLUT</code> inner class instances. */
-    private static Vector ditherLUTCache = new Vector(0, DITHER_LUT_CACHE_LENGTH_MAX);
+    private static Vector<SoftReference<DitherLUT>> ditherLUTCache = new Vector<>(0, DITHER_LUT_CACHE_LENGTH_MAX);
 
     /** Flag indicating the implementation to be used. */
     private int odType = TYPE_OD_GENERAL;
@@ -438,8 +438,8 @@ final class OrderedDitherOpImage extends PointOpImage {
         // Check whether an equivalent DitherLUT object already exists.
         int index = 0;
         while (index < ditherLUTCache.size()) {
-            SoftReference lutRef = (SoftReference) ditherLUTCache.get(index);
-            DitherLUT lut = (DitherLUT) lutRef.get();
+            SoftReference<DitherLUT> lutRef = ditherLUTCache.get(index);
+            DitherLUT lut = lutRef.get();
             if (lut == null) {
                 // The reference has been cleared: remove the Vector element
                 // but do not increment the loop index.
@@ -460,7 +460,7 @@ final class OrderedDitherOpImage extends PointOpImage {
             odLUT = new DitherLUT(dims, mults, maskDataByte);
             // Cache a reference to the DitherLUT if there is room.
             if (ditherLUTCache.size() < DITHER_LUT_CACHE_LENGTH_MAX) {
-                ditherLUTCache.add(new SoftReference(odLUT));
+                ditherLUTCache.add(new SoftReference<>(odLUT));
             }
         }
     }

@@ -32,7 +32,7 @@ class AffinePropertyGenerator extends PropertyGeneratorImpl {
 
     /** Constructor. */
     public AffinePropertyGenerator() {
-        super(new String[] {"ROI"}, new Class[] {ROI.class}, new Class[] {RenderedOp.class});
+        super(new String[] {"ROI"}, new Class<?>[] {ROI.class}, new Class<?>[] {RenderedOp.class});
     }
 
     /**
@@ -209,7 +209,7 @@ public class AffineDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {AffineTransform.class, Interpolation.class, double[].class};
+    private static final Class<?>[] paramClasses = {AffineTransform.class, Interpolation.class, double[].class};
 
     /** The parameter name list for this operation. */
     private static final String[] paramNames = {"transform", "interpolation", "backgroundValues"};

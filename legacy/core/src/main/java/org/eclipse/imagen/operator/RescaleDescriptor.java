@@ -103,7 +103,7 @@ public class RescaleDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {double[].class, double[].class};
+    private static final Class<?>[] paramClasses = {double[].class, double[].class};
 
     /** The parameter name list for this operation. */
     private static final String[] paramNames = {"constants", "offsets"};

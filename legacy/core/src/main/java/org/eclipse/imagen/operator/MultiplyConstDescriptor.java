@@ -94,7 +94,7 @@ public class MultiplyConstDescriptor extends OperationDescriptorImpl {
      * this same constant is applied to all the source bands; or the same number as the source bands, in which case one
      * contant is applied to each band.
      */
-    private static final Class[] paramClasses = {double[].class};
+    private static final Class<?>[] paramClasses = {double[].class};
 
     /** The parameter name list for this operation. */
     private static final String[] paramNames = {"constants"};

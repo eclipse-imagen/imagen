@@ -34,7 +34,8 @@ class ImageFunctionPropertyGenerator extends PropertyGeneratorImpl {
 
     /** Constructor. */
     public ImageFunctionPropertyGenerator() {
-        super(new String[] {"COMPLEX"}, new Class[] {Boolean.class}, new Class[] {RenderedOp.class, RenderableOp.class
+        super(new String[] {"COMPLEX"}, new Class<?>[] {Boolean.class}, new Class<?>[] {
+            RenderedOp.class, RenderableOp.class
         });
     }
 
@@ -173,7 +174,7 @@ public class ImageFunctionDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         org.eclipse.imagen.ImageFunction.class,
         java.lang.Integer.class,
         java.lang.Integer.class,

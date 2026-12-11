@@ -28,7 +28,7 @@ public class NegotiableNumeric implements Negotiable {
     Number number;
 
     // The Class of the Number.
-    Class elementClass;
+    Class<?> elementClass;
 
     /**
      * Creates a <code>NegotiableNumeric</code> given a <code>byte</code>.

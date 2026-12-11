@@ -45,7 +45,7 @@ public class NegotiableCapabilitySet implements Serializable {
     // objects for the same category but different capabilityNames in
     // separate bins. Within each bin, the NegotiableCapability that was
     // added first will always be the first one to be accessed.
-    private Hashtable categories = new Hashtable();
+    private Hashtable<CaselessStringKey, SequentialMap> categories = new Hashtable<>();
 
     // Whether this NegotiableCapabilitySet is a preference or not.
     private boolean isPreference = false;
@@ -155,17 +155,11 @@ public class NegotiableCapabilitySet implements Serializable {
         }
 
         SequentialMap map = getCategoryMap(category);
-        Vector capNames = map.getCapabilityNames();
+        Vector<String> capNames = map.getCapabilityNames();
 
-        Vector curr, allNC = new Vector();
-        Object obj;
-        for (Iterator e = capNames.iterator(); e.hasNext(); ) {
-            // Get the next vector of NCs
-            curr = (Vector) map.getNCList((String) e.next());
-            for (Iterator i = curr.iterator(); i.hasNext(); ) {
-                // Get the elements of the Vector
-                obj = i.next();
-
+        Vector<NegotiableCapability> allNC = new Vector<>();
+        for (String capName : capNames) {
+            for (NegotiableCapability obj : map.getNCList(capName)) {
                 // If it isn't already present in the resultant Vector, add it
                 if (!(allNC.contains(obj))) {
                     allNC.add(obj);
@@ -186,8 +180,8 @@ public class NegotiableCapabilitySet implements Serializable {
     public List getCategories() {
 
         CaselessStringKey key;
-        Vector v = new Vector();
-        for (Enumeration e = categories.keys(); e.hasMoreElements(); ) {
+        Vector<String> v = new Vector<>();
+        for (Enumeration<CaselessStringKey> e = categories.keys(); e.hasMoreElements(); ) {
             key = (CaselessStringKey) e.nextElement();
             v.add(key.toString());
         }
@@ -212,7 +206,7 @@ public class NegotiableCapabilitySet implements Serializable {
         }
 
         SequentialMap map = getCategoryMap(category);
-        Vector names = map.getCapabilityNames();
+        Vector<String> names = map.getCapabilityNames();
         return (List) names;
     }
 
@@ -248,19 +242,19 @@ public class NegotiableCapabilitySet implements Serializable {
 
         String capName, otherCapName;
         NegotiableCapability thisCap, otherCap, negCap;
-        List thisCapabilities, otherCapabilities;
+        List<?> thisCapabilities, otherCapabilities;
 
-        for (Iterator c = commonCategories.iterator(); c.hasNext(); ) {
+        for (Iterator<?> c = commonCategories.iterator(); c.hasNext(); ) {
             String currCategory = (String) c.next();
 
             thisCapabilities = get(currCategory);
             otherCapabilities = other.get(currCategory);
 
-            for (Iterator t = thisCapabilities.iterator(); t.hasNext(); ) {
+            for (Iterator<?> t = thisCapabilities.iterator(); t.hasNext(); ) {
 
                 thisCap = (NegotiableCapability) t.next();
 
-                for (Iterator o = otherCapabilities.iterator(); o.hasNext(); ) {
+                for (Iterator<?> o = otherCapabilities.iterator(); o.hasNext(); ) {
 
                     otherCap = (NegotiableCapability) o.next();
                     negCap = thisCap.negotiate(otherCap);
@@ -292,7 +286,7 @@ public class NegotiableCapabilitySet implements Serializable {
             throw new IllegalArgumentException("The supplied category argument is null.");
         }
 
-        List thisCapabilities = get(category);
+        List<?> thisCapabilities = get(category);
         if (thisCapabilities.isEmpty()) return null;
         else return (NegotiableCapability) (thisCapabilities.get(0));
     }
@@ -323,16 +317,16 @@ public class NegotiableCapabilitySet implements Serializable {
             throw new IllegalArgumentException("The supplied category argument is null.");
         }
 
-        List thisCapabilities = get(category);
-        List otherCapabilities = other.get(category);
+        List<?> thisCapabilities = get(category);
+        List<?> otherCapabilities = other.get(category);
 
         NegotiableCapability thisCap, otherCap, negCap;
 
-        for (Iterator t = thisCapabilities.iterator(); t.hasNext(); ) {
+        for (Iterator<?> t = thisCapabilities.iterator(); t.hasNext(); ) {
 
             thisCap = (NegotiableCapability) t.next();
 
-            for (Iterator o = otherCapabilities.iterator(); o.hasNext(); ) {
+            for (Iterator<?> o = otherCapabilities.iterator(); o.hasNext(); ) {
 
                 otherCap = (NegotiableCapability) o.next();
                 negCap = thisCap.negotiate(otherCap);
@@ -373,15 +367,15 @@ public class NegotiableCapabilitySet implements Serializable {
     class SequentialMap implements Serializable {
 
         // Vector of CaselessStringKey objects, will be the capabilityNames.
-        Vector keys;
+        Vector<CaselessStringKey> keys;
         // Vector of vectors, each vector containing all the NCs for a
         // particular capabilityName.
-        Vector values;
+        Vector<Vector<NegotiableCapability>> values;
 
         /** Creates a new SequentialMap. */
         SequentialMap() {
-            keys = new Vector();
-            values = new Vector();
+            keys = new Vector<>();
+            values = new Vector<>();
         }
 
         /** Add a capability to this SequentialMap. */
@@ -391,33 +385,33 @@ public class NegotiableCapabilitySet implements Serializable {
 
             int index = keys.indexOf(capNameKey);
 
-            Vector v;
+            Vector<NegotiableCapability> v;
             if (index == -1) {
                 keys.add(capNameKey);
-                v = new Vector();
+                v = new Vector<>();
                 v.add(capability);
                 values.add(v);
             } else {
-                v = (Vector) values.elementAt(index);
-                if (v == null) v = new Vector();
+                v = values.elementAt(index);
+                if (v == null) v = new Vector<>();
                 v.add(capability);
             }
         }
 
         /** Let a List of all NegotiableCapability objects stored for the given capabilityName. */
-        List getNCList(String capabilityName) {
+        List<NegotiableCapability> getNCList(String capabilityName) {
 
             CaselessStringKey capNameKey = new CaselessStringKey(capabilityName);
 
             int index = keys.indexOf(capNameKey);
 
-            Vector v;
+            Vector<NegotiableCapability> v;
             if (index == -1) {
-                v = new Vector();
-                return (List) v;
+                v = new Vector<>();
+                return v;
             } else {
-                v = (Vector) values.elementAt(index);
-                return (List) v;
+                v = values.elementAt(index);
+                return v;
             }
         }
 
@@ -432,7 +426,7 @@ public class NegotiableCapabilitySet implements Serializable {
                 throw new IllegalArgumentException("The supplied capability argument was not added previously.");
             }
 
-            Vector v = (Vector) values.elementAt(index);
+            Vector<NegotiableCapability> v = values.elementAt(index);
             if (v.remove(capability) == false) {
                 throw new IllegalArgumentException("The supplied capability argument was not added previously.");
             }
@@ -447,12 +441,10 @@ public class NegotiableCapabilitySet implements Serializable {
         }
 
         /** Get capability names of all NegotiableCapabilitySets in this SequentialMap. */
-        Vector getCapabilityNames() {
+        Vector<String> getCapabilityNames() {
 
-            Vector v = new Vector();
-            CaselessStringKey name;
-            for (Iterator i = keys.iterator(); i.hasNext(); ) {
-                name = (CaselessStringKey) i.next();
+            Vector<String> v = new Vector<>();
+            for (CaselessStringKey name : keys) {
                 v.add(name.getName());
             }
 

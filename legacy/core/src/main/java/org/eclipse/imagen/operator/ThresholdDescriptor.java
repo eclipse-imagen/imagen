@@ -113,7 +113,7 @@ public class ThresholdDescriptor extends OperationDescriptorImpl {
     private static final String[] paramNames = {"low", "high", "constants"};
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {double[].class, double[].class, double[].class};
+    private static final Class<?>[] paramClasses = {double[].class, double[].class, double[].class};
 
     /** The parameter default value list for this operation. */
     private static final Object[] paramDefaults = {NO_PARAMETER_DEFAULT, NO_PARAMETER_DEFAULT, NO_PARAMETER_DEFAULT};

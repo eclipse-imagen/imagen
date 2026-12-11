@@ -43,7 +43,7 @@ class ScalePropertyGenerator extends PropertyGeneratorImpl {
 
     /** Constructor. */
     public ScalePropertyGenerator() {
-        super(new String[] {"ROI"}, new Class[] {ROI.class}, new Class[] {RenderedOp.class});
+        super(new String[] {"ROI"}, new Class<?>[] {ROI.class}, new Class<?>[] {RenderedOp.class});
     }
 
     /**
@@ -247,7 +247,7 @@ public class ScaleDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         java.lang.Float.class, java.lang.Float.class,
         java.lang.Float.class, java.lang.Float.class,
         org.eclipse.imagen.Interpolation.class

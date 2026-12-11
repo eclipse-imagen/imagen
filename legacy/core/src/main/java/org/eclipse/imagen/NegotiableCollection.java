@@ -28,8 +28,8 @@ import java.util.Vector;
  */
 public class NegotiableCollection implements Negotiable {
 
-    private Vector elements;
-    private Class elementClass;
+    private Vector<Object> elements;
+    private Class<?> elementClass;
 
     /**
      * Creates a <code>NegotiableCollection</code> given an <code>Collection</code>.
@@ -43,10 +43,10 @@ public class NegotiableCollection implements Negotiable {
             throw new IllegalArgumentException("The supplied argument is null.");
         }
 
-        elements = new Vector();
+        elements = new Vector<>();
         Object obj;
 
-        Iterator i = collection.iterator();
+        Iterator<?> i = collection.iterator();
         if (i.hasNext()) {
             obj = i.next();
             elements.add(obj);
@@ -88,7 +88,7 @@ public class NegotiableCollection implements Negotiable {
             // also correct.
         }
 
-        elements = new Vector(length);
+        elements = new Vector<>(length);
         for (int i = 0; i < length; i++) {
             if (objects[i].getClass() != elementClass) {
                 throw new IllegalArgumentException("The supplied argument's elements are of differing Class types.");
@@ -127,9 +127,9 @@ public class NegotiableCollection implements Negotiable {
         }
 
         Object obj;
-        Vector result = new Vector();
+        Vector<Object> result = new Vector<>();
 
-        Collection otherCollection = ((NegotiableCollection) other).getCollection();
+        Collection<?> otherCollection = ((NegotiableCollection) other).getCollection();
 
         // If the collection is null, i.e there are no valid values, then
         // negotiation fails.
@@ -137,7 +137,7 @@ public class NegotiableCollection implements Negotiable {
 
         // Return a NegotiableCollection whose elements are those that
         // were common to both the collections.
-        for (Iterator i = elements.iterator(); i.hasNext(); ) {
+        for (Iterator<Object> i = elements.iterator(); i.hasNext(); ) {
             obj = i.next();
             // If element is present in both the collections
             if (otherCollection.contains(obj)) {

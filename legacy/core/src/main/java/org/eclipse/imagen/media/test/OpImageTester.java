@@ -243,13 +243,13 @@ public class OpImageTester {
 
         for (int i = 0; i < dataTypes.length; i++) {
             OpImageTester oit = new OpImageTester(512, 512, 1, dataTypes[i]);
-            Class clazz = null;
+            Class<?> clazz = null;
             Method createTestMethod = null;
             System.out.print(" Testing DataBuffer.TYPE_" + dataTypeNames[dataTypes[i]] + " ");
             System.out.println("  Size : " + width + "x" + height + " by " + bands + " bands");
             try {
                 clazz = Class.forName(classname);
-                Class params[] = {Class.forName("org.eclipse.imagen.media.opimage.OpImageTester")};
+                Class<?> params[] = {Class.forName("org.eclipse.imagen.media.opimage.OpImageTester")};
                 createTestMethod = clazz.getMethod("createTestImage", params);
                 Object methodArgs[] = {oit};
                 OpImage o = (OpImage) createTestMethod.invoke(null, methodArgs);

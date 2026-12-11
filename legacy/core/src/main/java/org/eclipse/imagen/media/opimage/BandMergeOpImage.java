@@ -84,7 +84,7 @@ class BandMergeOpImage extends PointOpImage {
         }
     }
 
-    private static int totalNumBands(Vector sources) {
+    private static int totalNumBands(Vector<?> sources) {
         int total = 0;
 
         for (int i = 0; i < sources.size(); i++) {
@@ -100,7 +100,7 @@ class BandMergeOpImage extends PointOpImage {
         return total;
     }
 
-    private static ImageLayout layoutHelper(Vector sources, ImageLayout il) {
+    private static ImageLayout layoutHelper(Vector<?> sources, ImageLayout il) {
 
         ImageLayout layout = (il == null) ? new ImageLayout() : (ImageLayout) il.clone();
 
