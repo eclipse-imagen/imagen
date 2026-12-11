@@ -33,6 +33,7 @@ import java.util.Map;
 import org.eclipse.imagen.ImageLayout;
 import org.eclipse.imagen.ImageN;
 import org.eclipse.imagen.PlanarImage;
+import org.eclipse.imagen.media.util.ImageUtil;
 
 /**
  * An OpImage class to perform a transpose (flip) of an image with a single 1-bit channel, represented using a
@@ -72,8 +73,7 @@ final class TransposeBinaryOpImage extends TransposeOpImage {
             config = configuration;
 
             if (!(config.containsKey(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL))) {
-                RenderingHints hints = new RenderingHints(null);
-                hints.putAll(configuration);
+                Map<Object, Object> hints = ImageUtil.copyConfiguration(configuration);
                 hints.put(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL, Boolean.FALSE);
                 config = hints;
             }

@@ -26,6 +26,7 @@ import java.util.Map;
 import org.eclipse.imagen.ImageLayout;
 import org.eclipse.imagen.ImageN;
 import org.eclipse.imagen.OpImage;
+import org.eclipse.imagen.media.util.ImageUtil;
 
 /** An OpImage to translate an image by in integral number of pixels. */
 public final class TranslateIntOpImage extends OpImage {
@@ -63,16 +64,16 @@ public final class TranslateIntOpImage extends OpImage {
 
             if (!(config.containsKey(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL))) {
 
-                RenderingHints hints = (RenderingHints) configuration;
-                config = (RenderingHints) hints.clone();
-                config.put(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL, Boolean.FALSE);
-                config.remove(ImageN.KEY_TILE_CACHE);
+                Map<Object, Object> hints = ImageUtil.copyConfiguration(configuration);
+                hints.put(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL, Boolean.FALSE);
+                hints.remove(ImageN.KEY_TILE_CACHE);
+                config = hints;
 
             } else if (config.containsKey(ImageN.KEY_TILE_CACHE)) {
 
-                RenderingHints hints = (RenderingHints) configuration;
-                config = (RenderingHints) hints.clone();
-                config.remove(ImageN.KEY_TILE_CACHE);
+                Map<Object, Object> hints = ImageUtil.copyConfiguration(configuration);
+                hints.remove(ImageN.KEY_TILE_CACHE);
+                config = hints;
             }
         }
 
