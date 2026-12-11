@@ -130,20 +130,13 @@ public class IHSColorSpaceImageNExt extends ColorSpaceImageNExt {
      * Retrieves the unique instance of this class the construction of which is deferred until the first invocation of
      * this method.
      */
-    public static IHSColorSpaceImageNExt getInstance() {
-        synchronized (reference) {
-            Object referent = reference.get();
-            IHSColorSpaceImageNExt cs;
-            if (referent == null) {
-                // First invocation or SoftReference has been cleared.
-                reference = new SoftReference<>(cs = new IHSColorSpaceImageNExt());
-            } else {
-                // SoftReference has not been cleared.
-                cs = (IHSColorSpaceImageNExt) referent;
-            }
-
-            return cs;
+    public static synchronized IHSColorSpaceImageNExt getInstance() {
+        IHSColorSpaceImageNExt cs = reference.get();
+        if (cs == null) {
+            cs = new IHSColorSpaceImageNExt();
+            reference = new SoftReference<>(cs);
         }
+        return cs;
     }
 
     /**
@@ -155,33 +148,32 @@ public class IHSColorSpaceImageNExt extends ColorSpaceImageNExt {
     }
 
     // generate the cos table used in RGBtoIHS for byte type
-    private synchronized void generateACosTable() {
-
+    private static synchronized void generateACosTable() {
         if ((acosSoftRef == null) || (acosSoftRef.get() == null)) {
-            acosTable = new byte[1001];
-            acosSoftRef = new SoftReference<>(acosTable);
-
-            for (int i = 0; i <= 1000; i++) acosTable[i] = (byte) (BYTESCALE * Math.acos((i - 500) * 0.002) + 0.5);
+            byte[] table = new byte[1001];
+            for (int i = 0; i <= 1000; i++) table[i] = (byte) (BYTESCALE * Math.acos((i - 500) * 0.002) + 0.5);
+            acosTable = table;
+            acosSoftRef = new SoftReference<>(table);
         }
     }
 
     // generate the square root table used in RGBtoIHS for byte type
-    private synchronized void generateSqrtTable() {
+    private static synchronized void generateSqrtTable() {
         if ((sqrtSoftRef == null) || (sqrtSoftRef.get() == null)) {
-            sqrtTable = new double[1001];
-            sqrtSoftRef = new SoftReference<>(sqrtTable);
-
-            for (int i = 0; i <= 1000; i++) sqrtTable[i] = Math.sqrt(i / 1000.0);
+            double[] table = new double[1001];
+            for (int i = 0; i <= 1000; i++) table[i] = Math.sqrt(i / 1000.0);
+            sqrtTable = table;
+            sqrtSoftRef = new SoftReference<>(table);
         }
     }
 
     // generate the tangent table used in IHStoRGB for byte type
-    private synchronized void generateTanTable() {
+    private static synchronized void generateTanTable() {
         if ((tanSoftRef == null) || (tanSoftRef.get() == null)) {
-            tanTable = new double[256];
-            tanSoftRef = new SoftReference<>(tanTable);
-
-            for (int i = 0; i < 256; i++) tanTable[i] = Math.tan(i * PI2 / 255.0);
+            double[] table = new double[256];
+            for (int i = 0; i < 256; i++) table[i] = Math.tan(i * PI2 / 255.0);
+            tanTable = table;
+            tanSoftRef = new SoftReference<>(table);
         }
     }
 
