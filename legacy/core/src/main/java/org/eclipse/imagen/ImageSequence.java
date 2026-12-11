@@ -30,9 +30,9 @@ import java.util.Iterator;
  *
  * @see PlanarImage
  * @see SequentialImage
- * @deprecated Use <code>AttributedImageCollection</code> instead.
+ * @deprecated as of JAI 1.1. Use <code>AttributedImageCollection</code> instead.
  */
-@Deprecated
+@Deprecated(since = "JAI 1.1")
 public class ImageSequence extends CollectionImage {
 
     /** The default constrctor. */

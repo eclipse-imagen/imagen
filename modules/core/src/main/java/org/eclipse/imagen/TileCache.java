@@ -137,18 +137,18 @@ public interface TileCache {
      * are flushed from the cache. It is legal to implement this method as a no-op.
      *
      * @param tileCapacity The new capacity, in tiles.
-     * @deprecated as of ImageN 0.4.0.
+     * @deprecated as of JAI 1.1.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     void setTileCapacity(int tileCapacity);
 
     /**
      * Returns the tile capacity in tiles. It is legal to implement this method as a no-op which should be signaled by
      * returning zero.
      *
-     * @deprecated as of ImageN 0.4.0.
+     * @deprecated as of JAI 1.1.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     int getTileCapacity();
 
     /**

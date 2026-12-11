@@ -350,10 +350,10 @@ public class CollectionOp extends CollectionImage implements OperationNode, Prop
      * @param pb The sources and other parameters. If <code>null</code>, it is assumed that this node has no sources and
      *     parameters. This parameter is cloned.
      * @throws <code>IllegalArgumentException</code> if <code>opName</code> is <code>null</code>.
-     * @deprecated as of ImageN 0.4.0.
+     * @deprecated as of JAI 1.1.
      * @see #CollectionOp(OperationRegistry,String,ParameterBlock,RenderingHints)
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public CollectionOp(OperationRegistry registry, String opName, ParameterBlock pb) {
         this(registry, opName, pb, null);
     }

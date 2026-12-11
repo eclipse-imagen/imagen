@@ -965,14 +965,13 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @throws IllegalArgumentException if this operation has parameters and <code>paramClasses</code>, <code>paramNames
      *     </code>, and <code>paramDefaults</code> (if all are not <code>null</code>) do not all have the same number of
      *     elements.
-     * @deprecated as of ImageN 0.4.0 in favor of constructors where supported modes are explicitly specified. Uses
-     *     <code>
+     * @deprecated as of JAI 1.1 in favor of constructors where supported modes are explicitly specified. Uses <code>
      *     isRenderedSupported()</code> and <code>
      * isRenderableSupported()</code> to figure out the supported modes.
      * @see OperationDescriptorImpl#OperationDescriptorImpl(String[][], String[], String[], Class [][], String[], Class
      *     [], Object[], Object[])
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public OperationDescriptorImpl(
             String[][] resources,
             Class[] sourceClasses,
@@ -1030,14 +1029,13 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @throws IllegalArgumentException if this operation has parameters and <code>paramClasses</code>, <code>paramNames
      *     </code>, and <code>paramDefaults</code> (if not <code>null</code>) do not all have the same number of
      *     elements.
-     * @deprecated as of ImageN 0.4.0 in favor of constructors where supported modes are explicitly specified. Uses
-     *     <code>
+     * @deprecated as of JAI 1.1 in favor of constructors where supported modes are explicitly specified. Uses <code>
      *     isRenderedSupported()</code> and <code>
      * isRenderableSupported()</code> to figure out the supported modes.
      * @see OperationDescriptorImpl#OperationDescriptorImpl(String[][], String[], int, String[], Class [], Object[],
      *     Object[])
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public OperationDescriptorImpl(
             String[][] resources, int numSources, Class[] paramClasses, String[] paramNames, Object[] paramDefaults) {
         this.deprecated = true;
@@ -1077,12 +1075,11 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @param sourceClasses The source types required by this operation in the rendered mode. It may be <code>null
      *     </code> if this operation has no sources.
      * @throws IllegalArgumentException if <code>resources</code> is <code>null</code>.
-     * @deprecated as of ImageN 0.4.0 in favor of constructors where the mode specfic information is explicitly
-     *     specified.
+     * @deprecated as of JAI 1.1 in favor of constructors where the mode specfic information is explicitly specified.
      * @see OperationDescriptorImpl#OperationDescriptorImpl(String[][], String[], String[], Class [][], String[], Class
      *     [], Object[], Object[])
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public OperationDescriptorImpl(String[][] resources, Class[] sourceClasses) {
         this(resources, sourceClasses, null, null, null, null);
     }
@@ -1103,12 +1100,11 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      *     renderableSourceClasses</code> is <code>null</code>.
      * @throws IllegalArgumentException if <code>sourceClasses</code> and <code>renderableSourceClasses</code> (if both
      *     are not <code>null</code>) do not have the same number of elements.
-     * @deprecated as of ImageN 0.4.0 in favor of constructors where the mode specfic information is explicitly
-     *     specified.
+     * @deprecated as of JAI 1.1 in favor of constructors where the mode specfic information is explicitly specified.
      * @see OperationDescriptorImpl#OperationDescriptorImpl(String[][], String[], String[], Class [][], String[], Class
      *     [], Object[], Object[])
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public OperationDescriptorImpl(String[][] resources, Class[] sourceClasses, Class[] renderableSourceClasses) {
         this(resources, sourceClasses, renderableSourceClasses, null, null, null);
     }
@@ -1123,12 +1119,11 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @throws IllegalArgumentException if this operation has parameters and <code>paramClasses</code>, <code>paramNames
      *     </code>, and <code>paramDefaults</code> (if not <code>null</code>) do not all have the same number of
      *     elements.
-     * @deprecated as of ImageN 0.4.0 in favor of constructors where the mode specfic information is explicitly
-     *     specified.
+     * @deprecated as of JAI 1.1 in favor of constructors where the mode specfic information is explicitly specified.
      * @see OperationDescriptorImpl#OperationDescriptorImpl(String[][], String[], int, String[], Class [], Object[],
      *     Object[])
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public OperationDescriptorImpl(
             String[][] resources, Class[] paramClasses, String[] paramNames, Object[] paramDefaults) {
         this(resources, null, null, paramClasses, paramNames, paramDefaults);
@@ -1144,12 +1139,11 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @param numSources The number of sources required by this operation. It should not be negative. A negative value
      *     indicates this operation has no sources.
      * @throws IllegalArgumentException if <code>resources</code> is <code>null</code>.
-     * @deprecated as of ImageN 0.4.0 in favor of constructors where the mode specfic information is explicitly
-     *     specified.
+     * @deprecated as of JAI 1.1 in favor of constructors where the mode specfic information is explicitly specified.
      * @see OperationDescriptorImpl#OperationDescriptorImpl(String[][], String[], int, String[], Class [], Object[],
      *     Object[])
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public OperationDescriptorImpl(String[][] resources, int numSources) {
         this(resources, numSources, null, null, null);
     }
@@ -1161,10 +1155,10 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * default implementation returns <code>null</code>, indicating that source properties are simply copied. Subclasses
      * should override this method if they wish to produce inherited properties.
      *
-     * @deprecated as of ImageN 0.4.0 in favor of the equivalent method that specifies the mode name.
+     * @deprecated as of JAI 1.1 in favor of the equivalent method that specifies the mode name.
      * @see #getPropertyGenerators
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public PropertyGenerator[] getPropertyGenerators() {
         return deprecated ? null : getPropertyGenerators("rendered");
     }
@@ -1173,10 +1167,10 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * Returns <code>true</code> if this operation supports the rendered mode. The default implementation in this class
      * returns <code>true</code>.
      *
-     * @deprecated as of ImageN 0.4.0 in favor of <code>isModeSupported("rendered")</code>
+     * @deprecated as of JAI 1.1 in favor of <code>isModeSupported("rendered")</code>
      * @see #isModeSupported
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public boolean isRenderedSupported() {
         return deprecated ? true : isModeSupported("rendered");
     }
@@ -1185,11 +1179,11 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * Returns the source class types of this operation for the rendered mode. If this operation has no sources, this
      * method returns <code>null</code>.
      *
-     * @deprecated as of ImageN 0.4.0 in favor of <code>getSourceClasses("rendered")</code>
+     * @deprecated as of JAI 1.1 in favor of <code>getSourceClasses("rendered")</code>
      * @throws IllegalArgumentException if the <code>rendered</code> mode is not supported.
      * @see #getSourceClasses
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public Class[] getSourceClasses() {
         return getSourceClasses("rendered");
     }
@@ -1199,10 +1193,10 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * class returns <code>java.awt.image.RenderedImage.class</code> if this operation supports the rendered mode, or
      * <code>null</code> otherwise.
      *
-     * @deprecated as of ImageN 0.4.0 in favor of <code>getDestClass("rendered")</code>
+     * @deprecated as of JAI 1.1 in favor of <code>getDestClass("rendered")</code>
      * @see #getDestClass
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public Class getDestClass() {
         if (deprecated) {
             return (isRenderedSupported() ? java.awt.image.RenderedImage.class : null);
@@ -1222,10 +1216,10 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      *
      * @throws IllegalArgumentException if <code>args</code> is <code>null</code>.
      * @throws IllegalArgumentException if <code>msg</code> is <code>null</code> and the validation fails.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>validateArguments("rendered", ...)</code>
+     * @deprecated as of JAI 1.1 in favor of <code>validateArguments("rendered", ...)</code>
      * @see #validateArguments
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public boolean validateArguments(ParameterBlock args, StringBuffer msg) {
         if (deprecated) {
             return (validateSources(args, msg) && validateParameters(args, msg));
@@ -1240,10 +1234,10 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * Returns <code>true</code> if this operation supports the renderable mode. The default implementation in this
      * class returns <code>false</code>. Operations that support the renderable mode must override this implementation.
      *
-     * @deprecated as of ImageN 0.4.0 in favor of <code>isModeSupported("renderable")</code>
+     * @deprecated as of JAI 1.1 in favor of <code>isModeSupported("renderable")</code>
      * @see #isModeSupported
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public boolean isRenderableSupported() {
         return deprecated ? false : isModeSupported("renderable");
     }
@@ -1252,11 +1246,11 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * Returns the source class types of this operation for the renderable mode. If this operation has no sources this
      * method returns <code>null</code>.
      *
-     * @deprecated as of ImageN 0.4.0 in favor of <code>getSourceClasses("renderable")</code>
+     * @deprecated as of JAI 1.1 in favor of <code>getSourceClasses("renderable")</code>
      * @throws IllegalArgumentException if the <code>renderable</code> mode is not supported.
      * @see #getSourceClasses
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public Class[] getRenderableSourceClasses() {
         return getSourceClasses("renderable");
     }
@@ -1266,10 +1260,10 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * class returns <code>java.awt.image.renderable.RenderableImage.class</code> if this operation supports the
      * renderable mode, or <code>null</code> otherwise.
      *
-     * @deprecated as of ImageN 0.4.0 in favor of <code>getDestClass("renderable")</code>
+     * @deprecated as of JAI 1.1 in favor of <code>getDestClass("renderable")</code>
      * @see #getDestClass
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public Class getRenderableDestClass() {
         if (deprecated) {
             return (isRenderableSupported() ? java.awt.image.renderable.RenderableImage.class : null);
@@ -1292,10 +1286,10 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      *
      * @throws IllegalArgumentException if <code>args</code> is <code>null</code>.
      * @throws IllegalArgumentException if <code>msg</code> is <code>null</code> and the validation fails.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>validateArguments("renderable", ...)</code>
+     * @deprecated as of JAI 1.1 in favor of <code>validateArguments("renderable", ...)</code>
      * @see #validateArguments
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public boolean validateRenderableArguments(ParameterBlock args, StringBuffer msg) {
         if (deprecated) {
             return (validateRenderableSources(args, msg) && validateParameters(args, msg));
@@ -1317,12 +1311,12 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
     /**
      * Returns the number of parameters (not including sources) required by this operation.
      *
-     * @deprecated as of ImageN 0.4.0 in favor of <code>
+     * @deprecated as of JAI 1.1 in favor of <code>
      *      getParameterListDescriptor(modeName).getNumParameters()</code> This will for the time being return the above
      *     value for modeName = getSupportedModes()[0]
      * @see ParameterListDescriptor#getNumParameters
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public int getNumParameters() {
         return getDefaultPLD().getNumParameters();
     }
@@ -1331,12 +1325,12 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * Returns the parameter class types of this operation. If this operation has no parameters, this method returns
      * <code>null</code>.
      *
-     * @deprecated as of ImageN 0.4.0 in favor of <code>
+     * @deprecated as of JAI 1.1 in favor of <code>
      *      getParameterListDescriptor(modeName).getParamClasses()</code> This will for the time being return the above
      *     value for modeName = getSupportedModes()[0]
      * @see ParameterListDescriptor#getParamClasses
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public Class[] getParamClasses() {
         return getDefaultPLD().getParamClasses();
     }
@@ -1345,12 +1339,12 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * Returns the localized parameter names of this operation. If this operation has no parameters, this method returns
      * <code>null</code>.
      *
-     * @deprecated as of ImageN 0.4.0 in favor of <code>
+     * @deprecated as of JAI 1.1 in favor of <code>
      *      getParameterListDescriptor(modeName).getParamNames()</code> This will for the time being return the above
      *     value for modeName = getSupportedModes()[0]
      * @see ParameterListDescriptor#getParamNames
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public String[] getParamNames() {
         return getDefaultPLD().getParamNames();
     }
@@ -1362,12 +1356,12 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * validateRenderableArguments</code> method will return <code>false</code> if an input parameter without a default
      * value is supplied as <code>null</code>, or if an unspecified tailing parameter does not have a default value.
      *
-     * @deprecated as of ImageN 0.4.0 in favor of <code>
+     * @deprecated as of JAI 1.1 in favor of <code>
      *      getParameterListDescriptor(modeName).getParamDefaults()</code> This will for the time being return the above
      *     value for modeName = getSupportedModes()[0]
      * @see ParameterListDescriptor#getParamDefaults
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public Object[] getParamDefaults() {
         return getDefaultPLD().getParamDefaults();
     }
@@ -1380,12 +1374,12 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @throws IllegalArgumentException if this operation has no parameters.
      * @throws ArrayIndexOutOfBoundsException if there is no parameter corresponding to the specified <code>index</code>
      *     .
-     * @deprecated as of ImageN 0.4.0 in favor of <code>
+     * @deprecated as of JAI 1.1 in favor of <code>
      *      getParameterListDescriptor(modeName).getParamDefaultValue(...)</code> This will for the time being return
      *     the above value for modeName = getSupportedModes()[0]
      * @see ParameterListDescriptor#getParamDefaultValue
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public Object getParamDefaultValue(int index) {
         return getDefaultPLD().getParamDefaultValue(paramNames[index]);
     }
@@ -1406,7 +1400,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @throws IllegalArgumentException if this operation has no parameters.
      * @throws ArrayIndexOutOfBoundsException if there is no parameter corresponding to the specified <code>index</code>
      *     .
-     * @deprecated as of ImageN 0.4.0 in favor of <code>
+     * @deprecated as of JAI 1.1 in favor of <code>
      *      getParameterListDescriptor(modeName).getParamValueRange()</code> This will for the time being use <code>
      *     getSupportedModes()[0]
      *      </code> for modeName.
@@ -1419,7 +1413,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @see ParameterListDescriptor#getEnumeratedParameterValues
      * @see ParameterListDescriptor#isParameterValueValid
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public Number getParamMinValue(int index) {
         return null;
     }
@@ -1440,7 +1434,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @throws IllegalArgumentException if this operation has no parameters.
      * @throws ArrayIndexOutOfBoundsException if there is no parameter corresponding to the specified <code>index</code>
      *     .
-     * @deprecated as of ImageN 0.4.0 in favor of <code>
+     * @deprecated as of JAI 1.1 in favor of <code>
      *      getParameterListDescriptor(modeName).getParamValueRange()</code> This will for the time being use <code>
      *     getSupportedModes()[0]
      *      </code> for modeName.
@@ -1452,7 +1446,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @see ParameterListDescriptor#getEnumeratedParameterValues
      * @see ParameterListDescriptor#isParameterValueValid
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public Number getParamMaxValue(int index) {
         return null;
     }
@@ -1465,11 +1459,11 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      *
      * @throws IllegalArgumentException if <code>args</code> is <code>null</code>.
      * @throws IllegalArgumentException if <code>msg</code> is <code>null</code> and the validation fails.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>
+     * @deprecated as of JAI 1.1 in favor of <code>
      * 	validateSources("rendered", ...)</code>
      * @see #validateSources
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     protected boolean validateSources(ParameterBlock args, StringBuffer msg) {
         if (deprecated) {
             return (isRenderedSupported() && validateSources(getSourceClasses(), args, msg));
@@ -1486,11 +1480,11 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      *
      * @throws IllegalArgumentException if <code>args</code> is <code>null</code>.
      * @throws IllegalArgumentException if <code>msg</code> is <code>null</code> and the validation fails.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>
+     * @deprecated as of JAI 1.1 in favor of <code>
      * 	validateSources("renderable", ...)</code>
      * @see #validateSources
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     protected boolean validateRenderableSources(ParameterBlock args, StringBuffer msg) {
         if (deprecated) {
             return (isRenderableSupported() && validateSources(getRenderableSourceClasses(), args, msg));
@@ -1517,11 +1511,11 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      *
      * @throws IllegalArgumentException if <code>args</code> is <code>null</code>.
      * @throws IllegalArgumentException if <code>msg</code> is <code>null</code> and the validation fails.
-     * @deprecated as of ImageN 0.4.0 in favor of <code>
+     * @deprecated as of JAI 1.1 in favor of <code>
      * 	validateParameters(getSupportedModes()[0], ...)</code>
      * @see #validateParameters
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     protected boolean validateParameters(ParameterBlock args, StringBuffer msg) {
         return validateParameters(getDefaultPLD(), args, msg);
     }

@@ -124,9 +124,9 @@ public class ImageUtilities {
      *
      * @param type The type to test (may be {@code null}).
      * @return {@code true} if {@code type} is the class {@link Long}, {@link Integer}, {@link Short} or {@link Byte}.
-     * @deprecated Moved to {@link Classes}.
+     * @deprecated as of JAI-Ext 1.0.0, moved to {@link Classes}.
      */
-    @Deprecated
+    @Deprecated(since = "JAI-Ext 1.0.0")
     public static boolean isInteger(final Class<?> type) {
         return type != null && Long.class.equals(type)
                 || Integer.class.equals(type)

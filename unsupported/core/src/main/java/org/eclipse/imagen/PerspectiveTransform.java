@@ -63,9 +63,9 @@ public final class PerspectiveTransform implements Cloneable, Serializable {
     /**
      * Constructs a new PerspectiveTransform from 9 floats.
      *
-     * @deprecated as of ImageN 0.4.0 Use PerspectiveTransform(double[][]) instead.
+     * @deprecated as of JAI 1.1 Use PerspectiveTransform(double[][]) instead.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public PerspectiveTransform(
             float m00, float m01, float m02, float m10, float m11, float m12, float m20, float m21, float m22) {
         this.m00 = m00;
@@ -82,9 +82,9 @@ public final class PerspectiveTransform implements Cloneable, Serializable {
     /**
      * Constructs a new PerspectiveTransform from 9 doubles.
      *
-     * @deprecated as of ImageN 0.4.0 Use PerspectiveTransform(double[][]) instead.
+     * @deprecated as of JAI 1.1 Use PerspectiveTransform(double[][]) instead.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public PerspectiveTransform(
             double m00,
             double m01,
@@ -112,9 +112,9 @@ public final class PerspectiveTransform implements Cloneable, Serializable {
      *
      * @throws IllegalArgumentException if flatmatrix is null
      * @throws ArrayIndexOutOfBoundsException if flatmatrix is too small
-     * @deprecated as of ImageN 0.4.0 Use PerspectiveTransform(double[][]) instead.
+     * @deprecated as of JAI 1.1 Use PerspectiveTransform(double[][]) instead.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public PerspectiveTransform(float[] flatmatrix) {
         if (flatmatrix == null) {
             throw new IllegalArgumentException("The input argument(s) may not be null.");
@@ -136,9 +136,9 @@ public final class PerspectiveTransform implements Cloneable, Serializable {
      *
      * @throws IllegalArgumentException if matrix is null
      * @throws ArrayIndexOutOfBoundsException if matrix is too small
-     * @deprecated as of ImageN 0.4.0 Use PerspectiveTransform(double[][]) instead.
+     * @deprecated as of JAI 1.1 Use PerspectiveTransform(double[][]) instead.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public PerspectiveTransform(float[][] matrix) {
         if (matrix == null) {
             throw new IllegalArgumentException("The input argument(s) may not be null.");
@@ -161,9 +161,9 @@ public final class PerspectiveTransform implements Cloneable, Serializable {
      *
      * @throws IllegalArgumentException if flatmatrix is null
      * @throws ArrayIndexOutOfBoundsException if flatmatrix is too small
-     * @deprecated as of ImageN 0.4.0 Use PerspectiveTransform(double[][]) instead.
+     * @deprecated as of JAI 1.1 Use PerspectiveTransform(double[][]) instead.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public PerspectiveTransform(double[] flatmatrix) {
         if (flatmatrix == null) {
             throw new IllegalArgumentException("The input argument(s) may not be null.");
@@ -471,9 +471,9 @@ public final class PerspectiveTransform implements Cloneable, Serializable {
      * @param flatmatrix The double array used to store the returned values. The length of the array is assumed to be at
      *     least 9.
      * @throws ArrayIndexOutOfBoundsException if flatmatrix is too small
-     * @deprecated as of ImageN 0.4.0 Use double[][] getMatrix(double[][] matrix) instead.
+     * @deprecated as of JAI 1.1 Use double[][] getMatrix(double[][] matrix) instead.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public double[] getMatrix(double[] flatmatrix) {
         if (flatmatrix == null) {
             flatmatrix = new double[9];
@@ -795,9 +795,9 @@ public final class PerspectiveTransform implements Cloneable, Serializable {
      * The matrix elements in the argument list are in column-major order unlike those of the constructor, which are in
      * row-major order.</i>
      *
-     * @deprecated as of ImageN 0.4.0 Use double[][] getMatrix(double[][] matrix) instead.
+     * @deprecated as of JAI 1.1 Use double[][] getMatrix(double[][] matrix) instead.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public void setTransform(
             float m00, float m10, float m20, float m01, float m11, float m21, float m02, float m12, float m22) {
         this.m00 = (double) m00;

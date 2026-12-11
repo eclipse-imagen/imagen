@@ -163,10 +163,10 @@ public abstract class PropertyGeneratorImpl implements PropertyGenerator {
      * @param op the <code>RenderedOp</code> representing the operation.
      * @return the value of the property, as an <code>Object</code> or the value <code>java.awt.Image.UndefinedProperty
      *     </code>.
-     * @deprecated as of Java(tm) Advanced Imaging 1.1. Use <code>getProperty(String,Object)</code> instead.
+     * @deprecated as of JAI 1.1. Use <code>getProperty(String,Object)</code> instead.
      * @exception IllegalArgumentException if <code>name</code> or <code>op</code> is <code>null</code>.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public Object getProperty(String name, RenderedOp op) {
         return getProperty(name, (Object) op);
     }
@@ -184,9 +184,9 @@ public abstract class PropertyGeneratorImpl implements PropertyGenerator {
      * @return the value of the property, as an <code>Object</code> or the value <code>java.awt.Image.UndefinedProperty
      *     </code>.
      * @exception IllegalArgumentException if <code>name</code> or <code>op</code> is <code>null</code>.
-     * @deprecated as of Java(tm) Advanced Imaging 1.1. Use <code>getProperty(String,Object)</code> instead.
+     * @deprecated as of JAI 1.1. Use <code>getProperty(String,Object)</code> instead.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public Object getProperty(String name, RenderableOp op) {
         return getProperty(name, (Object) op);
     }

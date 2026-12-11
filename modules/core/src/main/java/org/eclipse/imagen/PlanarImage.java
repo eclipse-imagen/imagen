@@ -967,10 +967,10 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
      * @return A <code>PlanarImage</code> source.
      * @throws ArrayIndexOutOfBoundsException If this image has no immediate source, or if the index is negative or
      *     greater than the maximum source index.
-     * @deprecated Use <code>getSourceImage()</code>.
+     * @deprecated as of JAI 1.1. Use <code>getSourceImage()</code>.
      * @see PlanarImage#getSourceImage(int)
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public PlanarImage getSource(int index) {
         if (sources == null) {
             throw new ArrayIndexOutOfBoundsException("There is no source corresponding to the specified index value.");
@@ -1283,9 +1283,9 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
      *
      * @param sink A <code>PlanarImage</code> to be added as a sink.
      * @throws IllegalArgumentException If <code>sink</code> is <code>null</code>.
-     * @deprecated Use <code>addSink(Object)</code> instead.
+     * @deprecated as of JAI 1.1. Use <code>addSink(Object)</code> instead.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     protected void addSink(PlanarImage sink) {
         if (sink == null) {
             throw new IllegalArgumentException("The input argument(s) may not be null.");
@@ -1309,9 +1309,9 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
      * @return <code>true</code> if the element was present, <code>false</code> otherwise.
      * @throws IllegalArgumentException If <code>sink</code> is <code>null</code>.
      * @throws IndexOutOfBoundsException If <code>sink</code> is not in the sink list.
-     * @deprecated Use <code>removeSink(Object)</code> instead.
+     * @deprecated as of JAI 1.1. Use <code>removeSink(Object)</code> instead.
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     protected boolean removeSink(PlanarImage sink) {
         if (sink == null) {
             throw new IllegalArgumentException("The input argument(s) may not be null.");

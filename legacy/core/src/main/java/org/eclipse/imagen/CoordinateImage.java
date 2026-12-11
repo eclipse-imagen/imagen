@@ -21,9 +21,9 @@ package org.eclipse.imagen;
  * A class representing an image that is associated with a coordinate. This class is used with <code>ImageStack</code>.
  *
  * @see ImageStack
- * @deprecated Use <code>AttributedImage</code> instead.
+ * @deprecated as of JAI 1.1. Use <code>AttributedImage</code> instead.
  */
-@Deprecated
+@Deprecated(since = "JAI 1.1")
 public class CoordinateImage {
 
     /** The image. */

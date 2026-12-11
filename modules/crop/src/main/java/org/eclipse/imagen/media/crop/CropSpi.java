@@ -31,7 +31,7 @@ import org.eclipse.imagen.registry.RenderedRegistryMode;
  * @author Andrea Aime
  * @deprecated Crop is registered by {@code META-INF/registryFile.imagen}, so this class is not used
  */
-@Deprecated
+@Deprecated(since = "0.9.3")
 public class CropSpi implements OperationRegistrySpi {
 
     /** Logger class used for Log any exception thrown */

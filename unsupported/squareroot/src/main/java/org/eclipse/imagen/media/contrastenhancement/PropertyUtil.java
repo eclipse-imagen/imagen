@@ -37,7 +37,7 @@ import java.util.Vector;
  *
  * @deprecated not used by ImageN; use {@link org.eclipse.imagen.media.util.PropertyUtil}
  */
-@Deprecated
+@Deprecated(since = "0.9.3")
 public class PropertyUtil {
 
     private static Map<String, ResourceBundle> BUNDLES = new HashMap<String, ResourceBundle>();

@@ -633,7 +633,7 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @throws IllegalStateException if parameters are added to an already initialized ParameterBlockImageN
      * @deprecated use {@link #setParameter(String, Object)} or {@link #set(Object, int)}
      */
-    @Deprecated
+    @Deprecated(since = "0.9.3")
     @Override
     public ParameterBlockImageN add(Object obj) {
         throw new IllegalStateException("Use the set methods to add parameters to the ParameterBlockJAI");
@@ -704,7 +704,7 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @throws IllegalStateException always
      * @deprecated use {@link #setParameter(String, byte)} or {@link #set(byte, int)}
      */
-    @Deprecated
+    @Deprecated(since = "0.9.3")
     @Override
     public ParameterBlockImageN add(byte b) {
         throw new IllegalStateException("Use the set methods to add parameters to the ParameterBlockJAI");
@@ -716,7 +716,7 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @throws IllegalStateException always
      * @deprecated use {@link #setParameter(String, char)} or {@link #set(char, int)}
      */
-    @Deprecated
+    @Deprecated(since = "0.9.3")
     @Override
     public ParameterBlockImageN add(char c) {
         throw new IllegalStateException("Use the set methods to add parameters to the ParameterBlockJAI");
@@ -728,7 +728,7 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @throws IllegalStateException always
      * @deprecated use {@link #setParameter(String, short)} or {@link #set(short, int)}
      */
-    @Deprecated
+    @Deprecated(since = "0.9.3")
     @Override
     public ParameterBlockImageN add(short s) {
         throw new IllegalStateException("Use the set methods to add parameters to the ParameterBlockJAI");
@@ -740,7 +740,7 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @throws IllegalStateException always
      * @deprecated use {@link #setParameter(String, int)} or {@link #set(int, int)}
      */
-    @Deprecated
+    @Deprecated(since = "0.9.3")
     @Override
     public ParameterBlockImageN add(int i) {
         throw new IllegalStateException("Use the set methods to add parameters to the ParameterBlockJAI");
@@ -752,7 +752,7 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @throws IllegalStateException always
      * @deprecated use {@link #setParameter(String, long)} or {@link #set(long, int)}
      */
-    @Deprecated
+    @Deprecated(since = "0.9.3")
     @Override
     public ParameterBlockImageN add(long l) {
         throw new IllegalStateException("Use the set methods to add parameters to the ParameterBlockJAI");
@@ -764,7 +764,7 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @throws IllegalStateException always
      * @deprecated use {@link #setParameter(String, float)} or {@link #set(float, int)}
      */
-    @Deprecated
+    @Deprecated(since = "0.9.3")
     @Override
     public ParameterBlockImageN add(float f) {
         throw new IllegalStateException("Use the set methods to add parameters to the ParameterBlockJAI");
@@ -776,7 +776,7 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @throws IllegalStateException always
      * @deprecated use {@link #setParameter(String, double)} or {@link #set(double, int)}
      */
-    @Deprecated
+    @Deprecated(since = "0.9.3")
     @Override
     public ParameterBlockImageN add(double d) {
         throw new IllegalStateException("Use the set methods to add parameters to the ParameterBlockJAI");
@@ -831,10 +831,10 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      *
      * @param paramName a <code>String</code> containing the parameter name.
      * @throws IllegalArgumentException if paramName is null or if there is no parameter with the specified name.
-     * @deprecated as of ImageN 0.4.0 - use "indexOfParam" instead.
+     * @deprecated as of JAI 1.1 - use "indexOfParam" instead.
      * @see #indexOfParam
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public int indexOf(String paramName) {
         return indexOfParam(paramName);
     }
@@ -846,10 +846,10 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @param b a <code>byte</code> value for the parameter.
      * @throws IllegalArgumentException if paramName is null.
      * @throws IllegalArgumentException if there is no parameter with the specified name.
-     * @deprecated as of ImageN 0.4.0 - use <code>setParameter</code> instead.
+     * @deprecated as of JAI 1.1 - use <code>setParameter</code> instead.
      * @see #setParameter(String, byte)
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public ParameterBlockImageN set(byte b, String paramName) {
         return set(new Byte(b), paramName);
     }
@@ -861,10 +861,10 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @param c a <code>char</code> value for the parameter.
      * @throws IllegalArgumentException if paramName is null.
      * @throws IllegalArgumentException if there is no parameter with the specified name.
-     * @deprecated as of ImageN 0.4.0 - use <code>setParameter</code> instead.
+     * @deprecated as of JAI 1.1 - use <code>setParameter</code> instead.
      * @see #setParameter(String, char)
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public ParameterBlockImageN set(char c, String paramName) {
         return set(new Character(c), paramName);
     }
@@ -876,10 +876,10 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @param s a short value for the parameter.
      * @throws IllegalArgumentException if paramName is null.
      * @throws IllegalArgumentException if there is no parameter with the specified name.
-     * @deprecated as of ImageN 0.4.0 - use <code>setParameter</code> instead.
+     * @deprecated as of JAI 1.1 - use <code>setParameter</code> instead.
      * @see #setParameter(String, short)
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public ParameterBlockImageN set(short s, String paramName) {
         return set(new Short(s), paramName);
     }
@@ -891,10 +891,10 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @param i an <code>int</code> value for the parameter.
      * @throws IllegalArgumentException if paramName is null.
      * @throws IllegalArgumentException if there is no parameter with the specified name.
-     * @deprecated as of ImageN 0.4.0 - use <code>setParameter</code> instead.
+     * @deprecated as of JAI 1.1 - use <code>setParameter</code> instead.
      * @see #setParameter(String, int)
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public ParameterBlockImageN set(int i, String paramName) {
         return set(new Integer(i), paramName);
     }
@@ -906,10 +906,10 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @param l a <code>long</code> value for the parameter.
      * @throws IllegalArgumentException if paramName is null.
      * @throws IllegalArgumentException if there is no parameter with the specified name.
-     * @deprecated as of ImageN 0.4.0 - use <code>setParameter</code> instead.
+     * @deprecated as of JAI 1.1 - use <code>setParameter</code> instead.
      * @see #setParameter(String, long)
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public ParameterBlockImageN set(long l, String paramName) {
         return set(new Long(l), paramName);
     }
@@ -921,10 +921,10 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @param f a <code>float</code> value for the parameter.
      * @throws IllegalArgumentException if paramName is null.
      * @throws IllegalArgumentException if there is no parameter with the specified name.
-     * @deprecated as of ImageN 0.4.0 - use <code>setParameter</code> instead.
+     * @deprecated as of JAI 1.1 - use <code>setParameter</code> instead.
      * @see #setParameter(String, float)
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public ParameterBlockImageN set(float f, String paramName) {
         return set(new Float(f), paramName);
     }
@@ -936,10 +936,10 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @param d a <code>double</code> value for the parameter.
      * @throws IllegalArgumentException if paramName is null.
      * @throws IllegalArgumentException if there is no parameter with the specified name.
-     * @deprecated as of ImageN 0.4.0 - use <code>setParameter</code> instead.
+     * @deprecated as of JAI 1.1 - use <code>setParameter</code> instead.
      * @see #setParameter(String, double)
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public ParameterBlockImageN set(double d, String paramName) {
         return set(new Double(d), paramName);
     }
@@ -953,10 +953,10 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      *     parameter pointed to by the paramName.
      * @throws IllegalArgumentException if paramName is null.
      * @throws IllegalArgumentException if there is no parameter with the specified name.
-     * @deprecated as of ImageN 0.4.0 - use <code>setParameter</code> instead.
+     * @deprecated as of JAI 1.1 - use <code>setParameter</code> instead.
      * @see #setParameter(String, Object)
      */
-    @Deprecated
+    @Deprecated(since = "JAI 1.1")
     public ParameterBlockImageN set(Object obj, String paramName) {
         setParameter0(paramName, obj);
         return this;
