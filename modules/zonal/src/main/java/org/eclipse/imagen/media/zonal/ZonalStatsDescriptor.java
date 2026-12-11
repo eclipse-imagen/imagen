@@ -249,7 +249,7 @@ public class ZonalStatsDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         RenderedImage.class,
         AffineTransform.class,
         java.util.List.class,

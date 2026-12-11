@@ -465,7 +465,7 @@ public class JiffleFunctions {
      * @param values input list
      * @return a new array
      */
-    private Double[] listToArray(List values) {
+    private Double[] listToArray(List<?> values) {
         final int N = values.size();
         Double[] dvalues = new Double[values.size()];
         for (int i = 0; i < N; i++) {

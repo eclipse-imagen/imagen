@@ -75,7 +75,7 @@ public class ShadedReliefDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class types for the ShadedRelief operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         org.eclipse.imagen.ROI.class,
         Range.class,
         Double.class,

@@ -160,7 +160,7 @@ public class BandMergeDescriptor extends OperationDescriptorImpl {
     private static final String[] paramNames = {"noData", "destinationNoData", "transformations", "roi", "setAlpha"};
 
     /** Input Parameter class */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         org.eclipse.imagen.media.range.Range[].class,
         Double.class,
         List.class,

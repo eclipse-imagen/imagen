@@ -67,7 +67,7 @@ public class ColorConvertOpImage extends PointOpImage {
     private static final ColorSpace rgbColorSpace = ColorSpace.getInstance(ColorSpace.CS_sRGB);
 
     /** SoftReference used for caching the {@link ColorConvertOp} instances */
-    private static SoftReference softRef = null;
+    private static SoftReference<HashMap<ArrayList<ColorSpace>, ColorConvertOp>> softRef = null;
 
     /** The source image parameters */
     private ImageParameters srcParam = null;
@@ -128,18 +128,18 @@ public class ColorConvertOpImage extends PointOpImage {
      * @return The ColorConvertOp to convert from the source color space to the destination color space.
      */
     private static synchronized ColorConvertOp getColorConvertOp(ColorSpace src, ColorSpace dst) {
-        HashMap colorConvertOpBuf = null;
+        HashMap<ArrayList<ColorSpace>, ColorConvertOp> colorConvertOpBuf = null;
         // Create the cache
-        if (softRef == null || ((colorConvertOpBuf = (HashMap) softRef.get()) == null)) {
+        if (softRef == null || ((colorConvertOpBuf = softRef.get()) == null)) {
 
-            colorConvertOpBuf = new HashMap();
-            softRef = new SoftReference(colorConvertOpBuf);
+            colorConvertOpBuf = new HashMap<>();
+            softRef = new SoftReference<>(colorConvertOpBuf);
         }
         // Check if the operation is in cache
-        ArrayList hashcode = new ArrayList(2);
+        ArrayList<ColorSpace> hashcode = new ArrayList<>(2);
         hashcode.add(0, src);
         hashcode.add(1, dst);
-        ColorConvertOp op = (ColorConvertOp) colorConvertOpBuf.get(hashcode);
+        ColorConvertOp op = colorConvertOpBuf.get(hashcode);
         // Add the operation to the cache
         if (op == null) {
             op = new ColorConvertOp(src, dst, null);

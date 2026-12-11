@@ -75,7 +75,7 @@ public class ContourRIF implements RenderedImageFactory {
         List<Double> contourLevels = null;
         Double interval = null;
 
-        Collection levels = (Collection) paramBlock.getObjectParameter(ContourDescriptor.LEVELS_ARG);
+        Collection<?> levels = (Collection<?>) paramBlock.getObjectParameter(ContourDescriptor.LEVELS_ARG);
         if (levels != null && !levels.isEmpty()) {
             contourLevels = new ArrayList<Double>();
             for (Object val : levels) {

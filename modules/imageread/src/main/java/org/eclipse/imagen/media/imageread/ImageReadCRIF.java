@@ -167,13 +167,13 @@ public final class ImageReadCRIF extends CRIFImpl {
         // If no reader passed in, try to find one.
         if (reader == null) {
             // Get all compatible readers.
-            Iterator readers = ImageIO.getImageReaders(stream != null ? stream : input);
+            Iterator<ImageReader> readers = ImageIO.getImageReaders(stream != null ? stream : input);
 
             // If any readers, take the first one whose originating
             // service provider indicates that it can decode the input.
             if (readers != null && readers.hasNext()) {
                 do {
-                    ImageReader tmpReader = (ImageReader) readers.next();
+                    ImageReader tmpReader = readers.next();
                     ImageReaderSpi readerSpi = tmpReader.getOriginatingProvider();
                     try {
                         if (readerSpi.canDecodeInput(stream != null ? stream : input)) {

@@ -116,7 +116,7 @@ public class UnsharpMaskDescriptor extends OperationDescriptorImpl {
     private static final String[] paramNames = {"kernel", "gain"};
 
     /** The parameter class types for the UnsharpMask operation. */
-    private static final Class[] paramClasses = {KernelImageN.class, java.lang.Float.class};
+    private static final Class<?>[] paramClasses = {KernelImageN.class, java.lang.Float.class};
 
     /** The parameter default values for the UnsharpMask operation. */
     private static final Object[] paramDefaults = {

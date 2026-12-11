@@ -184,7 +184,7 @@ public class BorderDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         java.lang.Integer.class,
         java.lang.Integer.class,
         java.lang.Integer.class,

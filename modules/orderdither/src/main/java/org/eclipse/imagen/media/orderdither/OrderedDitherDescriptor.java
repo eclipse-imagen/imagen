@@ -156,7 +156,7 @@ public class OrderedDitherDescriptor extends OperationDescriptorImpl {
                 new String[] {"rendered"},
                 1,
                 new String[] {"colorMap", "ditherMask", "roi", "nodata", "destNoData"},
-                new Class[] {
+                new Class<?>[] {
                     org.eclipse.imagen.ColorCube.class,
                     KernelImageN[].class,
                     org.eclipse.imagen.ROI.class,

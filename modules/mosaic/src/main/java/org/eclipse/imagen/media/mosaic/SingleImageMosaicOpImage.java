@@ -250,7 +250,7 @@ class SingleImageMosaicOpImage extends MosaicOpImage {
     }
 
     /** True for a single byte source: the case this class handles. */
-    static boolean applies(List sources) {
+    static boolean applies(List<?> sources) {
         return sources.size() == 1
                 && ((RenderedImage) sources.get(0)).getSampleModel().getDataType() == DataBuffer.TYPE_BYTE;
     }

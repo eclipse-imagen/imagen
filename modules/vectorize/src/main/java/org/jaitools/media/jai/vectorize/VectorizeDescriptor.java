@@ -205,7 +205,7 @@ public class VectorizeDescriptor extends OperationDescriptorImpl {
         "roi", "band", "outsideValues", "insideEdges", "removeCollinear", "filterThreshold", "filterMethod"
     };
 
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         ROI.class, Integer.class, Collection.class, Boolean.class, Boolean.class, Double.class, Integer.class
     };
 

@@ -779,10 +779,9 @@ public abstract class ScaleOpImage extends GeometricOpImage {
         }
     }
 
-    private static Map<Object, Object> configHelper(
-            RenderedImage source, Map<Object, Object> configuration, Interpolation interp) {
+    private static Map<?, ?> configHelper(RenderedImage source, Map<?, ?> configuration, Interpolation interp) {
 
-        Map<Object, Object> config = configuration;
+        Map<?, ?> config = configuration;
 
         // If source image is binary and the interpolation is either nearest
         // or bilinear, do not expand

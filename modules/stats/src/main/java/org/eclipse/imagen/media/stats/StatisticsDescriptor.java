@@ -43,7 +43,7 @@ class StatisticsPropertyGenerator extends PropertyGeneratorImpl {
 
     /** Constructor. */
     public StatisticsPropertyGenerator() {
-        super(new String[] {"ROI"}, new Class[] {ROI.class}, new Class[] {RenderedOp.class});
+        super(new String[] {"ROI"}, new Class<?>[] {ROI.class}, new Class<?>[] {RenderedOp.class});
     }
 
     /** Returns the ROI saved as a property. */
@@ -264,7 +264,7 @@ public class StatisticsDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         java.lang.Integer.class,
         java.lang.Integer.class,
         org.eclipse.imagen.ROI.class,

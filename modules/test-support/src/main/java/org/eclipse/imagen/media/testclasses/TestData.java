@@ -72,7 +72,7 @@ public class TestData {
             name = DIRECTORY + '/' + name;
         }
         if (caller != null) {
-            final Class c = (caller instanceof Class) ? (Class) caller : caller.getClass();
+            final Class<?> c = (caller instanceof Class) ? (Class<?>) caller : caller.getClass();
             return c.getResource(name);
         } else {
             return Thread.currentThread().getContextClassLoader().getResource(name);

@@ -77,7 +77,7 @@ public class BufferDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class types for the "Warp" operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         org.eclipse.imagen.BorderExtender.class,
         java.lang.Integer.class,
         java.lang.Integer.class,

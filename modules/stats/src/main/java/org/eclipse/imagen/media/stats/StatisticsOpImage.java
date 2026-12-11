@@ -238,7 +238,7 @@ public abstract class StatisticsOpImage extends OpImage {
         }
 
         // Check for overlap between stats names and superclass names.
-        List extraNames = new ArrayList();
+        List<String> extraNames = new ArrayList<>();
         for (int i = 0; i < statsNames.length; i++) {
             String prefix = statsNames[i];
             String[] names = PropertyUtil.getPropertyNames(superNames, prefix);

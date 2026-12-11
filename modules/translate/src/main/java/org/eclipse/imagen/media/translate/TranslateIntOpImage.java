@@ -52,9 +52,9 @@ public final class TranslateIntOpImage extends OpImage {
 
     // Since this operation does not touch the data at all, we do not need
     // to expand the IndexColorModel
-    private static Map configHelper(Map configuration) {
+    private static Map<?, ?> configHelper(Map<?, ?> configuration) {
 
-        Map config;
+        Map<?, ?> config;
         if (configuration == null) {
 
             config = new RenderingHints(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL, Boolean.FALSE);

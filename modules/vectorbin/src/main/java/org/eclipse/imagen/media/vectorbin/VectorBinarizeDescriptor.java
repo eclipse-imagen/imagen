@@ -139,7 +139,7 @@ public class VectorBinarizeDescriptor extends OperationDescriptorImpl {
 
     private static final String[] paramNames = {"minx", "miny", "width", "height", "geometry", "antiAliasing"};
 
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         Integer.class, Integer.class, Integer.class, Integer.class, Object.class, Boolean.class
     };
 

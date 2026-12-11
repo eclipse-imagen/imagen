@@ -258,7 +258,7 @@ public class VectorizeOpImage extends AttributeOpImage {
             polygonizer.add(lines);
             Collection<Geometry> rawPolys = polygonizer.getPolygons();
 
-            for (Iterator it = rawPolys.iterator(); it.hasNext(); ) {
+            for (Iterator<Geometry> it = rawPolys.iterator(); it.hasNext(); ) {
                 Polygon poly = (Polygon) it.next();
 
                 // Remove the geometry and free some memory
@@ -799,9 +799,9 @@ public class VectorizeOpImage extends AttributeOpImage {
      * @param nbrs list of potential neighbours
      * @return the largest neighbouring polygon; or {@code null} if no neighbour could be found
      */
-    private Geometry getLargestNbr(Geometry smallPoly, List nbrs) {
+    private Geometry getLargestNbr(Geometry smallPoly, List<?> nbrs) {
         Geometry largestNbr = null;
-        ListIterator nbrsIter = nbrs.listIterator();
+        ListIterator<?> nbrsIter = nbrs.listIterator();
         double maxArea = 0;
 
         while (nbrsIter.hasNext()) {
@@ -828,9 +828,9 @@ public class VectorizeOpImage extends AttributeOpImage {
      * @param nbrs list of potential neighbours
      * @return the selected neighbouring polygon; or {@code null} if no neighbour could be found
      */
-    private Geometry getRandomNbr(Geometry smallPoly, List nbrs) {
+    private Geometry getRandomNbr(Geometry smallPoly, List<?> nbrs) {
         Geometry selected = null;
-        ListIterator nbrsIter = nbrs.listIterator();
+        ListIterator<?> nbrsIter = nbrs.listIterator();
 
         while (nbrsIter.hasNext()) {
             Geometry g = (Geometry) nbrsIter.next();

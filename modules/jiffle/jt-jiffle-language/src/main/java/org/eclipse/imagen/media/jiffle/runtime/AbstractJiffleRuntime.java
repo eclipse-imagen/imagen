@@ -107,7 +107,7 @@ public abstract class AbstractJiffleRuntime implements JiffleRuntime {
      */
 
     /** Maps image variable names ({@link String}) to images ({@link RenderedImage}). */
-    protected Map<String, SourceImage> _images = new HashMap();
+    protected Map<String, SourceImage> _images = new HashMap<>();
 
     protected class SourceImage {
         final String imageName;
@@ -534,7 +534,7 @@ public abstract class AbstractJiffleRuntime implements JiffleRuntime {
      * @return images keyed by variable name
      */
     public Map<String, RenderedImage> get_images() {
-        Map copy = new HashMap();
+        Map<String, RenderedImage> copy = new HashMap<>();
         for (SourceImage sourceImage : _images.values()) {
             copy.put(sourceImage.imageName, sourceImage.image);
         }

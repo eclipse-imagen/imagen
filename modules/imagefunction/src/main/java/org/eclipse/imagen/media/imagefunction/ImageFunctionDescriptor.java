@@ -37,7 +37,8 @@ class ImageFunctionPropertyGenerator extends PropertyGeneratorImpl {
 
     /** Constructor. */
     public ImageFunctionPropertyGenerator() {
-        super(new String[] {"COMPLEX"}, new Class[] {Boolean.class}, new Class[] {RenderedOp.class, RenderableOp.class
+        super(new String[] {"COMPLEX"}, new Class<?>[] {Boolean.class}, new Class<?>[] {
+            RenderedOp.class, RenderableOp.class
         });
     }
 
@@ -257,7 +258,7 @@ public class ImageFunctionDescriptor extends OperationDescriptorImpl {
                     {"arg6Desc", "Destination No Data value used when the computation cannot be performed"}
                 },
                 0,
-                new Class[] {
+                new Class<?>[] {
                     org.eclipse.imagen.ImageFunction.class,
                     java.lang.Integer.class,
                     java.lang.Integer.class,

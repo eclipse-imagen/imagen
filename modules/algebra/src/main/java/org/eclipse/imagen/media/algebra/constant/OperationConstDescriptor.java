@@ -71,7 +71,7 @@ public class OperationConstDescriptor extends OperationDescriptorImpl {
     private static final String[] paramNames = {"constants", "operation", "roi", "noData", "destinationNoData"};
 
     /** Input Parameter class */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         double[].class,
         Operator.class,
         org.eclipse.imagen.ROI.class,

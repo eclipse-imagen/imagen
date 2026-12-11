@@ -77,7 +77,7 @@ public class VectorizeRIF implements RenderedImageFactory {
         Object obj = paramBlock.getObjectParameter(VectorizeDescriptor.OUTSIDE_VALUES_ARG);
         if (obj != null) {
             outsideValues = new ArrayList<Double>();
-            Collection coll = (Collection) obj;
+            Collection<?> coll = (Collection<?>) obj;
             for (Object val : coll) {
                 outsideValues.add(((Number) val).doubleValue());
             }

@@ -1413,7 +1413,7 @@ public class AlgebraDescriptor extends OperationDescriptorImpl {
     private static final String[] paramNames = {"operation", "roi", "noData", "destinationNoData"};
 
     /** Input Parameter class */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         Operator.class, org.eclipse.imagen.ROI.class, org.eclipse.imagen.media.range.Range.class, Double.class
     };
 

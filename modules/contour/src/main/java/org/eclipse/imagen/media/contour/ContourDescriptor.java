@@ -210,7 +210,7 @@ public class ContourDescriptor extends OperationDescriptorImpl {
         "roi", "band", "levels", "interval", "nodata", "strictNodata", "simplify", "smooth"
     };
 
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         ROI.class,
         Integer.class,
         Collection.class,
@@ -299,7 +299,7 @@ public class ContourDescriptor extends OperationDescriptorImpl {
         boolean ok = super.validateParameters(modeName, pb, msg);
 
         if (ok) {
-            Collection levels = (Collection) pb.getObjectParameter(LEVELS_ARG);
+            Collection<?> levels = (Collection<?>) pb.getObjectParameter(LEVELS_ARG);
             Object objInterval = pb.getObjectParameter(INTERVAL_ARG);
 
             if (levels == null || levels.isEmpty()) {
@@ -329,7 +329,7 @@ public class ContourDescriptor extends OperationDescriptorImpl {
                     msg.append(nodataErrorMsg);
                     ok = false;
                 } else {
-                    Collection col = (Collection) objc;
+                    Collection<?> col = (Collection<?>) objc;
                     for (Object oelem : col) {
                         if (!(oelem instanceof Number || oelem instanceof Range)) {
                             msg.append(nodataErrorMsg);

@@ -45,7 +45,7 @@ class RescalePropertyGenerator extends PropertyGeneratorImpl {
 
     /** Constructor. */
     public RescalePropertyGenerator() {
-        super(new String[] {"ROI"}, new Class[] {ROI.class}, new Class[] {RenderedOp.class});
+        super(new String[] {"ROI"}, new Class<?>[] {ROI.class}, new Class<?>[] {RenderedOp.class});
     }
 
     /** Returns the ROI saved as a property. */
@@ -223,7 +223,7 @@ public class RescaleDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         double[].class,
         double[].class,
         org.eclipse.imagen.ROI.class,

@@ -142,9 +142,9 @@ public abstract class ClassBreaksOpImage extends StatisticsOpImage {
 
         Rectangle bounds = raster.getBounds();
 
-        LinkedList rectList;
+        LinkedList<Rectangle> rectList;
         if (roi == null) { // ROI is the whole Raster
-            rectList = new LinkedList();
+            rectList = new LinkedList<>();
             rectList.addLast(bounds);
         } else {
             rectList = roi.getAsRectangleList(
@@ -157,10 +157,10 @@ public abstract class ClassBreaksOpImage extends StatisticsOpImage {
 
         PixelAccessor accessor = new PixelAccessor(sampleModel, null);
 
-        ListIterator iterator = rectList.listIterator(0);
+        ListIterator<Rectangle> iterator = rectList.listIterator(0);
 
         while (iterator.hasNext()) {
-            Rectangle r = (Rectangle) iterator.next();
+            Rectangle r = iterator.next();
             int tx = r.x;
             int ty = r.y;
 

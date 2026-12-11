@@ -68,6 +68,6 @@ class ImageIOCollectionImage extends CollectionImage {
             throw new IllegalArgumentException();
         }
 
-        imageCollection = new ArrayList(capacity);
+        imageCollection = new ArrayList<>(capacity);
     }
 }

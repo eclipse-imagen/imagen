@@ -523,7 +523,7 @@ public class ImageReadDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class types for rendered mode of "ImageRead". */
-    private static final Class[] renderedParamClasses = {
+    private static final Class<?>[] renderedParamClasses = {
         Object.class, // Input
         Integer.class, // ImageChoice
         Boolean.class, // ReadMetadata
@@ -549,7 +549,7 @@ public class ImageReadDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class types for renderable mode of "ImageRead". */
-    private static final Class[] renderableParamClasses = {
+    private static final Class<?>[] renderableParamClasses = {
         Object.class, // Input
         int[].class, // ImageChoice
         Boolean.class, // ReadMetadata
@@ -575,7 +575,7 @@ public class ImageReadDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class types for collection mode of "ImageRead". */
-    private static final Class[] collectionParamClasses = renderableParamClasses;
+    private static final Class<?>[] collectionParamClasses = renderableParamClasses;
 
     /** The parameter default values for collection mode of "ImageRead". */
     private static final Object[] collectionParamDefaults = renderableParamDefaults;
@@ -588,9 +588,9 @@ public class ImageReadDescriptor extends OperationDescriptorImpl {
                     RenderedRegistryMode.MODE_NAME, RenderableRegistryMode.MODE_NAME, CollectionRegistryMode.MODE_NAME
                 },
                 null, // sourceNames
-                new Class[][] {null, null, null}, // sourceClasses
+                new Class<?>[][] {null, null, null}, // sourceClasses
                 paramNames,
-                new Class[][] {renderedParamClasses, renderableParamClasses, collectionParamClasses},
+                new Class<?>[][] {renderedParamClasses, renderableParamClasses, collectionParamClasses},
                 new Object[][] {renderedParamDefaults, renderableParamDefaults, collectionParamDefaults},
                 new Object[][] {null, null, null}); // validParamValues
     }
@@ -867,8 +867,8 @@ final class ImageReadPropertyGenerator extends PropertyGeneratorImpl {
     ImageReadPropertyGenerator() {
         super(
                 new String[] {ImageReadDescriptor.PROPERTY_NAME_RENDERABLE_INPUT},
-                new Class[] {RenderableImage.class},
-                new Class[] {RenderableOp.class});
+                new Class<?>[] {RenderableImage.class},
+                new Class<?>[] {RenderableOp.class});
     }
 
     /**

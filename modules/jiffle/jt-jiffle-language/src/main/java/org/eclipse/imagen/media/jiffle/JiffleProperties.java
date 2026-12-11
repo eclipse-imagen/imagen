@@ -111,12 +111,12 @@ public class JiffleProperties {
             String className =
                     properties.getProperty(RUNTIME_PACKAGE_KEY) + "." + properties.getProperty(DIRECT_BASE_CLASS_KEY);
 
-            DEFAULT_DIRECT_BASE_CLASS = (Class<? extends JiffleRuntime>) Class.forName(className);
+            DEFAULT_DIRECT_BASE_CLASS = Class.forName(className).asSubclass(JiffleRuntime.class);
 
             className =
                     properties.getProperty(RUNTIME_PACKAGE_KEY) + "." + properties.getProperty(INDIRECT_BASE_CLASS_KEY);
 
-            DEFAULT_INDIRECT_BASE_CLASS = (Class<? extends JiffleRuntime>) Class.forName(className);
+            DEFAULT_INDIRECT_BASE_CLASS = Class.forName(className).asSubclass(JiffleRuntime.class);
 
         } catch (Exception ex) {
             throw new IllegalArgumentException("Internal compiler error", ex);

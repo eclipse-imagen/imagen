@@ -53,7 +53,7 @@ class Scale2PropertyGenerator extends PropertyGeneratorImpl {
 
     /** Constructor. */
     public Scale2PropertyGenerator() {
-        super(new String[] {"ROI"}, new Class[] {ROI.class}, new Class[] {RenderedOp.class});
+        super(new String[] {"ROI"}, new Class<?>[] {ROI.class}, new Class<?>[] {RenderedOp.class});
     }
 
     /**
@@ -369,7 +369,7 @@ public class Scale2Descriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         java.lang.Double.class,
         java.lang.Double.class,
         java.lang.Double.class,
