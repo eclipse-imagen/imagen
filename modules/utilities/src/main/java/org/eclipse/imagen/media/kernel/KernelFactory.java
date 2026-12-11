@@ -155,6 +155,7 @@ public class KernelFactory {
      * @deprecated Please use {@link #createCircle(int, ValueType)} instead and set the centre element value on the
      *     returned kernel if that is required.
      */
+    @Deprecated
     public static KernelImageN createCircle(int radius, ValueType type, float centreValue) {
         KernelImageN kernel = createCircle(radius, type);
         return KernelUtil.setElement(kernel, radius, radius, centreValue);
@@ -301,6 +302,7 @@ public class KernelFactory {
      * @deprecated Please use {@link #createAnnulus(int, int, ValueType)} instead and set the centre element value on
      *     the returned kernel if that is required.
      */
+    @Deprecated
     public static KernelImageN createAnnulus(int outerRadius, int innerRadius, ValueType type, float centreValue) {
         KernelImageN kernel = createAnnulus(outerRadius, innerRadius, type);
         return KernelUtil.setElement(kernel, outerRadius, outerRadius, centreValue);
@@ -563,6 +565,7 @@ public class KernelFactory {
      * @deprecated Please use {@link #createRectangle(int, int, ValueType, int, int)} instead and set the centre element
      *     value on the returned kernel if that is required.
      */
+    @Deprecated
     public static KernelImageN createRectangle(
             int width, int height, ValueType type, int keyX, int keyY, float keyValue) {
 

@@ -1169,6 +1169,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
      * @param source The source to be added to the <code>ParameterBlock</code>
      * @deprecated as of ImageN 0.4.0 Use <code>addSource(Object)</code>.
      */
+    @Deprecated
     public synchronized void addNodeSource(Object source) {
         addSource(source);
     }
@@ -1184,6 +1185,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
      * @throws ArrayIndexOutOfBoundsException if <code>index</code> is invalid.
      * @deprecated as of ImageN 0.4.0 Use <code>setSource(Object,int)</code>.
      */
+    @Deprecated
     public synchronized void setNodeSource(Object source, int index) {
         setSource(source, index);
     }
@@ -1195,6 +1197,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
      * @param index The index of the source.
      * @deprecated as of ImageN 0.4.0 Use <code>getSourceObject(int)</code>.
      */
+    @Deprecated
     public synchronized Object getNodeSource(int index) {
         return nodeSupport.getParameterBlock().getSource(index);
     }
@@ -1989,6 +1992,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
      * @throws IllegalArgumentException if <code>source</code> is <code>null</code>.
      * @deprecated Use <code>addSource(Object)</code>.
      */
+    @Deprecated
     public synchronized void addSource(PlanarImage source) {
         Object sourceObject = source;
         addSource(sourceObject);
@@ -2018,6 +2022,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
      * @throws ArrayIndexOutOfBoundsException if <code>index</code> is invalid.
      * @deprecated Use <code>setSource(Object, int)</code>.
      */
+    @Deprecated
     public synchronized void setSource(PlanarImage source, int index) {
         Object sourceObject = source;
         setSource(sourceObject, index);
@@ -2048,6 +2053,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
      * @throws ClassCastException if the source at the indicated index is not a <code>PlanarImage</code>.
      * @deprecated Use <code>getSourceObject()</code>.
      */
+    @Deprecated
     public PlanarImage getSource(int index) {
         return (PlanarImage) nodeSupport.getParameterBlock().getSource(index);
     }
@@ -2072,6 +2078,7 @@ public class RenderedOp extends PlanarImage implements OperationNode, PropertyCh
      * @return <code>true</code> if the element was present, <code>false</code> otherwise.
      * @deprecated Use <code>removeSource(Object)</code>.
      */
+    @Deprecated
     public synchronized boolean removeSource(PlanarImage source) {
         Object sourceObject = source;
         return removeSource(sourceObject);

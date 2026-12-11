@@ -834,6 +834,7 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @deprecated as of ImageN 0.4.0 - use "indexOfParam" instead.
      * @see #indexOfParam
      */
+    @Deprecated
     public int indexOf(String paramName) {
         return indexOfParam(paramName);
     }
@@ -848,6 +849,7 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @deprecated as of ImageN 0.4.0 - use <code>setParameter</code> instead.
      * @see #setParameter(String, byte)
      */
+    @Deprecated
     public ParameterBlockImageN set(byte b, String paramName) {
         return set(new Byte(b), paramName);
     }
@@ -862,6 +864,7 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @deprecated as of ImageN 0.4.0 - use <code>setParameter</code> instead.
      * @see #setParameter(String, char)
      */
+    @Deprecated
     public ParameterBlockImageN set(char c, String paramName) {
         return set(new Character(c), paramName);
     }
@@ -876,6 +879,7 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @deprecated as of ImageN 0.4.0 - use <code>setParameter</code> instead.
      * @see #setParameter(String, short)
      */
+    @Deprecated
     public ParameterBlockImageN set(short s, String paramName) {
         return set(new Short(s), paramName);
     }
@@ -890,6 +894,7 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @deprecated as of ImageN 0.4.0 - use <code>setParameter</code> instead.
      * @see #setParameter(String, int)
      */
+    @Deprecated
     public ParameterBlockImageN set(int i, String paramName) {
         return set(new Integer(i), paramName);
     }
@@ -904,6 +909,7 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @deprecated as of ImageN 0.4.0 - use <code>setParameter</code> instead.
      * @see #setParameter(String, long)
      */
+    @Deprecated
     public ParameterBlockImageN set(long l, String paramName) {
         return set(new Long(l), paramName);
     }
@@ -918,6 +924,7 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @deprecated as of ImageN 0.4.0 - use <code>setParameter</code> instead.
      * @see #setParameter(String, float)
      */
+    @Deprecated
     public ParameterBlockImageN set(float f, String paramName) {
         return set(new Float(f), paramName);
     }
@@ -932,6 +939,7 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @deprecated as of ImageN 0.4.0 - use <code>setParameter</code> instead.
      * @see #setParameter(String, double)
      */
+    @Deprecated
     public ParameterBlockImageN set(double d, String paramName) {
         return set(new Double(d), paramName);
     }
@@ -948,6 +956,7 @@ public class ParameterBlockImageN extends ParameterBlock implements ParameterLis
      * @deprecated as of ImageN 0.4.0 - use <code>setParameter</code> instead.
      * @see #setParameter(String, Object)
      */
+    @Deprecated
     public ParameterBlockImageN set(Object obj, String paramName) {
         setParameter0(paramName, obj);
         return this;

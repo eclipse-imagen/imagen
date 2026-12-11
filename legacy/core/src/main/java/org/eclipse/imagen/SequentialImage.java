@@ -47,6 +47,7 @@ package org.eclipse.imagen;
  * @see ImageSequence
  * @deprecated Use <code>AttributedImage</code> instead.
  */
+@Deprecated
 public class SequentialImage {
 
     /** The image. */

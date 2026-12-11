@@ -31,6 +31,7 @@ import java.util.Iterator;
  * @see PlanarImage
  * @deprecated Use <code>AttributedImageCollection</code> instead.
  */
+@Deprecated
 public abstract class ImageStack extends CollectionImage {
 
     /** The default constructor. */

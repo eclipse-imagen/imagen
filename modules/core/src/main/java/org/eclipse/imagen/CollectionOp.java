@@ -353,6 +353,7 @@ public class CollectionOp extends CollectionImage implements OperationNode, Prop
      * @deprecated as of ImageN 0.4.0.
      * @see #CollectionOp(OperationRegistry,String,ParameterBlock,RenderingHints)
      */
+    @Deprecated
     public CollectionOp(OperationRegistry registry, String opName, ParameterBlock pb) {
         this(registry, opName, pb, null);
     }

@@ -47,6 +47,7 @@ import org.eclipse.imagen.remote.SerializableRenderedImage;
  *
  * @deprecated as of ImageN 0.4.0 in favor of <code>org.eclipse.imagen.remote.RemoteJAI</code>.
  */
+@Deprecated
 public class RemoteImage extends PlanarImage {
 
     /** The amount of time to wait between retries. */

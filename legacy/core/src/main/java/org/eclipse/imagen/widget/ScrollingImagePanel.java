@@ -35,6 +35,7 @@ import java.util.Vector;
  *
  * @deprecated as of ImageN 0.4.0
  */
+@Deprecated
 public class ScrollingImagePanel extends ScrollPane
         implements AdjustmentListener, ComponentListener, MouseListener, MouseMotionListener {
 

@@ -23,6 +23,7 @@ package org.eclipse.imagen;
  * @see ImageStack
  * @deprecated Use <code>AttributedImage</code> instead.
  */
+@Deprecated
 public class CoordinateImage {
 
     /** The image. */

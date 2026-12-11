@@ -32,6 +32,7 @@ import java.util.Iterator;
  * @see SequentialImage
  * @deprecated Use <code>AttributedImageCollection</code> instead.
  */
+@Deprecated
 public class ImageSequence extends CollectionImage {
 
     /** The default constrctor. */

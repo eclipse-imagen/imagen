@@ -26,6 +26,7 @@ package org.eclipse.imagen.widget;
  *     are no longer supported.
  * @deprecated as of ImageN 0.4.0
  */
+@Deprecated
 public interface ViewportListener {
 
     /**
