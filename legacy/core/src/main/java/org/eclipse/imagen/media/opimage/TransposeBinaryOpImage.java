@@ -72,7 +72,8 @@ final class TransposeBinaryOpImage extends TransposeOpImage {
             config = configuration;
 
             if (!(config.containsKey(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL))) {
-                RenderingHints hints = (RenderingHints) ((RenderingHints) configuration).clone();
+                RenderingHints hints = new RenderingHints(null);
+                hints.putAll(configuration);
                 hints.put(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL, Boolean.FALSE);
                 config = hints;
             }
