@@ -54,7 +54,7 @@ public class RasterClassifierDescriptor extends OperationDescriptorImpl {
                 new String[] {RenderedRegistryMode.MODE_NAME},
                 1,
                 new String[] {"Domain1D", "bandIndex", "roi", "nodata"}, // Argument names
-                new Class[] {
+                new Class<?>[] {
                     ColorMapTransform.class,
                     Integer.class,
                     org.eclipse.imagen.ROI.class,
@@ -79,7 +79,7 @@ public class RasterClassifierDescriptor extends OperationDescriptorImpl {
             return false;
         }
         final RenderedImage source = (RenderedImage) param.getSource(0);
-        final Domain1D lic = (Domain1D) param.getObjectParameter(0);
+        final Domain1D<?> lic = (Domain1D<?>) param.getObjectParameter(0);
         if (lic == null) return false;
         final int numBands = source.getSampleModel().getNumBands();
         final int bandIndex = param.getIntParameter(1);

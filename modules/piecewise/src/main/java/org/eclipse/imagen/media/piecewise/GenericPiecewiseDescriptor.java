@@ -53,7 +53,7 @@ public class GenericPiecewiseDescriptor extends OperationDescriptorImpl {
                 1,
                 new String[] {"Domain1D", "bandIndex", "roi", "nodata"}, // Argument
                 // names
-                new Class[] {
+                new Class<?>[] {
                     PiecewiseTransform1D.class,
                     Integer.class,
                     org.eclipse.imagen.ROI.class,

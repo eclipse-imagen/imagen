@@ -278,7 +278,7 @@ public class SampleStats {
             return 0d;
         }
 
-        SortedSet<Double> set = new TreeSet();
+        SortedSet<Double> set = new TreeSet<>();
         set.addAll(Arrays.asList(values));
         if (ignoreNaN) set.remove(Double.NaN);
         return set.last() - set.first();

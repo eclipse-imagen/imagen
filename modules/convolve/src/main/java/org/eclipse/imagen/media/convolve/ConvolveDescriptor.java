@@ -193,7 +193,7 @@ public class ConvolveDescriptor extends OperationDescriptorImpl {
     private static final String[] paramNames = {"kernel", "roi", "nodata", "destNoData", "skipNoData"};
 
     /** The parameter class types for the Convolve operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         KernelImageN.class,
         org.eclipse.imagen.ROI.class,
         org.eclipse.imagen.media.range.Range.class,

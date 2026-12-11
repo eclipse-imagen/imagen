@@ -110,7 +110,7 @@ public class MosaicDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class. Used for the constructor. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         MosaicType.class,
         org.eclipse.imagen.PlanarImage[].class,
         org.eclipse.imagen.ROI[].class,

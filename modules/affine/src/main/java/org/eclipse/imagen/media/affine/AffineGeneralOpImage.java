@@ -129,7 +129,7 @@ public class AffineGeneralOpImage extends AffineOpImage {
     }
 
     // Static method used only for binary images
-    private static Map configHelper(Map configuration, RenderedImage source) {
+    private static Map<?, ?> configHelper(Map<?, ?> configuration, RenderedImage source) {
 
         SampleModel sm = source.getSampleModel();
 
@@ -141,7 +141,7 @@ public class AffineGeneralOpImage extends AffineOpImage {
         if (binaryImage) {
             // Since this operation deals with packed binary data, we do not need
             // to expand the IndexColorModel
-            Map config;
+            Map<?, ?> config;
 
             if (configuration == null) {
                 config = new RenderingHints(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL, Boolean.FALSE);

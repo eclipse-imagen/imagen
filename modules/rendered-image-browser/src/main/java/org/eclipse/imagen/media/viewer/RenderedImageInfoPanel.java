@@ -227,7 +227,7 @@ public class RenderedImageInfoPanel extends JPanel {
         hb.title("Hints");
 
         RenderingHints hints = image.getRenderingHints();
-        List keys = new ArrayList(hints.keySet());
+        List<Object> keys = new ArrayList<>(hints.keySet());
         for (Object key : keys) {
             String label = KEY_MAP.get(key);
             if (label == null) {

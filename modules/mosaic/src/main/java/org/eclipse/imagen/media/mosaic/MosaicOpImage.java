@@ -140,7 +140,7 @@ public class MosaicOpImage extends OpImage {
      *
      * @param noDatas
      */
-    private static final ImageLayout checkLayout(List sources, ImageLayout layout, Range[] noDatas) {
+    private static final ImageLayout checkLayout(List<?> sources, ImageLayout layout, Range[] noDatas) {
 
         // Variable Initialization
         SampleModel targetSampleModel = null;
@@ -213,7 +213,7 @@ public class MosaicOpImage extends OpImage {
         return mosaicLayout;
     }
 
-    private static ImageLayout getTargetSampleColorModel(List sources, Range[] noDatas) {
+    private static ImageLayout getTargetSampleColorModel(List<?> sources, Range[] noDatas) {
         final int numSources = sources.size();
 
         // get first image as reference
@@ -317,7 +317,7 @@ public class MosaicOpImage extends OpImage {
         return result;
     }
 
-    private static boolean hasAlpha(List sources) {
+    private static boolean hasAlpha(List<?> sources) {
         int numSources = sources.size();
         boolean hasAlphaBand = false;
         for (int i = 1; i < numSources; i++) {
@@ -347,7 +347,7 @@ public class MosaicOpImage extends OpImage {
         result.setSampleModel(sm);
     }
 
-    private static boolean hasUniformPalettes(List sources, Range[] noDatas) {
+    private static boolean hasUniformPalettes(List<?> sources, Range[] noDatas) {
         // all indexed, but are the palettes the same?
         RenderedImage first = (RenderedImage) sources.get(0);
         Range firstNoData = noDatas != null ? noDatas[0] : null;

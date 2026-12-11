@@ -40,7 +40,7 @@ public final class CachedTileImpl implements CachedTile {
 
     final Raster tile; // the tile
 
-    final WeakReference owner; // the RenderedImage of this tile
+    final WeakReference<RenderedImage> owner; // the RenderedImage of this tile
 
     final int tileX; // tile X index
 
@@ -67,7 +67,7 @@ public final class CachedTileImpl implements CachedTile {
      */
     public CachedTileImpl(RenderedImage owner, int tileX, int tileY, Raster tile, Object tileCacheMetric) {
 
-        this.owner = new WeakReference(owner);
+        this.owner = new WeakReference<>(owner);
         this.tile = tile;
         this.tileX = tileX;
         this.tileY = tileY;
@@ -130,7 +130,7 @@ public final class CachedTileImpl implements CachedTile {
 
     /** Returns the owner of the cached tile. */
     public RenderedImage getOwner() {
-        return (RenderedImage) owner.get();
+        return owner.get();
     }
 
     /** Returns the current time stamp */

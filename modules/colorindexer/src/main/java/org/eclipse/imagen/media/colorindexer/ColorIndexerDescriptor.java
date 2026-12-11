@@ -68,7 +68,7 @@ public class ColorIndexerDescriptor extends OperationDescriptorImpl {
                 // modes
                 new String[] {"Indexer", "roi", "nodata", "destNoData"}, // Parameter
                 // names
-                new Class[] {
+                new Class<?>[] {
                     ColorIndexer.class,
                     org.eclipse.imagen.ROI.class,
                     org.eclipse.imagen.media.range.Range.class,

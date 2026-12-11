@@ -473,7 +473,7 @@ public class ROIGeometry extends ROI {
             int ry = (int) Math.round(intersection.getMinY());
             int rw = (int) Math.round(intersection.getMaxX() - rx);
             int rh = (int) Math.round(intersection.getMaxY() - ry);
-            LinkedList result = new LinkedList();
+            LinkedList<Rectangle> result = new LinkedList<>();
             result.add(new Rectangle(rx, ry, rw, rh));
             return result;
         } else {

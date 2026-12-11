@@ -51,6 +51,6 @@ public class RasterClassifierCRIF extends CRIFImpl {
         ROI roi = (ROI) param.getObjectParameter(2);
         Range nodata = (Range) param.getObjectParameter(3);
         // Creating the RasterClassifierOpImage
-        return new RasterClassifierOpImage(image, lic, layout, bandIndex, roi, nodata, hints);
+        return new RasterClassifierOpImage<>(image, lic, layout, bandIndex, roi, nodata, hints);
     }
 }

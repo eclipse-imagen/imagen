@@ -97,7 +97,7 @@ public class JiffleDescriptor extends OperationDescriptorImpl {
         NO_DATA
     };
 
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         String[].class,
         String.class,
         String.class,

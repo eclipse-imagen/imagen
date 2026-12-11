@@ -59,7 +59,7 @@ class ImageTreeModel implements TreeModel {
 
     public int getIndexOfChild(Object parent, Object child) {
         RenderedImage ro = (RenderedImage) parent;
-        Vector sources = ro.getSources();
+        Vector<RenderedImage> sources = ro.getSources();
         for (int i = 0; i < sources.size(); i++) {
             if (sources.get(i).equals(child)) {
                 return i;

@@ -71,7 +71,7 @@ public class ThresholdDescriptor extends OperationDescriptorImpl {
     private static final String[] paramNames = {"noData", "destinationNoData", "roi", "low", "high", "constant"};
 
     /** Input Parameter class */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         org.eclipse.imagen.media.range.Range.class,
         Double.class,
         org.eclipse.imagen.ROI.class,

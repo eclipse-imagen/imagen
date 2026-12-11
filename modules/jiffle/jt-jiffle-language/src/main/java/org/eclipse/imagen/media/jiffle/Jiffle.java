@@ -631,15 +631,15 @@ public class Jiffle {
         parser.addErrorListener(errListener);
 
         ParseTree tree = parser.script();
-        return new Jiffle.Result(tree, errListener.messages);
+        return new Jiffle.Result<>(tree, errListener.messages);
     }
 
     private static Jiffle.Result<Map<String, Jiffle.ImageRole>> getScriptImageParams(ParseTree tree) {
         ImagesBlockWorker reader = new ImagesBlockWorker(tree);
-        return new Jiffle.Result(reader.imageVars, reader.messages);
+        return new Jiffle.Result<>(reader.imageVars, reader.messages);
     }
 
-    private static void reportMessages(Jiffle.Result result) throws org.eclipse.imagen.media.jiffle.JiffleException {
+    private static void reportMessages(Jiffle.Result<?> result) throws org.eclipse.imagen.media.jiffle.JiffleException {
         reportMessages(result.messages);
     }
 

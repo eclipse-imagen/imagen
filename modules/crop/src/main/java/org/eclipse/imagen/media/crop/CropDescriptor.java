@@ -59,7 +59,7 @@ public class CropDescriptor extends OperationDescriptorImpl {
 
     private static final String[] paramNames = {"x", "y", "width", "height", "ROI", "NoData", "destNoData"};
 
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         Float.class,
         Float.class,
         Float.class,

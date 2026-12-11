@@ -162,7 +162,7 @@ public class BandCombineDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         double[][].class, org.eclipse.imagen.ROI.class, org.eclipse.imagen.media.range.Range.class, Double.class
     };
 

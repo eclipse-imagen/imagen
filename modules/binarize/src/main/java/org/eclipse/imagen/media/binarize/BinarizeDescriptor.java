@@ -101,7 +101,7 @@ public class BinarizeDescriptor extends OperationDescriptorImpl {
     private static final String[] paramNames = {"threshold", "roi", "nodata"};
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         java.lang.Double.class, org.eclipse.imagen.ROI.class, org.eclipse.imagen.media.range.Range.class
     };
 

@@ -125,9 +125,9 @@ final class ImageReadOpImage extends OpImage {
             // but for J2SE 1.4.0 FCS ImageReader.getRawImageType(0)
             // returns null for earth.jpg, Bas-noir.jpg, etc.
             if (imageType == null) {
-                Iterator imageTypes = reader.getImageTypes(imageIndex);
+                Iterator<ImageTypeSpecifier> imageTypes = reader.getImageTypes(imageIndex);
                 while (imageType == null && imageTypes.hasNext()) {
-                    imageType = (ImageTypeSpecifier) imageTypes.next();
+                    imageType = imageTypes.next();
                 }
             }
 
@@ -204,7 +204,7 @@ final class ImageReadOpImage extends OpImage {
      */
     private static boolean isCompatibleType(ImageTypeSpecifier imageType, ImageReader reader, int imageIndex)
             throws IOException {
-        Iterator imageTypes = reader.getImageTypes(imageIndex);
+        Iterator<ImageTypeSpecifier> imageTypes = reader.getImageTypes(imageIndex);
 
         boolean foundIt = false;
         while (imageTypes.hasNext()) {

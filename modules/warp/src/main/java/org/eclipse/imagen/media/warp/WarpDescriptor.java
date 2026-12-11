@@ -52,7 +52,7 @@ class WarpPropertyGenerator extends PropertyGeneratorImpl {
 
     /** Constructor. */
     public WarpPropertyGenerator() {
-        super(new String[] {"ROI"}, new Class[] {ROI.class}, new Class[] {RenderedOp.class});
+        super(new String[] {"ROI"}, new Class<?>[] {ROI.class}, new Class<?>[] {RenderedOp.class});
     }
 
     /**
@@ -340,7 +340,7 @@ public class WarpDescriptor extends OperationDescriptorImpl {
     private static final String[] paramNames = {"warp", "interpolation", "backgroundValues", "roi", "nodata"};
 
     /** The parameter class types for the "Warp" operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         org.eclipse.imagen.Warp.class,
         org.eclipse.imagen.Interpolation.class,
         double[].class,

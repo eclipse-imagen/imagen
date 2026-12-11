@@ -54,7 +54,7 @@ public class BandMergeCRIF extends CRIFImpl {
         // Get the number of the sources
         int numSources = paramBlock.getNumSources();
         // Creation of a source ArrayList (better than a Vector)
-        List sources = new ArrayList(numSources);
+        List<Object> sources = new ArrayList<>(numSources);
 
         // Addition of the sources to the List
         for (int i = 0; i < numSources; i++) {

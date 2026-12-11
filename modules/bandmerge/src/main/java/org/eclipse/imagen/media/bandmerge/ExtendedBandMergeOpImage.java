@@ -330,7 +330,7 @@ public class ExtendedBandMergeOpImage extends GeometricOpImage {
      * @param sources List of the source images
      * @return the total number of the destination bands
      */
-    private static int totalNumBands(List sources) {
+    private static int totalNumBands(List<?> sources) {
         // Initialization
         int total = 0;
 
@@ -350,7 +350,7 @@ public class ExtendedBandMergeOpImage extends GeometricOpImage {
         return total;
     }
 
-    private static ImageLayout layoutHelper(List sources, ImageLayout il, boolean setAlpha) {
+    private static ImageLayout layoutHelper(List<?> sources, ImageLayout il, boolean setAlpha) {
 
         // If the layout is not defined, a new one is created, else is cloned
         boolean newLayout = il == null;
@@ -2390,15 +2390,11 @@ public class ExtendedBandMergeOpImage extends GeometricOpImage {
      * @param sources list of the input sources
      * @return a vector of all the input list
      */
-    private static Vector vectorize(List sources) {
-        if (sources instanceof Vector) {
-            return (Vector) sources;
-        } else {
-            Vector vector = new Vector(sources.size());
-            for (Object element : sources) {
-                vector.add(element);
-            }
+    private static Vector<?> vectorize(List<?> sources) {
+        if (sources instanceof Vector<?> vector) {
             return vector;
+        } else {
+            return new Vector<>(sources);
         }
     }
 

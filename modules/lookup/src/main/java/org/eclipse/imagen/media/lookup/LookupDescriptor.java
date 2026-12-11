@@ -43,7 +43,7 @@ class LookupPropertyGenerator extends PropertyGeneratorImpl {
 
     /** Constructor. */
     public LookupPropertyGenerator() {
-        super(new String[] {"ROI"}, new Class[] {ROI.class}, new Class[] {RenderedOp.class});
+        super(new String[] {"ROI"}, new Class<?>[] {ROI.class}, new Class<?>[] {RenderedOp.class});
     }
 
     /** Returns the ROI saved as a property. */
@@ -246,7 +246,7 @@ public class LookupDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         org.eclipse.imagen.media.lookup.LookupTable.class,
         java.lang.Double.class,
         org.eclipse.imagen.ROI.class,

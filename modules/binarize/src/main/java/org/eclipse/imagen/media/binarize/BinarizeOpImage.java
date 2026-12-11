@@ -144,7 +144,7 @@ public class BinarizeOpImage extends PointOpImage {
     }
 
     // set the OpImage's SM to be MultiPixelPackedSampleModel
-    private static ImageLayout layoutHelper(RenderedImage source, ImageLayout il, Map config) {
+    private static ImageLayout layoutHelper(RenderedImage source, ImageLayout il, Map<?, ?> config) {
 
         ImageLayout layout = (il == null) ? new ImageLayout() : (ImageLayout) il.clone();
 

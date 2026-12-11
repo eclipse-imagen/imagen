@@ -163,7 +163,7 @@ public class ColorConvertDescriptor extends OperationDescriptorImpl {
                     {"arg3Desc", "Output value for nodata"}
                 },
                 1,
-                new Class[] {
+                new Class<?>[] {
                     java.awt.image.ColorModel.class, org.eclipse.imagen.ROI.class,
                     org.eclipse.imagen.media.range.Range.class, double[].class
                 },

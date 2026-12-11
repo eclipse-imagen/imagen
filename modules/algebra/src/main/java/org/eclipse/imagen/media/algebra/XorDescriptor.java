@@ -41,7 +41,7 @@ public class XorDescriptor extends OperationDescriptorImpl {
     private static final String[] paramNames = {"roi", "noData", "destinationNoData"};
 
     /** Input Parameter class */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         org.eclipse.imagen.ROI.class, org.eclipse.imagen.media.range.Range.class, Double.class
     };
 

@@ -111,8 +111,8 @@ public class JiffleOpImage extends OpImage {
         setProperty(NoDataContainer.GC_NODATA, new NoDataContainer(Double.NaN));
     }
 
-    private static Vector specsToImages(Map<String, ImageSpecification> sourceImages) {
-        return new Vector(sourceImages.values().stream().map(is -> is.image).collect(Collectors.toList()));
+    private static Vector<RenderedImage> specsToImages(Map<String, ImageSpecification> sourceImages) {
+        return new Vector<>(sourceImages.values().stream().map(is -> is.image).collect(Collectors.toList()));
     }
 
     /**
