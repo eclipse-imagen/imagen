@@ -249,7 +249,7 @@ public class OpImageTester {
             System.out.println("  Size : " + width + "x" + height + " by " + bands + " bands");
             try {
                 clazz = Class.forName(classname);
-                Class<?> params[] = {Class.forName("org.eclipse.imagen.media.opimage.OpImageTester")};
+                Class<?> params[] = {OpImageTester.class};
                 createTestMethod = clazz.getMethod("createTestImage", params);
                 Object methodArgs[] = {oit};
                 OpImage o = (OpImage) createTestMethod.invoke(null, methodArgs);
