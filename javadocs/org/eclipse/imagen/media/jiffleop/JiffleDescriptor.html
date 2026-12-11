@@ -195,7 +195,9 @@ loadScripts(document, 'script');</script>
  <a href="../jiffle/runtime/BandTransform.html" title="interface in org.eclipse.imagen.media.jiffle.runtime">BandTransform</a>[]&nbsp;sourceBandTransforms,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/RenderingHints.html" title="class or interface in java.awt" class="external-link">RenderingHints</a>&nbsp;renderingHints)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4 method-summary-table-tab6">
-<div class="block"><span class="deprecated-label">Deprecated.</span>&nbsp;</div>
+<div class="block"><span class="deprecated-label">Deprecated.</span>
+<div class="deprecation-comment">as of JAI-Ext 1.1.17, use <a href="#create(java.awt.image.RenderedImage%5B%5D,java.lang.String%5B%5D,java.lang.String,java.lang.String,java.awt.Rectangle,java.lang.Integer,java.lang.Integer,org.eclipse.imagen.media.jiffle.runtime.CoordinateTransform%5B%5D,org.eclipse.imagen.media.jiffle.runtime.BandTransform%5B%5D,org.eclipse.imagen.media.range.Range%5B%5D,java.awt.RenderingHints)"><code>create(RenderedImage[], String[], String, String, Rectangle, Integer, Integer, CoordinateTransform[], BandTransform[], Range[], RenderingHints)</code></a> instead.</div>
+</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNumSources()" class="member-name-link">getNumSources</a>()</code></div>
@@ -422,7 +424,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create(java.awt.image.RenderedImage[],java.lang.String[],java.lang.String,java.lang.String,java.awt.Rectangle,java.lang.Integer,org.eclipse.imagen.media.jiffle.runtime.CoordinateTransform[],org.eclipse.imagen.media.jiffle.runtime.BandTransform[],java.awt.RenderingHints)">
 <h3>create</h3>
-<div class="member-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Deprecated.html" title="class or interface in java.lang" class="external-link">@Deprecated</a>
+<div class="member-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Deprecated.html" title="class or interface in java.lang" class="external-link">@Deprecated</a>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Deprecated.html#since()" title="class or interface in java.lang" class="external-link">since</a>="JAI-Ext 1.1.17")
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../RenderedOp.html" title="class in org.eclipse.imagen">RenderedOp</a></span>&nbsp;<span class="element-name">create</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/image/RenderedImage.html" title="class or interface in java.awt.image" class="external-link">RenderedImage</a>[]&nbsp;sources,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;sourceImageNames,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;destName,
@@ -432,9 +434,10 @@ loadScripts(document, 'script');</script>
  <a href="../jiffle/runtime/CoordinateTransform.html" title="interface in org.eclipse.imagen.media.jiffle.runtime">CoordinateTransform</a>[]&nbsp;sourceCoordinateTransforms,
  <a href="../jiffle/runtime/BandTransform.html" title="interface in org.eclipse.imagen.media.jiffle.runtime">BandTransform</a>[]&nbsp;sourceBandTransforms,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/RenderingHints.html" title="class or interface in java.awt" class="external-link">RenderingHints</a>&nbsp;renderingHints)</span></div>
-<div class="deprecation-block"><span class="deprecated-label">Deprecated.</span></div>
-<div class="block">RenderedOp creation method that takes all the parameters. Kept for backwards compatibility and deprecated, please
- use <code>#create(RenderedImage[], String[], String, String, Rectangle, Integer, Integer, CoordinateTransform[], BandTransform[], RenderingHints)</code></div>
+<div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
+<div class="deprecation-comment">as of JAI-Ext 1.1.17, use <a href="#create(java.awt.image.RenderedImage%5B%5D,java.lang.String%5B%5D,java.lang.String,java.lang.String,java.awt.Rectangle,java.lang.Integer,java.lang.Integer,org.eclipse.imagen.media.jiffle.runtime.CoordinateTransform%5B%5D,org.eclipse.imagen.media.jiffle.runtime.BandTransform%5B%5D,org.eclipse.imagen.media.range.Range%5B%5D,java.awt.RenderingHints)"><code>create(RenderedImage[], String[], String, String, Rectangle, Integer, Integer, CoordinateTransform[], BandTransform[], Range[], RenderingHints)</code></a> instead.</div>
+</div>
+<div class="block">RenderedOp creation method without destination bands or no data.</div>
 </section>
 </li>
 </ul>

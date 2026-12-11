@@ -316,7 +316,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/RenderedOp.html#addNodeSource(java.lang.Object)" class="member-name-link">addNodeSource(Object)</a> - Method in class <a href="org/eclipse/imagen/RenderedOp.html" title="class in org.eclipse.imagen">RenderedOp</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 Use <code>addSource(Object)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1 Use <code>addSource(Object)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/WritablePropertySourceImpl.html#addProperties(java.util.Map)" class="member-name-link">addProperties(Map)</a> - Method in class <a href="org/eclipse/imagen/WritablePropertySourceImpl.html" title="class in org.eclipse.imagen">WritablePropertySourceImpl</a></dt>
@@ -383,8 +383,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#addPropertyGenerator(java.lang.String,org.eclipse.imagen.PropertyGenerator)" class="member-name-link">addPropertyGenerator(String, PropertyGenerator)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of the version where the modeName is explicitly specified. This is
-     currently equivalent to <code>addPropertyGenerator("rendered", ...)</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of the version where the modeName is explicitly specified. This is currently
+     equivalent to <code>addPropertyGenerator("rendered", ...)</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/CollectionOp.html#addPropertyGenerator(org.eclipse.imagen.PropertyGenerator)" class="member-name-link">addPropertyGenerator(PropertyGenerator)</a> - Method in class <a href="org/eclipse/imagen/CollectionOp.html" title="class in org.eclipse.imagen">CollectionOp</a></dt>
@@ -452,7 +452,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/RenderedOp.html#addSource(org.eclipse.imagen.PlanarImage)" class="member-name-link">addSource(PlanarImage)</a> - Method in class <a href="org/eclipse/imagen/RenderedOp.html" title="class in org.eclipse.imagen">RenderedOp</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Use <code>addSource(Object)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Use <code>addSource(Object)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/PlanarImage.html#addTileComputationListener(org.eclipse.imagen.TileComputationListener)" class="member-name-link">addTileComputationListener(TileComputationListener)</a> - Method in class <a href="org/eclipse/imagen/PlanarImage.html" title="class in org.eclipse.imagen">PlanarImage</a></dt>
@@ -1495,7 +1495,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#clearCIFPreferences(java.lang.String,java.lang.String)" class="member-name-link">clearCIFPreferences(String, String)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>CIFRegistry.clearPreferences(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>CIFRegistry.clearPreferences(...)
      </code>. This is currently equivalent to <code>
      CIFRegistry.clearPreferences(this, operationName, productName)</code></div>
 </div>
@@ -1516,7 +1516,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#clearOperationPreferences(java.lang.String,java.lang.String)" class="member-name-link">clearOperationPreferences(String, String)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of calling <code>
+<div class="deprecation-comment">as of JAI 1.1 in favor of calling <code>
      *IFRegistry.clearPreferences(..)</code> on all image operation related modes.</div>
 </div>
 </dd>
@@ -1533,7 +1533,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#clearProductPreferences(java.lang.String)" class="member-name-link">clearProductPreferences(String)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>clearProductPreferences(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>clearProductPreferences(...)
      </code> which specifies a <code>modeName</code> also. This is currently equivalent to <code>
      clearProductPreferences("rendered", operationName)</code></div>
 </div>
@@ -1560,8 +1560,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#clearPropertyState()" class="member-name-link">clearPropertyState()</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in factor of the version where the modeName is explicitly specified. This is
-     currently equivalent to <code>
+<div class="deprecation-comment">as of JAI 1.1 in factor of the version where the modeName is explicitly specified. This is currently
+     equivalent to <code>
  clearPropertyState("rendered")</code></div>
 </div>
 </dd>
@@ -1578,7 +1578,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#clearRIFPreferences(java.lang.String,java.lang.String)" class="member-name-link">clearRIFPreferences(String, String)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>RIFRegistry.clearPreferences(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>RIFRegistry.clearPreferences(...)
      </code>. This is currently equivalent to <code>
      RIFRegistry.clearPreferences(this, operationName, productName)</code></div>
 </div>
@@ -1662,7 +1662,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/CollectionOp.html#%3Cinit%3E(org.eclipse.imagen.OperationRegistry,java.lang.String,java.awt.image.renderable.ParameterBlock)" class="member-name-link">CollectionOp(OperationRegistry, String, ParameterBlock)</a> - Constructor for class <a href="org/eclipse/imagen/CollectionOp.html" title="class in org.eclipse.imagen">CollectionOp</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0.</div>
+<div class="deprecation-comment">as of JAI 1.1.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/CollectionOp.html#%3Cinit%3E(org.eclipse.imagen.OperationRegistry,java.lang.String,java.awt.image.renderable.ParameterBlock,java.awt.RenderingHints)" class="member-name-link">CollectionOp(OperationRegistry, String, ParameterBlock, RenderingHints)</a> - Constructor for class <a href="org/eclipse/imagen/CollectionOp.html" title="class in org.eclipse.imagen">CollectionOp</a></dt>
@@ -2639,8 +2639,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#copyPropertyFromSource(java.lang.String,java.lang.String,int)" class="member-name-link">copyPropertyFromSource(String, String, int)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of the version where the modeName is explicitly specified. This is
-     currently equivalent to <code>copyPropertyFromSource("rendered", ...)</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of the version where the modeName is explicitly specified. This is currently
+     equivalent to <code>copyPropertyFromSource("rendered", ...)</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/ConcurrentOperationRegistry.html#copyPropertyFromSource(java.lang.String,java.lang.String,java.lang.String,int)" class="member-name-link">copyPropertyFromSource(String, String, String, int)</a> - Method in class <a href="org/eclipse/imagen/media/ConcurrentOperationRegistry.html" title="class in org.eclipse.imagen.media">ConcurrentOperationRegistry</a></dt>
@@ -3056,7 +3056,9 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/eclipse/imagen/media/jiffleop/JiffleDescriptor.html#create(java.awt.image.RenderedImage%5B%5D,java.lang.String%5B%5D,java.lang.String,java.lang.String,java.awt.Rectangle,java.lang.Integer,org.eclipse.imagen.media.jiffle.runtime.CoordinateTransform%5B%5D,org.eclipse.imagen.media.jiffle.runtime.BandTransform%5B%5D,java.awt.RenderingHints)" class="member-name-link">create(RenderedImage[], String[], String, String, Rectangle, Integer, CoordinateTransform[], BandTransform[], RenderingHints)</a> - Static method in class <a href="org/eclipse/imagen/media/jiffleop/JiffleDescriptor.html" title="class in org.eclipse.imagen.media.jiffleop">JiffleDescriptor</a></dt>
 <dd>
-<div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>&nbsp;</div>
+<div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
+<div class="deprecation-comment">as of JAI-Ext 1.1.17, use <a href="org/eclipse/imagen/media/jiffleop/JiffleDescriptor.html#create(java.awt.image.RenderedImage%5B%5D,java.lang.String%5B%5D,java.lang.String,java.lang.String,java.awt.Rectangle,java.lang.Integer,java.lang.Integer,org.eclipse.imagen.media.jiffle.runtime.CoordinateTransform%5B%5D,org.eclipse.imagen.media.jiffle.runtime.BandTransform%5B%5D,org.eclipse.imagen.media.range.Range%5B%5D,java.awt.RenderingHints)"><code>JiffleDescriptor.create(RenderedImage[], String[], String, String, Rectangle, Integer, Integer, CoordinateTransform[], BandTransform[], Range[], RenderingHints)</code></a> instead.</div>
+</div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/mosaic/MosaicDescriptor.html#create(java.awt.image.RenderedImage%5B%5D,org.eclipse.imagen.media.mosaic.MosaicType,org.eclipse.imagen.PlanarImage%5B%5D,org.eclipse.imagen.ROI%5B%5D,double%5B%5D%5B%5D,double%5B%5D,org.eclipse.imagen.media.range.Range%5B%5D,java.awt.RenderingHints)" class="member-name-link">create(RenderedImage[], MosaicType, PlanarImage[], ROI[], double[][], double[], Range[], RenderingHints)</a> - Static method in class <a href="org/eclipse/imagen/media/mosaic/MosaicDescriptor.html" title="class in org.eclipse.imagen.media.mosaic">MosaicDescriptor</a></dt>
 <dd>
@@ -3344,7 +3346,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,int,int,java.lang.Object)" class="member-name-link">create(String, int, int, Object)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Instead use <code>create(String,ParameterBlock)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.awt.image.renderable.ParameterBlock)" class="member-name-link">create(String, ParameterBlock)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
@@ -3359,7 +3361,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#create(java.lang.String,java.awt.image.renderable.ParameterBlock,java.awt.RenderingHints)" class="member-name-link">create(String, ParameterBlock, RenderingHints)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>RIFRegistry.create(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>RIFRegistry.create(...)
      </code> which returns a <code>RenderedImage</code> and not a <code>PlanarImage</code>. This is currently
      equivalent to <code>
      PlanarImage.wrapRenderedImage(RIFRegistry.create(this,
@@ -3373,43 +3375,43 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.awt.image.RenderedImage,float,float,float,float,java.lang.Object)" class="member-name-link">create(String, RenderedImage, float, float, float, float, Object)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Instead use <code>create(String,ParameterBlock)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.awt.image.RenderedImage,float,float,float,java.lang.Object)" class="member-name-link">create(String, RenderedImage, float, float, float, Object)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Instead use <code>create(String,ParameterBlock)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.awt.image.RenderedImage,float,float,java.lang.Object)" class="member-name-link">create(String, RenderedImage, float, float, Object)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Instead use <code>create(String,ParameterBlock)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.awt.image.RenderedImage,float,int,float,float,java.lang.Object)" class="member-name-link">create(String, RenderedImage, float, int, float, float, Object)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Instead use <code>create(String,ParameterBlock)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.awt.image.RenderedImage,int)" class="member-name-link">create(String, RenderedImage, int)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Instead use <code>create(String,ParameterBlock)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.awt.image.RenderedImage,int,int,int,int)" class="member-name-link">create(String, RenderedImage, int, int, int, int)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Instead use <code>create(String,ParameterBlock)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.awt.image.RenderedImage,int,int,int,int,int,java.lang.Object)" class="member-name-link">create(String, RenderedImage, int, int, int, int, int, Object)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Instead use <code>create(String,ParameterBlock)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.awt.image.RenderedImage,java.awt.image.RenderedImage)" class="member-name-link">create(String, RenderedImage, RenderedImage)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
@@ -3419,7 +3421,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.awt.image.RenderedImage,java.awt.image.RenderedImage,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object)" class="member-name-link">create(String, RenderedImage, RenderedImage, Object, Object, Object, Object)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Instead use <code>create(String,ParameterBlock)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.awt.image.RenderedImage,java.lang.Object)" class="member-name-link">create(String, RenderedImage, Object)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
@@ -3430,13 +3432,13 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.awt.image.RenderedImage,java.lang.Object,float)" class="member-name-link">create(String, RenderedImage, Object, float)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Instead use <code>create(String,ParameterBlock)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.awt.image.RenderedImage,java.lang.Object,int,int)" class="member-name-link">create(String, RenderedImage, Object, int, int)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Instead use <code>create(String,ParameterBlock)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.awt.image.RenderedImage,java.lang.Object,java.lang.Object)" class="member-name-link">create(String, RenderedImage, Object, Object)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
@@ -3447,7 +3449,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.awt.image.RenderedImage,java.lang.Object,java.lang.Object,int,int)" class="member-name-link">create(String, RenderedImage, Object, Object, int, int)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Instead use <code>create(String,ParameterBlock)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.awt.image.RenderedImage,java.lang.Object,java.lang.Object,java.lang.Object)" class="member-name-link">create(String, RenderedImage, Object, Object, Object)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
@@ -3458,19 +3460,19 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.awt.image.RenderedImage,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object)" class="member-name-link">create(String, RenderedImage, Object, Object, Object, Object)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Instead use <code>create(String,ParameterBlock)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.awt.image.RenderedImage,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object)" class="member-name-link">create(String, RenderedImage, Object, Object, Object, Object, Object)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Instead use <code>create(String,ParameterBlock)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.awt.image.RenderedImage,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object)" class="member-name-link">create(String, RenderedImage, Object, Object, Object, Object, Object, Object)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Instead use <code>create(String,ParameterBlock)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.lang.Object)" class="member-name-link">create(String, Object)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
@@ -3480,13 +3482,13 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.lang.Object,int)" class="member-name-link">create(String, Object, int)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Instead use <code>create(String,ParameterBlock)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.lang.Object,int,java.lang.Object,int)" class="member-name-link">create(String, Object, int, Object, int)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Instead use <code>create(String,ParameterBlock)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.lang.Object,java.lang.Object)" class="member-name-link">create(String, Object, Object)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
@@ -3496,19 +3498,19 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.lang.Object,java.lang.Object,java.lang.Object)" class="member-name-link">create(String, Object, Object, Object)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Instead use <code>create(String,ParameterBlock)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object)" class="member-name-link">create(String, Object, Object, Object, Object)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Instead use <code>create(String,ParameterBlock)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#create(java.lang.String,java.util.Collection)" class="member-name-link">create(String, Collection)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Instead use <code>create(String,ParameterBlock)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Instead use <code>create(String,ParameterBlock)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/piecewise/DefaultPiecewiseTransform1DElement.html#create(java.lang.String,org.eclipse.imagen.media.range.Range,org.eclipse.imagen.media.piecewise.MathTransformation)" class="member-name-link">create(String, Range, MathTransformation)</a> - Static method in class <a href="org/eclipse/imagen/media/piecewise/DefaultPiecewiseTransform1DElement.html" title="class in org.eclipse.imagen.media.piecewise">DefaultPiecewiseTransform1DElement</a></dt>
@@ -3583,14 +3585,14 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/media/kernel/KernelFactory.html#createAnnulus(int,int,org.eclipse.imagen.media.kernel.KernelFactory.ValueType,float)" class="member-name-link">createAnnulus(int, int, KernelFactory.ValueType, float)</a> - Static method in class <a href="org/eclipse/imagen/media/kernel/KernelFactory.html" title="class in org.eclipse.imagen.media.kernel">KernelFactory</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Please use <a href="org/eclipse/imagen/media/kernel/KernelFactory.html#createAnnulus(int,int,org.eclipse.imagen.media.kernel.KernelFactory.ValueType)"><code>KernelFactory.createAnnulus(int, int, ValueType)</code></a> instead and set the centre element value on
-     the returned kernel if that is required.</div>
+<div class="deprecation-comment">as of JAITools 1.1.1, use <a href="org/eclipse/imagen/media/kernel/KernelFactory.html#createAnnulus(int,int,org.eclipse.imagen.media.kernel.KernelFactory.ValueType)"><code>KernelFactory.createAnnulus(int, int, ValueType)</code></a> instead and set the centre
+     element value on the returned kernel if that is required.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/TiledImage.html#createBanded(int,int,int,int,int,int,int,int%5B%5D,int%5B%5D)" class="member-name-link">createBanded(int, int, int, int, int, int, int, int[], int[])</a> - Static method in class <a href="org/eclipse/imagen/TiledImage.html" title="class in org.eclipse.imagen">TiledImage</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0.</div>
+<div class="deprecation-comment">as of JAI 1.1.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/RasterFactory.html#createBandedRaster(int,int,int,int,int%5B%5D,int%5B%5D,java.awt.Point)" class="member-name-link">createBandedRaster(int, int, int, int, int[], int[], Point)</a> - Static method in class <a href="org/eclipse/imagen/RasterFactory.html" title="class in org.eclipse.imagen">RasterFactory</a></dt>
@@ -3628,8 +3630,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/media/kernel/KernelFactory.html#createCircle(int,org.eclipse.imagen.media.kernel.KernelFactory.ValueType,float)" class="member-name-link">createCircle(int, KernelFactory.ValueType, float)</a> - Static method in class <a href="org/eclipse/imagen/media/kernel/KernelFactory.html" title="class in org.eclipse.imagen.media.kernel">KernelFactory</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Please use <a href="org/eclipse/imagen/media/kernel/KernelFactory.html#createCircle(int,org.eclipse.imagen.media.kernel.KernelFactory.ValueType)"><code>KernelFactory.createCircle(int, ValueType)</code></a> instead and set the centre element value on the
-     returned kernel if that is required.</div>
+<div class="deprecation-comment">as of JAITools 1.1.1, use <a href="org/eclipse/imagen/media/kernel/KernelFactory.html#createCircle(int,org.eclipse.imagen.media.kernel.KernelFactory.ValueType)"><code>KernelFactory.createCircle(int, ValueType)</code></a> instead and set the centre element
+     value on the returned kernel if that is required.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#createCollection(java.lang.String,java.awt.image.renderable.ParameterBlock)" class="member-name-link">createCollection(String, ParameterBlock)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
@@ -3644,7 +3646,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#createCollection(java.lang.String,java.awt.image.renderable.ParameterBlock,java.awt.RenderingHints)" class="member-name-link">createCollection(String, ParameterBlock, RenderingHints)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>CIFRegistry.create(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>CIFRegistry.create(...)
      </code>. This is currently equivalent to <code>
      CIFRegistry.create(this, operationName, args, hints))</code></div>
 </div>
@@ -3800,7 +3802,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/TiledImage.html#createInterleaved(int,int,int,int,int,int,int,int,int%5B%5D)" class="member-name-link">createInterleaved(int, int, int, int, int, int, int, int, int[])</a> - Static method in class <a href="org/eclipse/imagen/TiledImage.html" title="class in org.eclipse.imagen">TiledImage</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0.</div>
+<div class="deprecation-comment">as of JAI 1.1.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/RasterFactory.html#createInterleavedRaster(int,int,int,int,int,int%5B%5D,java.awt.Point)" class="member-name-link">createInterleavedRaster(int, int, int, int, int, int[], Point)</a> - Static method in class <a href="org/eclipse/imagen/RasterFactory.html" title="class in org.eclipse.imagen">RasterFactory</a></dt>
@@ -3907,8 +3909,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/media/kernel/KernelFactory.html#createRectangle(int,int,org.eclipse.imagen.media.kernel.KernelFactory.ValueType,int,int,float)" class="member-name-link">createRectangle(int, int, KernelFactory.ValueType, int, int, float)</a> - Static method in class <a href="org/eclipse/imagen/media/kernel/KernelFactory.html" title="class in org.eclipse.imagen.media.kernel">KernelFactory</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Please use <a href="org/eclipse/imagen/media/kernel/KernelFactory.html#createRectangle(int,int,org.eclipse.imagen.media.kernel.KernelFactory.ValueType,int,int)"><code>KernelFactory.createRectangle(int, int, ValueType, int, int)</code></a> instead and set the centre element
-     value on the returned kernel if that is required.</div>
+<div class="deprecation-comment">as of JAITools 1.1.1, use <a href="org/eclipse/imagen/media/kernel/KernelFactory.html#createRectangle(int,int,org.eclipse.imagen.media.kernel.KernelFactory.ValueType,int,int)"><code>KernelFactory.createRectangle(int, int, ValueType, int, int)</code></a> instead and set the
+     centre element value on the returned kernel if that is required.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/bandcombine/BandCombineDescriptor.html#createRenderable(java.awt.image.renderable.RenderableImage,double%5B%5D%5B%5D,org.eclipse.imagen.ROI,org.eclipse.imagen.media.range.Range,double,java.awt.RenderingHints)" class="member-name-link">createRenderable(RenderableImage, double[][], ROI, Range, double, RenderingHints)</a> - Static method in class <a href="org/eclipse/imagen/media/bandcombine/BandCombineDescriptor.html" title="class in org.eclipse.imagen.media.bandcombine">BandCombineDescriptor</a></dt>
@@ -3999,8 +4001,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#createRenderable(java.lang.String,java.awt.image.renderable.ParameterBlock)" class="member-name-link">createRenderable(String, ParameterBlock)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>CRIFRegistry.get(...)</code> This is currently equivalent to
-     <code>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>CRIFRegistry.get(...)</code> This is currently equivalent to <code>
      CRIFRegistry.get(this,
      operationName)</code></div>
 </div>
@@ -4044,7 +4045,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/ImageN.html#createRenderableCollectionNS(java.lang.String,java.awt.image.renderable.ParameterBlock)" class="member-name-link">createRenderableCollectionNS(String, ParameterBlock)</a> - Method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>
      createRenderableCollectionNS(String,ParameterBlock,RenderingHints)
      </code>.</div>
 </div>
@@ -4057,7 +4058,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/ImageN.html#createRenderableNS(java.lang.String,java.awt.image.renderable.ParameterBlock)" class="member-name-link">createRenderableNS(String, ParameterBlock)</a> - Method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>createRenderableNS(String,ParameterBlock,RenderingHints)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>createRenderableNS(String,ParameterBlock,RenderingHints)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#createRenderableNS(java.lang.String,java.awt.image.renderable.ParameterBlock,java.awt.RenderingHints)" class="member-name-link">createRenderableNS(String, ParameterBlock, RenderingHints)</a> - Method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
@@ -4131,7 +4132,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/ImageN.html#createTileCache(int,long)" class="member-name-link">createTileCache(int, long)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 Refer to createTileCache(long memCapacity).</div>
+<div class="deprecation-comment">as of JAI 1.1 Refer to createTileCache(long memCapacity).</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ImageN.html#createTileCache(long)" class="member-name-link">createTileCache(long)</a> - Static method in class <a href="org/eclipse/imagen/ImageN.html" title="class in org.eclipse.imagen">ImageN</a></dt>
@@ -7468,7 +7469,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/WarpOpImage.html#getBottomPadding()" class="member-name-link">getBottomPadding()</a> - Method in class <a href="org/eclipse/imagen/WarpOpImage.html" title="class in org.eclipse.imagen">WarpOpImage</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0.</div>
+<div class="deprecation-comment">as of JAI 1.1.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/utilities/shape/LiteShape.html#getBounds()" class="member-name-link">getBounds()</a> - Method in class <a href="org/eclipse/imagen/media/utilities/shape/LiteShape.html" title="class in org.eclipse.imagen.media.utilities.shape">LiteShape</a></dt>
@@ -8033,13 +8034,13 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptor.html#getDestClass()" class="member-name-link">getDestClass()</a> - Method in interface <a href="org/eclipse/imagen/OperationDescriptor.html" title="interface in org.eclipse.imagen">OperationDescriptor</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>getDestClass("rendered")</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>getDestClass("rendered")</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#getDestClass()" class="member-name-link">getDestClass()</a> - Method in class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>getDestClass("rendered")</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>getDestClass("rendered")</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/OperationDescriptor.html#getDestClass(java.lang.String)" class="member-name-link">getDestClass(String)</a> - Method in interface <a href="org/eclipse/imagen/OperationDescriptor.html" title="interface in org.eclipse.imagen">OperationDescriptor</a></dt>
@@ -8254,7 +8255,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OpImage.html#getExpandedNumBands(java.awt.image.SampleModel,java.awt.image.ColorModel)" class="member-name-link">getExpandedNumBands(SampleModel, ColorModel)</a> - Static method in class <a href="org/eclipse/imagen/OpImage.html" title="class in org.eclipse.imagen">OpImage</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0.</div>
+<div class="deprecation-comment">as of JAI 1.1.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/jiffle/parser/node/ParenExpression.html#getExpr()" class="member-name-link">getExpr()</a> - Method in class <a href="org/eclipse/imagen/media/jiffle/parser/node/ParenExpression.html" title="class in org.eclipse.imagen.media.jiffle.parser.node">ParenExpression</a></dt>
@@ -8360,8 +8361,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#getGeneratedPropertyNames(java.lang.String)" class="member-name-link">getGeneratedPropertyNames(String)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of the version where the modeName is explicitly specified. This is
-     currently equivalent to <code>getGeneratedPropertyNames("rendered", ...)</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of the version where the modeName is explicitly specified. This is currently
+     equivalent to <code>getGeneratedPropertyNames("rendered", ...)</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/ConcurrentOperationRegistry.html#getGeneratedPropertyNames(java.lang.String,java.lang.String)" class="member-name-link">getGeneratedPropertyNames(String, String)</a> - Method in class <a href="org/eclipse/imagen/media/ConcurrentOperationRegistry.html" title="class in org.eclipse.imagen.media">ConcurrentOperationRegistry</a></dt>
@@ -8386,7 +8387,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/TiledImage.html#getGraphics()" class="member-name-link">getGraphics()</a> - Method in class <a href="org/eclipse/imagen/TiledImage.html" title="class in org.eclipse.imagen">TiledImage</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0.</div>
+<div class="deprecation-comment">as of JAI 1.1.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/FloatDoubleColorModel.html#getGreen(int)" class="member-name-link">getGreen(int)</a> - Method in class <a href="org/eclipse/imagen/FloatDoubleColorModel.html" title="class in org.eclipse.imagen">FloatDoubleColorModel</a></dt>
@@ -8681,7 +8682,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/WarpOpImage.html#getLeftPadding()" class="member-name-link">getLeftPadding()</a> - Method in class <a href="org/eclipse/imagen/WarpOpImage.html" title="class in org.eclipse.imagen">WarpOpImage</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0.</div>
+<div class="deprecation-comment">as of JAI 1.1.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/jiffle/parser/node/LoopInLiteralList.html#getListLiteral()" class="member-name-link">getListLiteral()</a> - Method in class <a href="org/eclipse/imagen/media/jiffle/parser/node/LoopInLiteralList.html" title="class in org.eclipse.imagen.media.jiffle.parser.node">LoopInLiteralList</a></dt>
@@ -9147,7 +9148,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/RenderedOp.html#getNodeSource(int)" class="member-name-link">getNodeSource(int)</a> - Method in class <a href="org/eclipse/imagen/RenderedOp.html" title="class in org.eclipse.imagen">RenderedOp</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 Use <code>getSourceObject(int)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1 Use <code>getSourceObject(int)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/algebra/AlgebraDescriptor.Operator.html#getNullValue()" class="member-name-link">getNullValue()</a> - Method in enum class <a href="org/eclipse/imagen/media/algebra/AlgebraDescriptor.Operator.html" title="enum class in org.eclipse.imagen.media.algebra">AlgebraDescriptor.Operator</a></dt>
@@ -9207,7 +9208,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptor.html#getNumParameters()" class="member-name-link">getNumParameters()</a> - Method in interface <a href="org/eclipse/imagen/OperationDescriptor.html" title="interface in org.eclipse.imagen">OperationDescriptor</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>
       getParameterListDescriptor(modeName).getNumParameters()</code> This will for the time being return the above
      value for modeName = getSupportedModes()[0]</div>
 </div>
@@ -9215,7 +9216,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#getNumParameters()" class="member-name-link">getNumParameters()</a> - Method in class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>
       getParameterListDescriptor(modeName).getNumParameters()</code> This will for the time being return the above
      value for modeName = getSupportedModes()[0]</div>
 </div>
@@ -9388,14 +9389,14 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#getOperationDescriptor(java.lang.String)" class="member-name-link">getOperationDescriptor(String)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>getDescriptor(...)</code> where the mode name is explicitly
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>getDescriptor(...)</code> where the mode name is explicitly
      specified.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#getOperationDescriptors()" class="member-name-link">getOperationDescriptors()</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>getDescriptors(
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>getDescriptors(
  OperationDescriptor.class)</code> which returns a <code>List</code> and not a <code>Vector</code>. This is
      currently equivalent to <code>new Vector(getDescriptors(OperationDescriptor.class))</code></div>
 </div>
@@ -9423,7 +9424,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#getOperationNames()" class="member-name-link">getOperationNames()</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>getDescriptorNames(
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>getDescriptorNames(
         OperationDescriptor.class)</code>.</div>
 </div>
 </dd>
@@ -9440,7 +9441,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#getOrderedCIFList(java.lang.String,java.lang.String)" class="member-name-link">getOrderedCIFList(String, String)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>CIFRegistry.getOrderedList(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>CIFRegistry.getOrderedList(...)
      </code> which returns a <code>List</code> and not a <code>Vector</code>. This is currently equivalent to
      <code>
      new Vector(CIFRegistry.getOrderedList(this, operationName,
@@ -9467,7 +9468,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#getOrderedProductList(java.lang.String)" class="member-name-link">getOrderedProductList(String)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>getOrderedProductList(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>getOrderedProductList(...)
      </code> which accepts a <code>modeName</code> also. This is currently equivalent to <code>
      getOrderedProductList("rendered", operationName)</code></div>
 </div>
@@ -9482,7 +9483,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#getOrderedRIFList(java.lang.String,java.lang.String)" class="member-name-link">getOrderedRIFList(String, String)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>RIFRegistry.getOrderedList(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>RIFRegistry.getOrderedList(...)
      </code> which returns a <code>List</code> and not a <code>Vector</code>. This is currently equivalent to
      <code>
      new Vector(RIFRegistry.getOrderedList(this, operationName,
@@ -9552,7 +9553,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptor.html#getParamClasses()" class="member-name-link">getParamClasses()</a> - Method in interface <a href="org/eclipse/imagen/OperationDescriptor.html" title="interface in org.eclipse.imagen">OperationDescriptor</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>
       getParameterListDescriptor(modeName).getParamClasses()</code> This will for the time being return the above
      value for modeName = getSupportedModes()[0]</div>
 </div>
@@ -9560,7 +9561,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#getParamClasses()" class="member-name-link">getParamClasses()</a> - Method in class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>
       getParameterListDescriptor(modeName).getParamClasses()</code> This will for the time being return the above
      value for modeName = getSupportedModes()[0]</div>
 </div>
@@ -9580,7 +9581,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptor.html#getParamDefaults()" class="member-name-link">getParamDefaults()</a> - Method in interface <a href="org/eclipse/imagen/OperationDescriptor.html" title="interface in org.eclipse.imagen">OperationDescriptor</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>
       getParameterListDescriptor(modeName).getParamDefaults()</code> This will for the time being return the above
      value for modeName = getSupportedModes()[0]</div>
 </div>
@@ -9588,7 +9589,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#getParamDefaults()" class="member-name-link">getParamDefaults()</a> - Method in class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>
       getParameterListDescriptor(modeName).getParamDefaults()</code> This will for the time being return the above
      value for modeName = getSupportedModes()[0]</div>
 </div>
@@ -9604,7 +9605,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptor.html#getParamDefaultValue(int)" class="member-name-link">getParamDefaultValue(int)</a> - Method in interface <a href="org/eclipse/imagen/OperationDescriptor.html" title="interface in org.eclipse.imagen">OperationDescriptor</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>
       getParameterListDescriptor(modeName).getParamDefaultValue()</code> This will for the time being return the
      above value for modeName = getSupportedModes()[0]</div>
 </div>
@@ -9612,7 +9613,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#getParamDefaultValue(int)" class="member-name-link">getParamDefaultValue(int)</a> - Method in class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>
       getParameterListDescriptor(modeName).getParamDefaultValue(...)</code> This will for the time being return
      the above value for modeName = getSupportedModes()[0]</div>
 </div>
@@ -9677,7 +9678,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptor.html#getParamMaxValue(int)" class="member-name-link">getParamMaxValue(int)</a> - Method in interface <a href="org/eclipse/imagen/OperationDescriptor.html" title="interface in org.eclipse.imagen">OperationDescriptor</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>
       getParameterListDescriptor(modeName).getParamValueRange()</code> This will for the time being return
      "getMaxValue" of the above return value for modeName = getSupportedModes()[0]</div>
 </div>
@@ -9685,7 +9686,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#getParamMaxValue(int)" class="member-name-link">getParamMaxValue(int)</a> - Method in class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>
       getParameterListDescriptor(modeName).getParamValueRange()</code> This will for the time being use <code>
      getSupportedModes()[0]
       </code> for modeName.
@@ -9722,7 +9723,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptor.html#getParamMinValue(int)" class="member-name-link">getParamMinValue(int)</a> - Method in interface <a href="org/eclipse/imagen/OperationDescriptor.html" title="interface in org.eclipse.imagen">OperationDescriptor</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>
       getParameterListDescriptor(modeName).getParamValueRange()</code> This will for the time being return
      "getMinValue" of the above return value for modeName = getSupportedModes()[0]</div>
 </div>
@@ -9730,7 +9731,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#getParamMinValue(int)" class="member-name-link">getParamMinValue(int)</a> - Method in class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>
       getParameterListDescriptor(modeName).getParamValueRange()</code> This will for the time being use <code>
      getSupportedModes()[0]
       </code> for modeName.
@@ -9758,7 +9759,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptor.html#getParamNames()" class="member-name-link">getParamNames()</a> - Method in interface <a href="org/eclipse/imagen/OperationDescriptor.html" title="interface in org.eclipse.imagen">OperationDescriptor</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>
       getParameterListDescriptor(modeName).getParamNames()</code> This will for the time being return the above
      value for modeName = getSupportedModes()[0]</div>
 </div>
@@ -9766,7 +9767,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#getParamNames()" class="member-name-link">getParamNames()</a> - Method in class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>
       getParameterListDescriptor(modeName).getParamNames()</code> This will for the time being return the above
      value for modeName = getSupportedModes()[0]</div>
 </div>
@@ -10030,7 +10031,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#getProductPreferences(java.lang.String)" class="member-name-link">getProductPreferences(String)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>getProductPreferences(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>getProductPreferences(...)
      </code> which accepts a <code>modeName</code> also. This is currently equivalent to <code>
      getProductPreferences("rendered", operationName)</code></div>
 </div>
@@ -10134,31 +10135,31 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/CollectionImage.html#getProperty(java.lang.String,java.util.Collection)" class="member-name-link">getProperty(String, Collection)</a> - Method in class <a href="org/eclipse/imagen/CollectionImage.html" title="class in org.eclipse.imagen">CollectionImage</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0.</div>
+<div class="deprecation-comment">as of JAI 1.1.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/util/PropertyGeneratorImpl.html#getProperty(java.lang.String,org.eclipse.imagen.RenderableOp)" class="member-name-link">getProperty(String, RenderableOp)</a> - Method in class <a href="org/eclipse/imagen/media/util/PropertyGeneratorImpl.html" title="class in org.eclipse.imagen.media.util">PropertyGeneratorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of Java(tm) Advanced Imaging 1.1. Use <code>getProperty(String,Object)</code> instead.</div>
+<div class="deprecation-comment">as of JAI 1.1. Use <code>getProperty(String,Object)</code> instead.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/PropertyGenerator.html#getProperty(java.lang.String,org.eclipse.imagen.RenderableOp)" class="member-name-link">getProperty(String, RenderableOp)</a> - Method in interface <a href="org/eclipse/imagen/PropertyGenerator.html" title="interface in org.eclipse.imagen">PropertyGenerator</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Use <code>getProperty(String,Object)</code> instead.</div>
+<div class="deprecation-comment">as of JAI 1.1. Use <code>getProperty(String,Object)</code> instead.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/util/PropertyGeneratorImpl.html#getProperty(java.lang.String,org.eclipse.imagen.RenderedOp)" class="member-name-link">getProperty(String, RenderedOp)</a> - Method in class <a href="org/eclipse/imagen/media/util/PropertyGeneratorImpl.html" title="class in org.eclipse.imagen.media.util">PropertyGeneratorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of Java(tm) Advanced Imaging 1.1. Use <code>getProperty(String,Object)</code> instead.</div>
+<div class="deprecation-comment">as of JAI 1.1. Use <code>getProperty(String,Object)</code> instead.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/PropertyGenerator.html#getProperty(java.lang.String,org.eclipse.imagen.RenderedOp)" class="member-name-link">getProperty(String, RenderedOp)</a> - Method in interface <a href="org/eclipse/imagen/PropertyGenerator.html" title="interface in org.eclipse.imagen">PropertyGenerator</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Use <code>getProperty(String,Object)</code> instead.</div>
+<div class="deprecation-comment">as of JAI 1.1. Use <code>getProperty(String,Object)</code> instead.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/PropertyChangeSupportImageN.html#getPropertyChangeEventSource()" class="member-name-link">getPropertyChangeEventSource()</a> - Method in class <a href="org/eclipse/imagen/PropertyChangeSupportImageN.html" title="class in org.eclipse.imagen">PropertyChangeSupportImageN</a></dt>
@@ -10259,13 +10260,13 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptor.html#getPropertyGenerators()" class="member-name-link">getPropertyGenerators()</a> - Method in interface <a href="org/eclipse/imagen/OperationDescriptor.html" title="interface in org.eclipse.imagen">OperationDescriptor</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of the equivalent method that specifies the mode name.</div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of the equivalent method that specifies the mode name.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#getPropertyGenerators()" class="member-name-link">getPropertyGenerators()</a> - Method in class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of the equivalent method that specifies the mode name.</div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of the equivalent method that specifies the mode name.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/operator/MaxFilterDescriptor.html#getPropertyGenerators()" class="member-name-link">getPropertyGenerators()</a> - Method in class <a href="org/eclipse/imagen/operator/MaxFilterDescriptor.html" title="class in org.eclipse.imagen.operator">MaxFilterDescriptor</a></dt>
@@ -10446,7 +10447,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#getPropertySource(org.eclipse.imagen.RenderableOp)" class="member-name-link">getPropertySource(RenderableOp)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor <code>CRIFRegistry.getPropertySource(op)</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor <code>CRIFRegistry.getPropertySource(op)</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/registry/CRIFRegistry.html#getPropertySource(org.eclipse.imagen.RenderableOp)" class="member-name-link">getPropertySource(RenderableOp)</a> - Static method in class <a href="org/eclipse/imagen/registry/CRIFRegistry.html" title="class in org.eclipse.imagen.registry">CRIFRegistry</a></dt>
@@ -10456,7 +10457,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#getPropertySource(org.eclipse.imagen.RenderedOp)" class="member-name-link">getPropertySource(RenderedOp)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor <code>RIFRegistry.getPropertySource(op)</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor <code>RIFRegistry.getPropertySource(op)</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/registry/RIFRegistry.html#getPropertySource(org.eclipse.imagen.RenderedOp)" class="member-name-link">getPropertySource(RenderedOp)</a> - Static method in class <a href="org/eclipse/imagen/registry/RIFRegistry.html" title="class in org.eclipse.imagen.registry">RIFRegistry</a></dt>
@@ -10548,25 +10549,25 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptor.html#getRenderableDestClass()" class="member-name-link">getRenderableDestClass()</a> - Method in interface <a href="org/eclipse/imagen/OperationDescriptor.html" title="interface in org.eclipse.imagen">OperationDescriptor</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>getDestClass("renderable")</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>getDestClass("renderable")</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#getRenderableDestClass()" class="member-name-link">getRenderableDestClass()</a> - Method in class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>getDestClass("renderable")</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>getDestClass("renderable")</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/OperationDescriptor.html#getRenderableSourceClasses()" class="member-name-link">getRenderableSourceClasses()</a> - Method in interface <a href="org/eclipse/imagen/OperationDescriptor.html" title="interface in org.eclipse.imagen">OperationDescriptor</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>getSourceClasses("renderable")</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>getSourceClasses("renderable")</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#getRenderableSourceClasses()" class="member-name-link">getRenderableSourceClasses()</a> - Method in class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>getSourceClasses("renderable")</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>getSourceClasses("renderable")</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/viewer/HTMLRenderers.html#getRenderers()" class="member-name-link">getRenderers()</a> - Static method in class <a href="org/eclipse/imagen/media/viewer/HTMLRenderers.html" title="class in org.eclipse.imagen.media.viewer">HTMLRenderers</a></dt>
@@ -10685,7 +10686,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/WarpOpImage.html#getRightPadding()" class="member-name-link">getRightPadding()</a> - Method in class <a href="org/eclipse/imagen/WarpOpImage.html" title="class in org.eclipse.imagen">WarpOpImage</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0.</div>
+<div class="deprecation-comment">as of JAI 1.1.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/mosaic/ImageMosaicBean.html#getRoi()" class="member-name-link">getRoi()</a> - Method in class <a href="org/eclipse/imagen/media/mosaic/ImageMosaicBean.html" title="class in org.eclipse.imagen.media.mosaic">ImageMosaicBean</a></dt>
@@ -11178,7 +11179,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/PlanarImage.html#getSource(int)" class="member-name-link">getSource(int)</a> - Method in class <a href="org/eclipse/imagen/PlanarImage.html" title="class in org.eclipse.imagen">PlanarImage</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Use <code>getSourceImage()</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Use <code>getSourceImage()</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/RenderableOp.html#getSource(int)" class="member-name-link">getSource(int)</a> - Method in class <a href="org/eclipse/imagen/RenderableOp.html" title="class in org.eclipse.imagen">RenderableOp</a></dt>
@@ -11188,19 +11189,19 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/RenderedOp.html#getSource(int)" class="member-name-link">getSource(int)</a> - Method in class <a href="org/eclipse/imagen/RenderedOp.html" title="class in org.eclipse.imagen">RenderedOp</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Use <code>getSourceObject()</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Use <code>getSourceObject()</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/OperationDescriptor.html#getSourceClasses()" class="member-name-link">getSourceClasses()</a> - Method in interface <a href="org/eclipse/imagen/OperationDescriptor.html" title="interface in org.eclipse.imagen">OperationDescriptor</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>getSourceClasses("rendered")</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>getSourceClasses("rendered")</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#getSourceClasses()" class="member-name-link">getSourceClasses()</a> - Method in class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>getSourceClasses("rendered")</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>getSourceClasses("rendered")</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/OperationDescriptor.html#getSourceClasses(java.lang.String)" class="member-name-link">getSourceClasses(String)</a> - Method in interface <a href="org/eclipse/imagen/OperationDescriptor.html" title="interface in org.eclipse.imagen">OperationDescriptor</a></dt>
@@ -11385,7 +11386,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/TiledImage.html#getSubImage(int%5B%5D)" class="member-name-link">getSubImage(int[])</a> - Method in class <a href="org/eclipse/imagen/TiledImage.html" title="class in org.eclipse.imagen">TiledImage</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0.</div>
+<div class="deprecation-comment">as of JAI 1.1.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/TiledImage.html#getSubImage(int%5B%5D,java.awt.image.ColorModel)" class="member-name-link">getSubImage(int[], ColorModel)</a> - Method in class <a href="org/eclipse/imagen/TiledImage.html" title="class in org.eclipse.imagen">TiledImage</a></dt>
@@ -11399,7 +11400,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/TiledImage.html#getSubImage(int,int,int,int,int%5B%5D)" class="member-name-link">getSubImage(int, int, int, int, int[])</a> - Method in class <a href="org/eclipse/imagen/TiledImage.html" title="class in org.eclipse.imagen">TiledImage</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0.</div>
+<div class="deprecation-comment">as of JAI 1.1.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/TiledImage.html#getSubImage(int,int,int,int,int%5B%5D,java.awt.image.ColorModel)" class="member-name-link">getSubImage(int, int, int, int, int[], ColorModel)</a> - Method in class <a href="org/eclipse/imagen/TiledImage.html" title="class in org.eclipse.imagen">TiledImage</a></dt>
@@ -11632,7 +11633,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/TileCache.html#getTileCapacity()" class="member-name-link">getTileCapacity()</a> - Method in interface <a href="org/eclipse/imagen/TileCache.html" title="interface in org.eclipse.imagen">TileCache</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0.</div>
+<div class="deprecation-comment">as of JAI 1.1.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/cache/ConcurrentTileCache.html#getTileComparator()" class="member-name-link">getTileComparator()</a> - Method in class <a href="org/eclipse/imagen/media/cache/ConcurrentTileCache.html" title="class in org.eclipse.imagen.media.cache">ConcurrentTileCache</a></dt>
@@ -11892,7 +11893,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/WarpOpImage.html#getTopPadding()" class="member-name-link">getTopPadding()</a> - Method in class <a href="org/eclipse/imagen/WarpOpImage.html" title="class in org.eclipse.imagen">WarpOpImage</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0.</div>
+<div class="deprecation-comment">as of JAI 1.1.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/Histogram.html#getTotals()" class="member-name-link">getTotals()</a> - Method in class <a href="org/eclipse/imagen/Histogram.html" title="class in org.eclipse.imagen">Histogram</a></dt>
@@ -12293,7 +12294,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OpImage.html#hasExtender(int)" class="member-name-link">hasExtender(int)</a> - Method in class <a href="org/eclipse/imagen/OpImage.html" title="class in org.eclipse.imagen">OpImage</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0.</div>
+<div class="deprecation-comment">as of JAI 1.1.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/classifier/LinearColorMap.html#hasGaps()" class="member-name-link">hasGaps()</a> - Method in class <a href="org/eclipse/imagen/media/classifier/LinearColorMap.html" title="class in org.eclipse.imagen.media.classifier">LinearColorMap</a></dt>
@@ -12916,7 +12917,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/ParameterBlockImageN.html#indexOf(java.lang.String)" class="member-name-link">indexOf(String)</a> - Method in class <a href="org/eclipse/imagen/ParameterBlockImageN.html" title="class in org.eclipse.imagen">ParameterBlockImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 - use "indexOfParam" instead.</div>
+<div class="deprecation-comment">as of JAI 1.1 - use "indexOfParam" instead.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/util/CaselessStringArrayTable.html#indexOf(org.eclipse.imagen.util.CaselessStringKey)" class="member-name-link">indexOf(CaselessStringKey)</a> - Method in class <a href="org/eclipse/imagen/media/util/CaselessStringArrayTable.html" title="class in org.eclipse.imagen.media.util">CaselessStringArrayTable</a></dt>
@@ -13929,7 +13930,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/media/utilities/ImageUtilities.html#isInteger(java.lang.Class)" class="member-name-link">isInteger(Class&lt;?&gt;)</a> - Static method in class <a href="org/eclipse/imagen/media/utilities/ImageUtilities.html" title="class in org.eclipse.imagen.media.utilities">ImageUtilities</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Moved to <code>Classes</code>.</div>
+<div class="deprecation-comment">as of JAI-Ext 1.0.0, moved to <code>Classes</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/LookupTableImageN.html#isIntegralDataType(int)" class="member-name-link">isIntegralDataType(int)</a> - Method in class <a href="org/eclipse/imagen/LookupTableImageN.html" title="class in org.eclipse.imagen">LookupTableImageN</a></dt>
@@ -14153,13 +14154,13 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptor.html#isRenderableSupported()" class="member-name-link">isRenderableSupported()</a> - Method in interface <a href="org/eclipse/imagen/OperationDescriptor.html" title="interface in org.eclipse.imagen">OperationDescriptor</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>isModeSupported("renderable")</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>isModeSupported("renderable")</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#isRenderableSupported()" class="member-name-link">isRenderableSupported()</a> - Method in class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>isModeSupported("renderable")</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>isModeSupported("renderable")</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/operator/RenderableDescriptor.html#isRenderableSupported()" class="member-name-link">isRenderableSupported()</a> - Method in class <a href="org/eclipse/imagen/operator/RenderableDescriptor.html" title="class in org.eclipse.imagen.operator">RenderableDescriptor</a></dt>
@@ -14173,13 +14174,13 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptor.html#isRenderedSupported()" class="member-name-link">isRenderedSupported()</a> - Method in interface <a href="org/eclipse/imagen/OperationDescriptor.html" title="interface in org.eclipse.imagen">OperationDescriptor</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>isModeSupported("rendered")</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>isModeSupported("rendered")</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#isRenderedSupported()" class="member-name-link">isRenderedSupported()</a> - Method in class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>isModeSupported("rendered")</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>isModeSupported("rendered")</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/operator/RenderableDescriptor.html#isRenderedSupported()" class="member-name-link">isRenderedSupported()</a> - Method in class <a href="org/eclipse/imagen/operator/RenderableDescriptor.html" title="class in org.eclipse.imagen.operator">RenderableDescriptor</a></dt>
@@ -16267,15 +16268,13 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#%3Cinit%3E(java.lang.String%5B%5D%5B%5D,int)" class="member-name-link">OperationDescriptorImpl(String[][], int)</a> - Constructor for class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of constructors where the mode specfic information is explicitly
-     specified.</div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of constructors where the mode specfic information is explicitly specified.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#%3Cinit%3E(java.lang.String%5B%5D%5B%5D,int,java.lang.Class%5B%5D,java.lang.String%5B%5D,java.lang.Object%5B%5D)" class="member-name-link">OperationDescriptorImpl(String[][], int, Class[], String[], Object[])</a> - Constructor for class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of constructors where supported modes are explicitly specified. Uses
-     <code>
+<div class="deprecation-comment">as of JAI 1.1 in favor of constructors where supported modes are explicitly specified. Uses <code>
      isRenderedSupported()</code> and <code>
  isRenderableSupported()</code> to figure out the supported modes.</div>
 </div>
@@ -16283,22 +16282,19 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#%3Cinit%3E(java.lang.String%5B%5D%5B%5D,java.lang.Class%5B%5D)" class="member-name-link">OperationDescriptorImpl(String[][], Class[])</a> - Constructor for class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of constructors where the mode specfic information is explicitly
-     specified.</div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of constructors where the mode specfic information is explicitly specified.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#%3Cinit%3E(java.lang.String%5B%5D%5B%5D,java.lang.Class%5B%5D,java.lang.Class%5B%5D)" class="member-name-link">OperationDescriptorImpl(String[][], Class[], Class[])</a> - Constructor for class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of constructors where the mode specfic information is explicitly
-     specified.</div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of constructors where the mode specfic information is explicitly specified.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#%3Cinit%3E(java.lang.String%5B%5D%5B%5D,java.lang.Class%5B%5D,java.lang.Class%5B%5D,java.lang.Class%5B%5D,java.lang.String%5B%5D,java.lang.Object%5B%5D)" class="member-name-link">OperationDescriptorImpl(String[][], Class[], Class[], Class[], String[], Object[])</a> - Constructor for class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of constructors where supported modes are explicitly specified. Uses
-     <code>
+<div class="deprecation-comment">as of JAI 1.1 in favor of constructors where supported modes are explicitly specified. Uses <code>
      isRenderedSupported()</code> and <code>
  isRenderableSupported()</code> to figure out the supported modes.</div>
 </div>
@@ -16306,8 +16302,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#%3Cinit%3E(java.lang.String%5B%5D%5B%5D,java.lang.Class%5B%5D,java.lang.String%5B%5D,java.lang.Object%5B%5D)" class="member-name-link">OperationDescriptorImpl(String[][], Class[], String[], Object[])</a> - Constructor for class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of constructors where the mode specfic information is explicitly
-     specified.</div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of constructors where the mode specfic information is explicitly specified.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#%3Cinit%3E(java.lang.String%5B%5D%5B%5D,java.lang.String%5B%5D,int,java.lang.String%5B%5D,java.lang.Class%5B%5D,java.lang.Object%5B%5D,java.lang.Object%5B%5D)" class="member-name-link">OperationDescriptorImpl(String[][], String[], int, String[], Class[], Object[], Object[])</a> - Constructor for class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
@@ -17733,7 +17728,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#registerCIF(java.lang.String,java.lang.String,org.eclipse.imagen.CollectionImageFactory)" class="member-name-link">registerCIF(String, String, CollectionImageFactory)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>CIFRegistry.register(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>CIFRegistry.register(...)
      </code>. This is currently equivalent to <code>
      CIFRegistry.register(this, operationName, productName, CIF)</code></div>
 </div>
@@ -17741,7 +17736,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#registerCRIF(java.lang.String,java.awt.image.renderable.ContextualRenderedImageFactory)" class="member-name-link">registerCRIF(String, ContextualRenderedImageFactory)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>CRIFRegistry.register(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>CRIFRegistry.register(...)
      </code>. This is currently equivalent to <code>
      CRIFRegistry.register(this, operationName, productName, CRIF)</code></div>
 </div>
@@ -17761,13 +17756,13 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#registerOperationDescriptor(org.eclipse.imagen.OperationDescriptor,java.lang.String)" class="member-name-link">registerOperationDescriptor(OperationDescriptor, String)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>registerDescriptor(odesc)</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>registerDescriptor(odesc)</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#registerRIF(java.lang.String,java.lang.String,java.awt.image.renderable.RenderedImageFactory)" class="member-name-link">registerRIF(String, String, RenderedImageFactory)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>RIFRegistry.register(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>RIFRegistry.register(...)
      </code>. This is currently equivalent to <code>
      RIFRegistry.register(this, operationName, productName, RIF)</code></div>
 </div>
@@ -17973,8 +17968,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#removePropertyGenerator(java.lang.String,org.eclipse.imagen.PropertyGenerator)" class="member-name-link">removePropertyGenerator(String, PropertyGenerator)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of the version where the modeName is explicitly specified. This is
-     currently equivalent to <code>removePropertyGenerator("rendered", ...)</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of the version where the modeName is explicitly specified. This is currently
+     equivalent to <code>removePropertyGenerator("rendered", ...)</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/WritablePropertySourceImpl.html#removePropertySource(org.eclipse.imagen.PropertySource)" class="member-name-link">removePropertySource(PropertySource)</a> - Method in class <a href="org/eclipse/imagen/WritablePropertySourceImpl.html" title="class in org.eclipse.imagen">WritablePropertySourceImpl</a></dt>
@@ -18027,7 +18022,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/RenderedOp.html#removeSource(org.eclipse.imagen.PlanarImage)" class="member-name-link">removeSource(PlanarImage)</a> - Method in class <a href="org/eclipse/imagen/RenderedOp.html" title="class in org.eclipse.imagen">RenderedOp</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Use <code>removeSource(Object)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Use <code>removeSource(Object)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/RenderableOp.html#removeSources()" class="member-name-link">removeSources()</a> - Method in class <a href="org/eclipse/imagen/RenderableOp.html" title="class in org.eclipse.imagen">RenderableOp</a></dt>
@@ -18813,7 +18808,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/ParameterBlockImageN.html#set(byte,java.lang.String)" class="member-name-link">set(byte, String)</a> - Method in class <a href="org/eclipse/imagen/ParameterBlockImageN.html" title="class in org.eclipse.imagen">ParameterBlockImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 - use <code>setParameter</code> instead.</div>
+<div class="deprecation-comment">as of JAI 1.1 - use <code>setParameter</code> instead.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ParameterBlockImageN.html#set(char,int)" class="member-name-link">set(char, int)</a> - Method in class <a href="org/eclipse/imagen/ParameterBlockImageN.html" title="class in org.eclipse.imagen">ParameterBlockImageN</a></dt>
@@ -18821,7 +18816,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/ParameterBlockImageN.html#set(char,java.lang.String)" class="member-name-link">set(char, String)</a> - Method in class <a href="org/eclipse/imagen/ParameterBlockImageN.html" title="class in org.eclipse.imagen">ParameterBlockImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 - use <code>setParameter</code> instead.</div>
+<div class="deprecation-comment">as of JAI 1.1 - use <code>setParameter</code> instead.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ParameterBlockImageN.html#set(double,int)" class="member-name-link">set(double, int)</a> - Method in class <a href="org/eclipse/imagen/ParameterBlockImageN.html" title="class in org.eclipse.imagen">ParameterBlockImageN</a></dt>
@@ -18829,7 +18824,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/ParameterBlockImageN.html#set(double,java.lang.String)" class="member-name-link">set(double, String)</a> - Method in class <a href="org/eclipse/imagen/ParameterBlockImageN.html" title="class in org.eclipse.imagen">ParameterBlockImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 - use <code>setParameter</code> instead.</div>
+<div class="deprecation-comment">as of JAI 1.1 - use <code>setParameter</code> instead.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ParameterBlockImageN.html#set(float,int)" class="member-name-link">set(float, int)</a> - Method in class <a href="org/eclipse/imagen/ParameterBlockImageN.html" title="class in org.eclipse.imagen">ParameterBlockImageN</a></dt>
@@ -18837,7 +18832,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/ParameterBlockImageN.html#set(float,java.lang.String)" class="member-name-link">set(float, String)</a> - Method in class <a href="org/eclipse/imagen/ParameterBlockImageN.html" title="class in org.eclipse.imagen">ParameterBlockImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 - use <code>setParameter</code> instead.</div>
+<div class="deprecation-comment">as of JAI 1.1 - use <code>setParameter</code> instead.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ParameterBlockImageN.html#set(int,int)" class="member-name-link">set(int, int)</a> - Method in class <a href="org/eclipse/imagen/ParameterBlockImageN.html" title="class in org.eclipse.imagen">ParameterBlockImageN</a></dt>
@@ -18847,7 +18842,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/ParameterBlockImageN.html#set(int,java.lang.String)" class="member-name-link">set(int, String)</a> - Method in class <a href="org/eclipse/imagen/ParameterBlockImageN.html" title="class in org.eclipse.imagen">ParameterBlockImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 - use <code>setParameter</code> instead.</div>
+<div class="deprecation-comment">as of JAI 1.1 - use <code>setParameter</code> instead.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ParameterBlockImageN.html#set(long,int)" class="member-name-link">set(long, int)</a> - Method in class <a href="org/eclipse/imagen/ParameterBlockImageN.html" title="class in org.eclipse.imagen">ParameterBlockImageN</a></dt>
@@ -18855,7 +18850,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/ParameterBlockImageN.html#set(long,java.lang.String)" class="member-name-link">set(long, String)</a> - Method in class <a href="org/eclipse/imagen/ParameterBlockImageN.html" title="class in org.eclipse.imagen">ParameterBlockImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 - use <code>setParameter</code> instead.</div>
+<div class="deprecation-comment">as of JAI 1.1 - use <code>setParameter</code> instead.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/ParameterBlockImageN.html#set(short,int)" class="member-name-link">set(short, int)</a> - Method in class <a href="org/eclipse/imagen/ParameterBlockImageN.html" title="class in org.eclipse.imagen">ParameterBlockImageN</a></dt>
@@ -18863,7 +18858,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/ParameterBlockImageN.html#set(short,java.lang.String)" class="member-name-link">set(short, String)</a> - Method in class <a href="org/eclipse/imagen/ParameterBlockImageN.html" title="class in org.eclipse.imagen">ParameterBlockImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 - use <code>setParameter</code> instead.</div>
+<div class="deprecation-comment">as of JAI 1.1 - use <code>setParameter</code> instead.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/TiledImage.html#set(java.awt.image.RenderedImage)" class="member-name-link">set(RenderedImage)</a> - Method in class <a href="org/eclipse/imagen/TiledImage.html" title="class in org.eclipse.imagen">TiledImage</a></dt>
@@ -18882,7 +18877,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/ParameterBlockImageN.html#set(java.lang.Object,java.lang.String)" class="member-name-link">set(Object, String)</a> - Method in class <a href="org/eclipse/imagen/ParameterBlockImageN.html" title="class in org.eclipse.imagen">ParameterBlockImageN</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 - use <code>setParameter</code> instead.</div>
+<div class="deprecation-comment">as of JAI 1.1 - use <code>setParameter</code> instead.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/cache/CachedTileImpl.html#setAction(org.eclipse.imagen.media.cache.ConcurrentTileCache.Actions)" class="member-name-link">setAction(ConcurrentTileCache.Actions)</a> - Method in class <a href="org/eclipse/imagen/media/cache/CachedTileImpl.html" title="class in org.eclipse.imagen.media.cache">CachedTileImpl</a></dt>
@@ -18906,7 +18901,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#setCIFPreference(java.lang.String,java.lang.String,org.eclipse.imagen.CollectionImageFactory,org.eclipse.imagen.CollectionImageFactory)" class="member-name-link">setCIFPreference(String, String, CollectionImageFactory, CollectionImageFactory)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>CIFRegistry.setPreference(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>CIFRegistry.setPreference(...)
      </code>. This is currently equivalent to <code>
      CIFRegistry.setPreference(this, operationName, productName,
      preferredCIF, otherCIF)</code></div>
@@ -19197,7 +19192,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/RenderedOp.html#setNodeSource(java.lang.Object,int)" class="member-name-link">setNodeSource(Object, int)</a> - Method in class <a href="org/eclipse/imagen/RenderedOp.html" title="class in org.eclipse.imagen">RenderedOp</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 Use <code>setSource(Object,int)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1 Use <code>setSource(Object,int)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/piecewise/SingleDimensionTransformation.html#setOffset(double)" class="member-name-link">setOffset(double)</a> - Method in class <a href="org/eclipse/imagen/media/piecewise/SingleDimensionTransformation.html" title="class in org.eclipse.imagen.media.piecewise">SingleDimensionTransformation</a></dt>
@@ -19603,7 +19598,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#setProductPreference(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">setProductPreference(String, String, String)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>setProductPreference(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>setProductPreference(...)
      </code> which specifies a <code>modeName</code> also. This is currently equivalent to <code>
      setProductPreference("rendered",
      operationName, preferredProductName, otherProductName)</code></div>
@@ -19718,7 +19713,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#setRIFPreference(java.lang.String,java.lang.String,java.awt.image.renderable.RenderedImageFactory,java.awt.image.renderable.RenderedImageFactory)" class="member-name-link">setRIFPreference(String, String, RenderedImageFactory, RenderedImageFactory)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>RIFRegistry.setPreference(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>RIFRegistry.setPreference(...)
      </code>. This is currently equivalent to <code>
      RIFRegistry.setPreference(this, operationName, productName,
      preferredRIF, otherRIF)</code></div>
@@ -19939,7 +19934,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/RenderedOp.html#setSource(org.eclipse.imagen.PlanarImage,int)" class="member-name-link">setSource(PlanarImage, int)</a> - Method in class <a href="org/eclipse/imagen/RenderedOp.html" title="class in org.eclipse.imagen">RenderedOp</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Use <code>setSource(Object, int)</code>.</div>
+<div class="deprecation-comment">as of JAI 1.1. Use <code>setSource(Object, int)</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/jiffle/runtime/AbstractJiffleRuntime.html#setSourceImage(java.lang.String,java.awt.image.RenderedImage)" class="member-name-link">setSourceImage(String, RenderedImage)</a> - Method in class <a href="org/eclipse/imagen/media/jiffle/runtime/AbstractJiffleRuntime.html" title="class in org.eclipse.imagen.media.jiffle.runtime">AbstractJiffleRuntime</a></dt>
@@ -20025,7 +20020,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/TileCache.html#setTileCapacity(int)" class="member-name-link">setTileCapacity(int)</a> - Method in interface <a href="org/eclipse/imagen/TileCache.html" title="interface in org.eclipse.imagen">TileCache</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0.</div>
+<div class="deprecation-comment">as of JAI 1.1.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/cache/ConcurrentTileCache.html#setTileComparator(java.util.Comparator)" class="member-name-link">setTileComparator(Comparator)</a> - Method in class <a href="org/eclipse/imagen/media/cache/ConcurrentTileCache.html" title="class in org.eclipse.imagen.media.cache">ConcurrentTileCache</a></dt>
@@ -20625,8 +20620,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#suppressAllProperties(java.lang.String)" class="member-name-link">suppressAllProperties(String)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of the version where the modeName is explicitly specified. This is
-     currently equivalent to <code>suppressAllProperties("rendered", ...)</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of the version where the modeName is explicitly specified. This is currently
+     equivalent to <code>suppressAllProperties("rendered", ...)</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/ConcurrentOperationRegistry.html#suppressAllProperties(java.lang.String,java.lang.String)" class="member-name-link">suppressAllProperties(String, String)</a> - Method in class <a href="org/eclipse/imagen/media/ConcurrentOperationRegistry.html" title="class in org.eclipse.imagen.media">ConcurrentOperationRegistry</a></dt>
@@ -20658,8 +20653,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#suppressProperty(java.lang.String,java.lang.String)" class="member-name-link">suppressProperty(String, String)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of the version where the modeName is explicitly specified. This is
-     currently equivalent to <code>suppressProperty("rendered", ...)</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of the version where the modeName is explicitly specified. This is currently
+     equivalent to <code>suppressProperty("rendered", ...)</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/ConcurrentOperationRegistry.html#suppressProperty(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">suppressProperty(String, String, String)</a> - Method in class <a href="org/eclipse/imagen/media/ConcurrentOperationRegistry.html" title="class in org.eclipse.imagen.media">ConcurrentOperationRegistry</a></dt>
@@ -20922,13 +20917,13 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/TiledImage.html#%3Cinit%3E(java.awt.image.SampleModel,int,int)" class="member-name-link">TiledImage(SampleModel, int, int)</a> - Constructor for class <a href="org/eclipse/imagen/TiledImage.html" title="class in org.eclipse.imagen">TiledImage</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0.</div>
+<div class="deprecation-comment">as of JAI 1.1.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/TiledImage.html#%3Cinit%3E(java.awt.Point,java.awt.image.SampleModel,int,int)" class="member-name-link">TiledImage(Point, SampleModel, int, int)</a> - Constructor for class <a href="org/eclipse/imagen/TiledImage.html" title="class in org.eclipse.imagen">TiledImage</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0.</div>
+<div class="deprecation-comment">as of JAI 1.1.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/TileFactory.html" class="type-name-link" title="interface in org.eclipse.imagen">TileFactory</a> - Interface in <a href="org/eclipse/imagen/package-summary.html">org.eclipse.imagen</a></dt>
@@ -21506,7 +21501,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#unregisterCIF(java.lang.String,java.lang.String,org.eclipse.imagen.CollectionImageFactory)" class="member-name-link">unregisterCIF(String, String, CollectionImageFactory)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>CIFRegistry.unregister(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>CIFRegistry.unregister(...)
      </code>. This is currently equivalent to <code>
      CIFRegistry.unregister(this, operationName, productName, CIF)</code></div>
 </div>
@@ -21514,7 +21509,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#unregisterCRIF(java.lang.String,java.awt.image.renderable.ContextualRenderedImageFactory)" class="member-name-link">unregisterCRIF(String, ContextualRenderedImageFactory)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>CRIFRegistry.unregister(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>CRIFRegistry.unregister(...)
      </code>. This is currently equivalent to <code>
      CRIFRegistry.unregister(this, operationName, productName, CRIF)</code></div>
 </div>
@@ -21536,14 +21531,14 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#unregisterOperationDescriptor(java.lang.String)" class="member-name-link">unregisterOperationDescriptor(String)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>unregisterDescriptor(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>unregisterDescriptor(...)
         </code> which accepts an <code>OperationDescriptor</code> and not a <code>operationName</code>.</div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#unregisterRIF(java.lang.String,java.lang.String,java.awt.image.renderable.RenderedImageFactory)" class="member-name-link">unregisterRIF(String, String, RenderedImageFactory)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>RIFRegistry.unregister(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>RIFRegistry.unregister(...)
      </code>. This is currently equivalent to <code>
      RIFRegistry.unregister(this, operationName, productName, RIF)</code></div>
 </div>
@@ -21555,7 +21550,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#unsetCIFPreference(java.lang.String,java.lang.String,org.eclipse.imagen.CollectionImageFactory,org.eclipse.imagen.CollectionImageFactory)" class="member-name-link">unsetCIFPreference(String, String, CollectionImageFactory, CollectionImageFactory)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>CIFRegistry.unsetPreference(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>CIFRegistry.unsetPreference(...)
      </code>. This is currently equivalent to <code>
      CIFRegistry.unsetPreference(this, operationName, productName,
      preferredCIF, otherCIF)</code></div>
@@ -21586,7 +21581,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#unsetProductPreference(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">unsetProductPreference(String, String, String)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>unsetProductPreference(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>unsetProductPreference(...)
      </code> which specifies a <code>modeName</code> also. This is currently equivalent to <code>
      unsetProductPreference("rendered",
      operationName, preferredProductName, otherProductName)</code></div>
@@ -21601,7 +21596,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationRegistry.html#unsetRIFPreference(java.lang.String,java.lang.String,java.awt.image.renderable.RenderedImageFactory,java.awt.image.renderable.RenderedImageFactory)" class="member-name-link">unsetRIFPreference(String, String, RenderedImageFactory, RenderedImageFactory)</a> - Method in class <a href="org/eclipse/imagen/OperationRegistry.html" title="class in org.eclipse.imagen">OperationRegistry</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>RIFRegistry.unsetPreference(...)
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>RIFRegistry.unsetPreference(...)
      </code>. This is currently equivalent to <code>
      RIFRegistry.unsetPreference(this, operationName, productName,
      preferredRIF, otherRIF)</code></div>
@@ -21744,13 +21739,13 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptor.html#validateArguments(java.awt.image.renderable.ParameterBlock,java.lang.StringBuffer)" class="member-name-link">validateArguments(ParameterBlock, StringBuffer)</a> - Method in interface <a href="org/eclipse/imagen/OperationDescriptor.html" title="interface in org.eclipse.imagen">OperationDescriptor</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>validateArguments("rendered", ...)</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>validateArguments("rendered", ...)</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#validateArguments(java.awt.image.renderable.ParameterBlock,java.lang.StringBuffer)" class="member-name-link">validateArguments(ParameterBlock, StringBuffer)</a> - Method in class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>validateArguments("rendered", ...)</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>validateArguments("rendered", ...)</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/artifacts/ArtifactsFilterDescriptor.html#validateArguments(java.lang.String,java.awt.image.renderable.ParameterBlock,java.lang.StringBuffer)" class="member-name-link">validateArguments(String, ParameterBlock, StringBuffer)</a> - Method in class <a href="org/eclipse/imagen/media/artifacts/ArtifactsFilterDescriptor.html" title="class in org.eclipse.imagen.media.artifacts">ArtifactsFilterDescriptor</a></dt>
@@ -21793,13 +21788,13 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/eclipse/imagen/OperationDescriptor.html#validateRenderableArguments(java.awt.image.renderable.ParameterBlock,java.lang.StringBuffer)" class="member-name-link">validateRenderableArguments(ParameterBlock, StringBuffer)</a> - Method in interface <a href="org/eclipse/imagen/OperationDescriptor.html" title="interface in org.eclipse.imagen">OperationDescriptor</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>validateArguments("renderable", ...)</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>validateArguments("renderable", ...)</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/OperationDescriptorImpl.html#validateRenderableArguments(java.awt.image.renderable.ParameterBlock,java.lang.StringBuffer)" class="member-name-link">validateRenderableArguments(ParameterBlock, StringBuffer)</a> - Method in class <a href="org/eclipse/imagen/OperationDescriptorImpl.html" title="class in org.eclipse.imagen">OperationDescriptorImpl</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">as of ImageN 0.4.0 in favor of <code>validateArguments("renderable", ...)</code></div>
+<div class="deprecation-comment">as of JAI 1.1 in favor of <code>validateArguments("renderable", ...)</code></div>
 </div>
 </dd>
 <dt><a href="org/eclipse/imagen/media/cache/ConcurrentTileCache.Actions.html#valueAction()" class="member-name-link">valueAction()</a> - Method in enum class <a href="org/eclipse/imagen/media/cache/ConcurrentTileCache.Actions.html" title="enum class in org.eclipse.imagen.media.cache">ConcurrentTileCache.Actions</a></dt>
