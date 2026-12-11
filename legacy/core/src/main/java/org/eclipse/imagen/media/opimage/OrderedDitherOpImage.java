@@ -68,7 +68,7 @@ final class OrderedDitherOpImage extends PointOpImage {
     private static final int DITHER_LUT_CACHE_LENGTH_MAX = 4;
 
     /** A cache of <code>SoftReference</code>s to <code>DitherLUT</code> inner class instances. */
-    private static Vector<SoftReference<DitherLUT>> ditherLUTCache = new Vector<>(0, DITHER_LUT_CACHE_LENGTH_MAX);
+    private static final Vector<SoftReference<DitherLUT>> ditherLUTCache = new Vector<>(0, DITHER_LUT_CACHE_LENGTH_MAX);
 
     /** Flag indicating the implementation to be used. */
     private int odType = TYPE_OD_GENERAL;
@@ -424,7 +424,7 @@ final class OrderedDitherOpImage extends PointOpImage {
      * For byte data only, initialize the dither lookup table if it is small enough and set the type of ordered dither
      * implementation to use.
      */
-    private synchronized void initializeDitherLUT() {
+    private void initializeDitherLUT() {
         // Check whether a DitherLUT may be used.
         if (numBands * maskHeight * maskWidth * 256 > DITHER_LUT_LENGTH_MAX) {
             odType = TYPE_OD_GENERAL; // NB: This is superfluous.
@@ -435,32 +435,34 @@ final class OrderedDitherOpImage extends PointOpImage {
         // optimized cases so set the type flag accordingly.
         odType = numBands == 3 ? TYPE_OD_BYTE_LUT_3BAND : TYPE_OD_BYTE_LUT_NBAND;
 
-        // Check whether an equivalent DitherLUT object already exists.
-        int index = 0;
-        while (index < ditherLUTCache.size()) {
-            SoftReference<DitherLUT> lutRef = ditherLUTCache.get(index);
-            DitherLUT lut = lutRef.get();
-            if (lut == null) {
-                // The reference has been cleared: remove the Vector element
-                // but do not increment the loop index.
-                ditherLUTCache.remove(index);
-            } else {
-                if (lut.equals(dims, mults, maskDataByte)) {
-                    // Found an equivalent DitherLUT so use it and exit loop.
-                    odLUT = lut;
-                    break;
+        synchronized (ditherLUTCache) {
+            // Check whether an equivalent DitherLUT object already exists.
+            int index = 0;
+            while (index < ditherLUTCache.size()) {
+                SoftReference<DitherLUT> lutRef = ditherLUTCache.get(index);
+                DitherLUT lut = lutRef.get();
+                if (lut == null) {
+                    // The reference has been cleared: remove the Vector element
+                    // but do not increment the loop index.
+                    ditherLUTCache.remove(index);
+                } else {
+                    if (lut.equals(dims, mults, maskDataByte)) {
+                        // Found an equivalent DitherLUT so use it and exit loop.
+                        odLUT = lut;
+                        break;
+                    }
+                    // Move on to the next Vector element.
+                    index++;
                 }
-                // Move on to the next Vector element.
-                index++;
             }
-        }
 
-        // Create a new DitherLUT if an equivalent one was not found.
-        if (odLUT == null) {
-            odLUT = new DitherLUT(dims, mults, maskDataByte);
-            // Cache a reference to the DitherLUT if there is room.
-            if (ditherLUTCache.size() < DITHER_LUT_CACHE_LENGTH_MAX) {
-                ditherLUTCache.add(new SoftReference<>(odLUT));
+            // Create a new DitherLUT if an equivalent one was not found.
+            if (odLUT == null) {
+                odLUT = new DitherLUT(dims, mults, maskDataByte);
+                // Cache a reference to the DitherLUT if there is room.
+                if (ditherLUTCache.size() < DITHER_LUT_CACHE_LENGTH_MAX) {
+                    ditherLUTCache.add(new SoftReference<>(odLUT));
+                }
             }
         }
     }
