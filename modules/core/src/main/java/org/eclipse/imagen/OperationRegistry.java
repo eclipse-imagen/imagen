@@ -1590,6 +1590,7 @@ public class OperationRegistry implements Externalizable {
      * @deprecated as of ImageN 0.4.0 in favor of <code>registerDescriptor(odesc)</code>
      * @see #registerDescriptor(RegistryElementDescriptor) registerDescriptor - for list of exceptions thrown.
      */
+    @Deprecated
     public void registerOperationDescriptor(OperationDescriptor odesc, String operationName) {
         registerDescriptor(odesc);
     }
@@ -1602,6 +1603,7 @@ public class OperationRegistry implements Externalizable {
      * 	</code> which accepts an <code>OperationDescriptor</code> and not a <code>operationName</code>.
      * @see #unregisterDescriptor(RegistryElementDescriptor) unregisterDescriptor - for list of exceptions thrown.
      */
+    @Deprecated
     public void unregisterOperationDescriptor(String operationName) {
 
         String[] operationModes = RegistryMode.getModeNames(OperationDescriptor.class);
@@ -1625,6 +1627,7 @@ public class OperationRegistry implements Externalizable {
      *     specified.
      * @see #getDescriptor(Class, String)
      */
+    @Deprecated
     public OperationDescriptor getOperationDescriptor(String operationName) {
         return (OperationDescriptor) getDescriptor(OperationDescriptor.class, operationName);
     }
@@ -1638,6 +1641,7 @@ public class OperationRegistry implements Externalizable {
      *     currently equivalent to <code>new Vector(getDescriptors(OperationDescriptor.class))</code>
      * @see #getDescriptors(Class)
      */
+    @Deprecated
     public Vector getOperationDescriptors() {
         List<?> list = getDescriptors(OperationDescriptor.class);
 
@@ -1652,6 +1656,7 @@ public class OperationRegistry implements Externalizable {
      * 	OperationDescriptor.class)</code>.
      * @see #getDescriptorNames(Class)
      */
+    @Deprecated
     public String[] getOperationNames() {
         return getDescriptorNames(OperationDescriptor.class);
     }
@@ -1670,6 +1675,7 @@ public class OperationRegistry implements Externalizable {
      * @see #registerFactory registerFactory - for list of exceptions thrown.
      * @see RIFRegistry#register
      */
+    @Deprecated
     public void registerRIF(String operationName, String productName, RenderedImageFactory RIF) {
 
         registerFactory(RenderedRegistryMode.MODE_NAME, operationName, productName, RIF);
@@ -1687,6 +1693,7 @@ public class OperationRegistry implements Externalizable {
      * @see #unregisterFactory unregisterFactory - for list of exceptions thrown.
      * @see RIFRegistry#unregister
      */
+    @Deprecated
     public void unregisterRIF(String operationName, String productName, RenderedImageFactory RIF) {
 
         unregisterFactory(RenderedRegistryMode.MODE_NAME, operationName, productName, RIF);
@@ -1703,6 +1710,7 @@ public class OperationRegistry implements Externalizable {
      * @see #registerFactory registerFactory - for list of exceptions thrown.
      * @see CRIFRegistry#register
      */
+    @Deprecated
     public void registerCRIF(String operationName, ContextualRenderedImageFactory CRIF) {
 
         registerFactory(RenderableRegistryMode.MODE_NAME, operationName, null, CRIF);
@@ -1719,6 +1727,7 @@ public class OperationRegistry implements Externalizable {
      * @see #unregisterFactory unregisterFactory - for list of exceptions thrown.
      * @see CRIFRegistry#unregister
      */
+    @Deprecated
     public void unregisterCRIF(String operationName, ContextualRenderedImageFactory CRIF) {
 
         unregisterFactory(RenderableRegistryMode.MODE_NAME, operationName, null, CRIF);
@@ -1736,6 +1745,7 @@ public class OperationRegistry implements Externalizable {
      * @see #registerFactory registerFactory - for list of exceptions thrown.
      * @see CIFRegistry#register
      */
+    @Deprecated
     public void registerCIF(String operationName, String productName, CollectionImageFactory CIF) {
 
         registerFactory(CollectionRegistryMode.MODE_NAME, operationName, productName, CIF);
@@ -1753,6 +1763,7 @@ public class OperationRegistry implements Externalizable {
      * @see #unregisterFactory unregisterFactory - for list of exceptions thrown.
      * @see CIFRegistry#unregister
      */
+    @Deprecated
     public void unregisterCIF(String operationName, String productName, CollectionImageFactory CIF) {
 
         unregisterFactory(CollectionRegistryMode.MODE_NAME, operationName, productName, CIF);
@@ -1773,6 +1784,7 @@ public class OperationRegistry implements Externalizable {
      *     operationName, preferredProductName, otherProductName)</code>
      * @see #setProductPreference setProductPreference - for list of exceptions thrown.
      */
+    @Deprecated
     public void setProductPreference(String operationName, String preferredProductName, String otherProductName) {
 
         setProductPreference(RenderedRegistryMode.MODE_NAME, operationName, preferredProductName, otherProductName);
@@ -1790,6 +1802,7 @@ public class OperationRegistry implements Externalizable {
      *     operationName, preferredProductName, otherProductName)</code>
      * @see #unsetProductPreference unsetProductPreference - for list of exceptions thrown.
      */
+    @Deprecated
     public void unsetProductPreference(String operationName, String preferredProductName, String otherProductName) {
 
         unsetProductPreference(RenderedRegistryMode.MODE_NAME, operationName, preferredProductName, otherProductName);
@@ -1804,6 +1817,7 @@ public class OperationRegistry implements Externalizable {
      *     clearProductPreferences("rendered", operationName)</code>
      * @see #clearProductPreferences clearProductPreferences - for list of exceptions thrown.
      */
+    @Deprecated
     public void clearProductPreferences(String operationName) {
 
         clearProductPreferences(RenderedRegistryMode.MODE_NAME, operationName);
@@ -1820,6 +1834,7 @@ public class OperationRegistry implements Externalizable {
      *     getProductPreferences("rendered", operationName)</code>
      * @see #getProductPreferences getProductPreferences - for list of exceptions thrown.
      */
+    @Deprecated
     public String[][] getProductPreferences(String operationName) {
 
         return getProductPreferences(RenderedRegistryMode.MODE_NAME, operationName);
@@ -1838,6 +1853,7 @@ public class OperationRegistry implements Externalizable {
      *     getOrderedProductList("rendered", operationName)</code>
      * @see #getOrderedProductList getOrderedProductList - for list of exceptions thrown.
      */
+    @Deprecated
     public Vector getOrderedProductList(String operationName) {
 
         return getOrderedProductList(RenderedRegistryMode.MODE_NAME, operationName);
@@ -1860,6 +1876,7 @@ public class OperationRegistry implements Externalizable {
      * @see #setFactoryPreference setFactoryPreference - for list of exceptions thrown.
      * @see RIFRegistry#setPreference
      */
+    @Deprecated
     public void setRIFPreference(
             String operationName,
             String productName,
@@ -1884,6 +1901,7 @@ public class OperationRegistry implements Externalizable {
      * @see #setFactoryPreference setFactoryPreference - for list of exceptions thrown.
      * @see CIFRegistry#setPreference
      */
+    @Deprecated
     public void setCIFPreference(
             String operationName,
             String productName,
@@ -1907,6 +1925,7 @@ public class OperationRegistry implements Externalizable {
      * @see #unsetFactoryPreference unsetFactoryPreference - for list of exceptions thrown.
      * @see RIFRegistry#unsetPreference
      */
+    @Deprecated
     public void unsetRIFPreference(
             String operationName,
             String productName,
@@ -1930,6 +1949,7 @@ public class OperationRegistry implements Externalizable {
      * @see #unsetFactoryPreference unsetFactoryPreference - for list of exceptions thrown.
      * @see CIFRegistry#unsetPreference
      */
+    @Deprecated
     public void unsetCIFPreference(
             String operationName,
             String productName,
@@ -1951,6 +1971,7 @@ public class OperationRegistry implements Externalizable {
      * @see #clearFactoryPreferences clearFactoryPreferences - for list of exceptions thrown.
      * @see RIFRegistry#clearPreferences
      */
+    @Deprecated
     public void clearRIFPreferences(String operationName, String productName) {
 
         clearFactoryPreferences(RenderedRegistryMode.MODE_NAME, operationName, productName);
@@ -1968,6 +1989,7 @@ public class OperationRegistry implements Externalizable {
      * @see #clearFactoryPreferences clearFactoryPreferences - for list of exceptions thrown.
      * @see CIFRegistry#clearPreferences
      */
+    @Deprecated
     public void clearCIFPreferences(String operationName, String productName) {
 
         clearFactoryPreferences(CollectionRegistryMode.MODE_NAME, operationName, productName);
@@ -1985,6 +2007,7 @@ public class OperationRegistry implements Externalizable {
      * @see RIFRegistry#clearPreferences
      * @see CIFRegistry#clearPreferences
      */
+    @Deprecated
     public void clearOperationPreferences(String operationName, String productName) {
 
         String[] operationModes = RegistryMode.getModeNames(OperationDescriptor.class);
@@ -2017,6 +2040,7 @@ public class OperationRegistry implements Externalizable {
      * @see #getOrderedFactoryList getOrderedFactoryList - for list of exceptions thrown.
      * @see RIFRegistry#getOrderedList
      */
+    @Deprecated
     public Vector getOrderedRIFList(String operationName, String productName) {
 
         List<?> list = getOrderedFactoryList(RenderedRegistryMode.MODE_NAME, operationName, productName);
@@ -2040,6 +2064,7 @@ public class OperationRegistry implements Externalizable {
      * @see #getOrderedFactoryList getOrderedFactoryList - for list of exceptions thrown.
      * @see CIFRegistry#getOrderedList
      */
+    @Deprecated
     public Vector getOrderedCIFList(String operationName, String productName) {
 
         List<?> list = getOrderedFactoryList(CollectionRegistryMode.MODE_NAME, operationName, productName);
@@ -2068,6 +2093,7 @@ public class OperationRegistry implements Externalizable {
      *     operationName, paramBlock, renderHints))</code>
      * @see RIFRegistry#create
      */
+    @Deprecated
     public PlanarImage create(String operationName, ParameterBlock paramBlock, RenderingHints renderHints) {
         return PlanarImage.wrapRenderedImage(RIFRegistry.create(this, operationName, paramBlock, renderHints));
     }
@@ -2085,6 +2111,7 @@ public class OperationRegistry implements Externalizable {
      *     operationName)</code>
      * @see CRIFRegistry#get
      */
+    @Deprecated
     public ContextualRenderedImageFactory createRenderable(String operationName, ParameterBlock paramBlock) {
 
         return CRIFRegistry.get(this, operationName);
@@ -2107,6 +2134,7 @@ public class OperationRegistry implements Externalizable {
      *     CIFRegistry.create(this, operationName, args, hints))</code>
      * @see CIFRegistry#create
      */
+    @Deprecated
     public CollectionImage createCollection(String operationName, ParameterBlock args, RenderingHints hints) {
         return CIFRegistry.create(this, operationName, args, hints);
     }
@@ -2121,6 +2149,7 @@ public class OperationRegistry implements Externalizable {
      * clearPropertyState("rendered")</code>
      * @see #clearPropertyState
      */
+    @Deprecated
     public void clearPropertyState() {
 
         clearPropertyState(RenderedRegistryMode.MODE_NAME);
@@ -2136,6 +2165,7 @@ public class OperationRegistry implements Externalizable {
      *     currently equivalent to <code>addPropertyGenerator("rendered", ...)</code>
      * @see #addPropertyGenerator addPropertyGenerator - for list of exceptions thrown.
      */
+    @Deprecated
     public void addPropertyGenerator(String operationName, PropertyGenerator generator) {
 
         addPropertyGenerator(RenderedRegistryMode.MODE_NAME, operationName, generator);
@@ -2151,6 +2181,7 @@ public class OperationRegistry implements Externalizable {
      *     currently equivalent to <code>removePropertyGenerator("rendered", ...)</code>
      * @see #removePropertyGenerator removePropertyGenerator - for list of exceptions thrown.
      */
+    @Deprecated
     public void removePropertyGenerator(String operationName, PropertyGenerator generator) {
 
         removePropertyGenerator(RenderedRegistryMode.MODE_NAME, operationName, generator);
@@ -2166,6 +2197,7 @@ public class OperationRegistry implements Externalizable {
      *     currently equivalent to <code>suppressProperty("rendered", ...)</code>
      * @see #suppressProperty suppressProperty - for list of exceptions thrown.
      */
+    @Deprecated
     public void suppressProperty(String operationName, String propertyName) {
 
         suppressProperty(RenderedRegistryMode.MODE_NAME, operationName, propertyName);
@@ -2180,6 +2212,7 @@ public class OperationRegistry implements Externalizable {
      *     currently equivalent to <code>suppressAllProperties("rendered", ...)</code>
      * @see #suppressAllProperties suppressAllProperties - for list of exceptions thrown.
      */
+    @Deprecated
     public void suppressAllProperties(String operationName) {
 
         suppressAllProperties(RenderedRegistryMode.MODE_NAME, operationName);
@@ -2197,6 +2230,7 @@ public class OperationRegistry implements Externalizable {
      *     currently equivalent to <code>copyPropertyFromSource("rendered", ...)</code>
      * @see #copyPropertyFromSource copyPropertyFromSource - for list of exceptions thrown.
      */
+    @Deprecated
     public void copyPropertyFromSource(String operationName, String propertyName, int sourceIndex) {
 
         copyPropertyFromSource(RenderedRegistryMode.MODE_NAME, operationName, propertyName, sourceIndex);
@@ -2212,6 +2246,7 @@ public class OperationRegistry implements Externalizable {
      *     currently equivalent to <code>getGeneratedPropertyNames("rendered", ...)</code>
      * @see #getGeneratedPropertyNames getGeneratedPropertyNames - for list of exceptions thrown.
      */
+    @Deprecated
     public String[] getGeneratedPropertyNames(String operationName) {
 
         return getGeneratedPropertyNames(RenderedRegistryMode.MODE_NAME, operationName);
@@ -2227,6 +2262,7 @@ public class OperationRegistry implements Externalizable {
      * @deprecated as of ImageN 0.4.0 in favor <code>RIFRegistry.getPropertySource(op)</code>
      * @see RIFRegistry#getPropertySource #getPropertySource - for list of exceptions thrown.
      */
+    @Deprecated
     public PropertySource getPropertySource(RenderedOp op) {
 
         return RIFRegistry.getPropertySource(op);
@@ -2242,6 +2278,7 @@ public class OperationRegistry implements Externalizable {
      * @deprecated as of ImageN 0.4.0 in favor <code>CRIFRegistry.getPropertySource(op)</code>
      * @see CRIFRegistry#getPropertySource
      */
+    @Deprecated
     public PropertySource getPropertySource(RenderableOp op) {
 
         return CRIFRegistry.getPropertySource(op);

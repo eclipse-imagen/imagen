@@ -217,6 +217,7 @@ public interface OperationDescriptor extends RegistryElementDescriptor {
      *     its own <code>PropertyGenerator</code>s.
      * @deprecated as of ImageN 0.4.0 in favor of the equivalent method that specifies the mode name.
      */
+    @Deprecated
     PropertyGenerator[] getPropertyGenerators();
 
     /** ******************** Rendered Mode Methods (deprecated) ******** */
@@ -232,6 +233,7 @@ public interface OperationDescriptor extends RegistryElementDescriptor {
      *
      * @deprecated as of ImageN 0.4.0 in favor of <code>isModeSupported("rendered")</code>
      */
+    @Deprecated
     boolean isRenderedSupported();
 
     /**
@@ -240,6 +242,7 @@ public interface OperationDescriptor extends RegistryElementDescriptor {
      *
      * @deprecated as of ImageN 0.4.0 in favor of <code>getSourceClasses("rendered")</code>
      */
+    @Deprecated
     Class[] getSourceClasses();
 
     /**
@@ -249,6 +252,7 @@ public interface OperationDescriptor extends RegistryElementDescriptor {
      *
      * @deprecated as of ImageN 0.4.0 in favor of <code>getDestClass("rendered")</code>
      */
+    @Deprecated
     Class getDestClass();
 
     /**
@@ -271,6 +275,7 @@ public interface OperationDescriptor extends RegistryElementDescriptor {
      * @param msg A string that may contain error messages.
      * @deprecated as of ImageN 0.4.0 in favor of <code>validateArguments("rendered", ...)</code>
      */
+    @Deprecated
     boolean validateArguments(ParameterBlock args, StringBuffer msg);
 
     /** ******************* Renderable Mode Methods (deprecated) ******* */
@@ -286,6 +291,7 @@ public interface OperationDescriptor extends RegistryElementDescriptor {
      *
      * @deprecated as of ImageN 0.4.0 in favor of <code>isModeSupported("renderable")</code>
      */
+    @Deprecated
     boolean isRenderableSupported();
 
     /**
@@ -295,6 +301,7 @@ public interface OperationDescriptor extends RegistryElementDescriptor {
      *
      * @deprecated as of ImageN 0.4.0 in favor of <code>getSourceClasses("renderable")</code>
      */
+    @Deprecated
     Class[] getRenderableSourceClasses();
 
     /**
@@ -304,6 +311,7 @@ public interface OperationDescriptor extends RegistryElementDescriptor {
      *
      * @deprecated as of ImageN 0.4.0 in favor of <code>getDestClass("renderable")</code>
      */
+    @Deprecated
     Class getRenderableDestClass();
 
     /**
@@ -329,6 +337,7 @@ public interface OperationDescriptor extends RegistryElementDescriptor {
      * @param msg A string that may contain error messages.
      * @deprecated as of ImageN 0.4.0 in favor of <code>validateArguments("renderable", ...)</code>
      */
+    @Deprecated
     boolean validateRenderableArguments(ParameterBlock args, StringBuffer msg);
 
     /** ********************** Parameter Methods (deprecated) ********** */
@@ -340,6 +349,7 @@ public interface OperationDescriptor extends RegistryElementDescriptor {
      *      getParameterListDescriptor(modeName).getNumParameters()</code> This will for the time being return the above
      *     value for modeName = getSupportedModes()[0]
      */
+    @Deprecated
     int getNumParameters();
 
     /**
@@ -350,6 +360,7 @@ public interface OperationDescriptor extends RegistryElementDescriptor {
      *      getParameterListDescriptor(modeName).getParamClasses()</code> This will for the time being return the above
      *     value for modeName = getSupportedModes()[0]
      */
+    @Deprecated
     Class[] getParamClasses();
 
     /**
@@ -360,6 +371,7 @@ public interface OperationDescriptor extends RegistryElementDescriptor {
      *      getParameterListDescriptor(modeName).getParamNames()</code> This will for the time being return the above
      *     value for modeName = getSupportedModes()[0]
      */
+    @Deprecated
     String[] getParamNames();
 
     /**
@@ -373,6 +385,7 @@ public interface OperationDescriptor extends RegistryElementDescriptor {
      *      getParameterListDescriptor(modeName).getParamDefaults()</code> This will for the time being return the above
      *     value for modeName = getSupportedModes()[0]
      */
+    @Deprecated
     Object[] getParamDefaults();
 
     /**
@@ -387,6 +400,7 @@ public interface OperationDescriptor extends RegistryElementDescriptor {
      *      getParameterListDescriptor(modeName).getParamDefaultValue()</code> This will for the time being return the
      *     above value for modeName = getSupportedModes()[0]
      */
+    @Deprecated
     Object getParamDefaultValue(int index);
 
     /**
@@ -406,6 +420,7 @@ public interface OperationDescriptor extends RegistryElementDescriptor {
      *      getParameterListDescriptor(modeName).getParamValueRange()</code> This will for the time being return
      *     "getMinValue" of the above return value for modeName = getSupportedModes()[0]
      */
+    @Deprecated
     Number getParamMinValue(int index);
 
     /**
@@ -425,5 +440,6 @@ public interface OperationDescriptor extends RegistryElementDescriptor {
      *      getParameterListDescriptor(modeName).getParamValueRange()</code> This will for the time being return
      *     "getMaxValue" of the above return value for modeName = getSupportedModes()[0]
      */
+    @Deprecated
     Number getParamMaxValue(int index);
 }

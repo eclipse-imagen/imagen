@@ -65,6 +65,7 @@ public final class PerspectiveTransform implements Cloneable, Serializable {
      *
      * @deprecated as of ImageN 0.4.0 Use PerspectiveTransform(double[][]) instead.
      */
+    @Deprecated
     public PerspectiveTransform(
             float m00, float m01, float m02, float m10, float m11, float m12, float m20, float m21, float m22) {
         this.m00 = m00;
@@ -83,6 +84,7 @@ public final class PerspectiveTransform implements Cloneable, Serializable {
      *
      * @deprecated as of ImageN 0.4.0 Use PerspectiveTransform(double[][]) instead.
      */
+    @Deprecated
     public PerspectiveTransform(
             double m00,
             double m01,
@@ -112,6 +114,7 @@ public final class PerspectiveTransform implements Cloneable, Serializable {
      * @throws ArrayIndexOutOfBoundsException if flatmatrix is too small
      * @deprecated as of ImageN 0.4.0 Use PerspectiveTransform(double[][]) instead.
      */
+    @Deprecated
     public PerspectiveTransform(float[] flatmatrix) {
         if (flatmatrix == null) {
             throw new IllegalArgumentException("The input argument(s) may not be null.");
@@ -135,6 +138,7 @@ public final class PerspectiveTransform implements Cloneable, Serializable {
      * @throws ArrayIndexOutOfBoundsException if matrix is too small
      * @deprecated as of ImageN 0.4.0 Use PerspectiveTransform(double[][]) instead.
      */
+    @Deprecated
     public PerspectiveTransform(float[][] matrix) {
         if (matrix == null) {
             throw new IllegalArgumentException("The input argument(s) may not be null.");
@@ -159,6 +163,7 @@ public final class PerspectiveTransform implements Cloneable, Serializable {
      * @throws ArrayIndexOutOfBoundsException if flatmatrix is too small
      * @deprecated as of ImageN 0.4.0 Use PerspectiveTransform(double[][]) instead.
      */
+    @Deprecated
     public PerspectiveTransform(double[] flatmatrix) {
         if (flatmatrix == null) {
             throw new IllegalArgumentException("The input argument(s) may not be null.");
@@ -468,6 +473,7 @@ public final class PerspectiveTransform implements Cloneable, Serializable {
      * @throws ArrayIndexOutOfBoundsException if flatmatrix is too small
      * @deprecated as of ImageN 0.4.0 Use double[][] getMatrix(double[][] matrix) instead.
      */
+    @Deprecated
     public double[] getMatrix(double[] flatmatrix) {
         if (flatmatrix == null) {
             flatmatrix = new double[9];
@@ -791,6 +797,7 @@ public final class PerspectiveTransform implements Cloneable, Serializable {
      *
      * @deprecated as of ImageN 0.4.0 Use double[][] getMatrix(double[][] matrix) instead.
      */
+    @Deprecated
     public void setTransform(
             float m00, float m10, float m20, float m01, float m11, float m21, float m02, float m12, float m22) {
         this.m00 = (double) m00;

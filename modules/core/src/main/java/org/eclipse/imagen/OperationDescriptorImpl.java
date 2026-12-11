@@ -972,6 +972,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @see OperationDescriptorImpl#OperationDescriptorImpl(String[][], String[], String[], Class [][], String[], Class
      *     [], Object[], Object[])
      */
+    @Deprecated
     public OperationDescriptorImpl(
             String[][] resources,
             Class[] sourceClasses,
@@ -1036,6 +1037,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @see OperationDescriptorImpl#OperationDescriptorImpl(String[][], String[], int, String[], Class [], Object[],
      *     Object[])
      */
+    @Deprecated
     public OperationDescriptorImpl(
             String[][] resources, int numSources, Class[] paramClasses, String[] paramNames, Object[] paramDefaults) {
         this.deprecated = true;
@@ -1080,6 +1082,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @see OperationDescriptorImpl#OperationDescriptorImpl(String[][], String[], String[], Class [][], String[], Class
      *     [], Object[], Object[])
      */
+    @Deprecated
     public OperationDescriptorImpl(String[][] resources, Class[] sourceClasses) {
         this(resources, sourceClasses, null, null, null, null);
     }
@@ -1105,6 +1108,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @see OperationDescriptorImpl#OperationDescriptorImpl(String[][], String[], String[], Class [][], String[], Class
      *     [], Object[], Object[])
      */
+    @Deprecated
     public OperationDescriptorImpl(String[][] resources, Class[] sourceClasses, Class[] renderableSourceClasses) {
         this(resources, sourceClasses, renderableSourceClasses, null, null, null);
     }
@@ -1124,6 +1128,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @see OperationDescriptorImpl#OperationDescriptorImpl(String[][], String[], int, String[], Class [], Object[],
      *     Object[])
      */
+    @Deprecated
     public OperationDescriptorImpl(
             String[][] resources, Class[] paramClasses, String[] paramNames, Object[] paramDefaults) {
         this(resources, null, null, paramClasses, paramNames, paramDefaults);
@@ -1144,6 +1149,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @see OperationDescriptorImpl#OperationDescriptorImpl(String[][], String[], int, String[], Class [], Object[],
      *     Object[])
      */
+    @Deprecated
     public OperationDescriptorImpl(String[][] resources, int numSources) {
         this(resources, numSources, null, null, null);
     }
@@ -1158,6 +1164,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @deprecated as of ImageN 0.4.0 in favor of the equivalent method that specifies the mode name.
      * @see #getPropertyGenerators
      */
+    @Deprecated
     public PropertyGenerator[] getPropertyGenerators() {
         return deprecated ? null : getPropertyGenerators("rendered");
     }
@@ -1169,6 +1176,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @deprecated as of ImageN 0.4.0 in favor of <code>isModeSupported("rendered")</code>
      * @see #isModeSupported
      */
+    @Deprecated
     public boolean isRenderedSupported() {
         return deprecated ? true : isModeSupported("rendered");
     }
@@ -1181,6 +1189,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @throws IllegalArgumentException if the <code>rendered</code> mode is not supported.
      * @see #getSourceClasses
      */
+    @Deprecated
     public Class[] getSourceClasses() {
         return getSourceClasses("rendered");
     }
@@ -1193,6 +1202,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @deprecated as of ImageN 0.4.0 in favor of <code>getDestClass("rendered")</code>
      * @see #getDestClass
      */
+    @Deprecated
     public Class getDestClass() {
         if (deprecated) {
             return (isRenderedSupported() ? java.awt.image.RenderedImage.class : null);
@@ -1215,6 +1225,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @deprecated as of ImageN 0.4.0 in favor of <code>validateArguments("rendered", ...)</code>
      * @see #validateArguments
      */
+    @Deprecated
     public boolean validateArguments(ParameterBlock args, StringBuffer msg) {
         if (deprecated) {
             return (validateSources(args, msg) && validateParameters(args, msg));
@@ -1232,6 +1243,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @deprecated as of ImageN 0.4.0 in favor of <code>isModeSupported("renderable")</code>
      * @see #isModeSupported
      */
+    @Deprecated
     public boolean isRenderableSupported() {
         return deprecated ? false : isModeSupported("renderable");
     }
@@ -1244,6 +1256,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @throws IllegalArgumentException if the <code>renderable</code> mode is not supported.
      * @see #getSourceClasses
      */
+    @Deprecated
     public Class[] getRenderableSourceClasses() {
         return getSourceClasses("renderable");
     }
@@ -1256,6 +1269,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @deprecated as of ImageN 0.4.0 in favor of <code>getDestClass("renderable")</code>
      * @see #getDestClass
      */
+    @Deprecated
     public Class getRenderableDestClass() {
         if (deprecated) {
             return (isRenderableSupported() ? java.awt.image.renderable.RenderableImage.class : null);
@@ -1281,6 +1295,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @deprecated as of ImageN 0.4.0 in favor of <code>validateArguments("renderable", ...)</code>
      * @see #validateArguments
      */
+    @Deprecated
     public boolean validateRenderableArguments(ParameterBlock args, StringBuffer msg) {
         if (deprecated) {
             return (validateRenderableSources(args, msg) && validateParameters(args, msg));
@@ -1307,6 +1322,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      *     value for modeName = getSupportedModes()[0]
      * @see ParameterListDescriptor#getNumParameters
      */
+    @Deprecated
     public int getNumParameters() {
         return getDefaultPLD().getNumParameters();
     }
@@ -1320,6 +1336,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      *     value for modeName = getSupportedModes()[0]
      * @see ParameterListDescriptor#getParamClasses
      */
+    @Deprecated
     public Class[] getParamClasses() {
         return getDefaultPLD().getParamClasses();
     }
@@ -1333,6 +1350,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      *     value for modeName = getSupportedModes()[0]
      * @see ParameterListDescriptor#getParamNames
      */
+    @Deprecated
     public String[] getParamNames() {
         return getDefaultPLD().getParamNames();
     }
@@ -1349,6 +1367,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      *     value for modeName = getSupportedModes()[0]
      * @see ParameterListDescriptor#getParamDefaults
      */
+    @Deprecated
     public Object[] getParamDefaults() {
         return getDefaultPLD().getParamDefaults();
     }
@@ -1366,6 +1385,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      *     the above value for modeName = getSupportedModes()[0]
      * @see ParameterListDescriptor#getParamDefaultValue
      */
+    @Deprecated
     public Object getParamDefaultValue(int index) {
         return getDefaultPLD().getParamDefaultValue(paramNames[index]);
     }
@@ -1399,6 +1419,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @see ParameterListDescriptor#getEnumeratedParameterValues
      * @see ParameterListDescriptor#isParameterValueValid
      */
+    @Deprecated
     public Number getParamMinValue(int index) {
         return null;
     }
@@ -1431,6 +1452,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * @see ParameterListDescriptor#getEnumeratedParameterValues
      * @see ParameterListDescriptor#isParameterValueValid
      */
+    @Deprecated
     public Number getParamMaxValue(int index) {
         return null;
     }
@@ -1447,6 +1469,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * 	validateSources("rendered", ...)</code>
      * @see #validateSources
      */
+    @Deprecated
     protected boolean validateSources(ParameterBlock args, StringBuffer msg) {
         if (deprecated) {
             return (isRenderedSupported() && validateSources(getSourceClasses(), args, msg));
@@ -1467,6 +1490,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * 	validateSources("renderable", ...)</code>
      * @see #validateSources
      */
+    @Deprecated
     protected boolean validateRenderableSources(ParameterBlock args, StringBuffer msg) {
         if (deprecated) {
             return (isRenderableSupported() && validateSources(getRenderableSourceClasses(), args, msg));
@@ -1497,6 +1521,7 @@ public abstract class OperationDescriptorImpl implements OperationDescriptor, ja
      * 	validateParameters(getSupportedModes()[0], ...)</code>
      * @see #validateParameters
      */
+    @Deprecated
     protected boolean validateParameters(ParameterBlock args, StringBuffer msg) {
         return validateParameters(getDefaultPLD(), args, msg);
     }

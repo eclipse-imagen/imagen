@@ -139,6 +139,7 @@ public interface TileCache {
      * @param tileCapacity The new capacity, in tiles.
      * @deprecated as of ImageN 0.4.0.
      */
+    @Deprecated
     void setTileCapacity(int tileCapacity);
 
     /**
@@ -147,6 +148,7 @@ public interface TileCache {
      *
      * @deprecated as of ImageN 0.4.0.
      */
+    @Deprecated
     int getTileCapacity();
 
     /**

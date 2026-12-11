@@ -591,6 +591,7 @@ public class ImageN implements AutoCloseable {
      *
      * @deprecated as of ImageN 0.4.0 Refer to createTileCache(long memCapacity).
      */
+    @Deprecated
     public static TileCache createTileCache(int tileCapacity, long memCapacity) {
         if (memCapacity < 0) {
             throw new IllegalArgumentException("TileCache capacity must be a non-negative number.");
@@ -1043,6 +1044,7 @@ public class ImageN implements AutoCloseable {
      * @param param2 The <code>int</code> parameter.
      * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
      */
+    @Deprecated
     public static RenderedOp create(String opName, Object param1, int param2) {
         ParameterBlock args = new ParameterBlock();
         args.add(param1);
@@ -1059,6 +1061,7 @@ public class ImageN implements AutoCloseable {
      * @param param3 The third <code>Object</code> parameter.
      * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
      */
+    @Deprecated
     public static RenderedOp create(String opName, Object param1, Object param2, Object param3) {
         ParameterBlock args = new ParameterBlock();
         args.add(param1);
@@ -1076,6 +1079,7 @@ public class ImageN implements AutoCloseable {
      * @param param3 The <code>Object</code> parameter.
      * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
      */
+    @Deprecated
     public static RenderedOp create(String opName, int param1, int param2, Object param3) {
         ParameterBlock args = new ParameterBlock();
         args.add(param1);
@@ -1094,6 +1098,7 @@ public class ImageN implements AutoCloseable {
      * @param param4 The fourth <code>Object</code> parameter.
      * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
      */
+    @Deprecated
     public static RenderedOp create(String opName, Object param1, Object param2, Object param3, Object param4) {
         ParameterBlock args = new ParameterBlock();
         args.add(param1);
@@ -1113,6 +1118,7 @@ public class ImageN implements AutoCloseable {
      * @param param4 The second <code>int</code> parameter.
      * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
      */
+    @Deprecated
     public static RenderedOp create(String opName, Object param1, int param2, Object param3, int param4) {
         ParameterBlock args = new ParameterBlock();
         args.add(param1);
@@ -1141,6 +1147,7 @@ public class ImageN implements AutoCloseable {
      * @param srcCol The Collection src parameter.
      * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
      */
+    @Deprecated
     public static RenderedOp create(String opName, Collection srcCol) {
         ParameterBlock args = new ParameterBlock();
         args.addSource(srcCol);
@@ -1171,6 +1178,7 @@ public class ImageN implements AutoCloseable {
      * @param param The <code>int</code> parameter.
      * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
      */
+    @Deprecated
     public static RenderedOp create(String opName, RenderedImage src, int param) {
         ParameterBlock args = new ParameterBlock();
         args.addSource(src);
@@ -1205,6 +1213,7 @@ public class ImageN implements AutoCloseable {
      * @param param2 The <code>float</code> parameter.
      * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
      */
+    @Deprecated
     public static RenderedOp create(String opName, RenderedImage src, Object param1, float param2) {
         ParameterBlock args = new ParameterBlock();
         args.addSource(src);
@@ -1243,6 +1252,7 @@ public class ImageN implements AutoCloseable {
      * @param param3 The second <code>int</code> parameter.
      * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
      */
+    @Deprecated
     public static RenderedOp create(String opName, RenderedImage src, Object param1, int param2, int param3) {
         ParameterBlock args = new ParameterBlock();
         args.addSource(src);
@@ -1263,6 +1273,7 @@ public class ImageN implements AutoCloseable {
      * @param param3 The <code>Object</code> parameter.
      * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
      */
+    @Deprecated
     public static RenderedOp create(String opName, RenderedImage src, float param1, float param2, Object param3) {
         ParameterBlock args = new ParameterBlock();
         args.addSource(src);
@@ -1284,6 +1295,7 @@ public class ImageN implements AutoCloseable {
      * @param param4 The fourth <code>Object</code> parameter.
      * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
      */
+    @Deprecated
     public static RenderedOp create(
             String opName, RenderedImage src, Object param1, Object param2, Object param3, Object param4) {
         ParameterBlock args = new ParameterBlock();
@@ -1307,6 +1319,7 @@ public class ImageN implements AutoCloseable {
      * @param param4 The second <code>int</code> parameter.
      * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
      */
+    @Deprecated
     public static RenderedOp create(
             String opName, RenderedImage src, Object param1, Object param2, int param3, int param4) {
         ParameterBlock args = new ParameterBlock();
@@ -1330,6 +1343,7 @@ public class ImageN implements AutoCloseable {
      * @param param4 The fourth <code>int</code> parameter.
      * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
      */
+    @Deprecated
     public static RenderedOp create(String opName, RenderedImage src, int param1, int param2, int param3, int param4) {
         ParameterBlock args = new ParameterBlock();
         args.addSource(src);
@@ -1352,6 +1366,7 @@ public class ImageN implements AutoCloseable {
      * @param param4 The <code>Object</code> parameter.
      * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
      */
+    @Deprecated
     public static RenderedOp create(
             String opName, RenderedImage src, float param1, float param2, float param3, Object param4) {
         ParameterBlock args = new ParameterBlock();
@@ -1376,6 +1391,7 @@ public class ImageN implements AutoCloseable {
      * @param param5 The fifth <code>Object</code> parameter.
      * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
      */
+    @Deprecated
     public static RenderedOp create(
             String opName,
             RenderedImage src,
@@ -1407,6 +1423,7 @@ public class ImageN implements AutoCloseable {
      * @param param5 The <code>Object</code> parameter.
      * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
      */
+    @Deprecated
     public static RenderedOp create(
             String opName, RenderedImage src, float param1, float param2, float param3, float param4, Object param5) {
         ParameterBlock args = new ParameterBlock();
@@ -1432,6 +1449,7 @@ public class ImageN implements AutoCloseable {
      * @param param5 The <code>Object</code> parameter.
      * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
      */
+    @Deprecated
     public static RenderedOp create(
             String opName, RenderedImage src, float param1, int param2, float param3, float param4, Object param5) {
         ParameterBlock args = new ParameterBlock();
@@ -1458,6 +1476,7 @@ public class ImageN implements AutoCloseable {
      * @param param6 The sixth <code>Object</code> parameter.
      * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
      */
+    @Deprecated
     public static RenderedOp create(
             String opName,
             RenderedImage src,
@@ -1492,6 +1511,7 @@ public class ImageN implements AutoCloseable {
      * @param param6 The <code>Object</code> parameter.
      * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
      */
+    @Deprecated
     public static RenderedOp create(
             String opName,
             RenderedImage src,
@@ -1539,6 +1559,7 @@ public class ImageN implements AutoCloseable {
      * @param param4 The fourth <code>Object</code> parameter.
      * @deprecated Instead use <code>create(String,ParameterBlock)</code>.
      */
+    @Deprecated
     public static RenderedOp create(
             String opName,
             RenderedImage src1,
@@ -1755,6 +1776,7 @@ public class ImageN implements AutoCloseable {
      * @deprecated as of ImageN 0.4.0 in favor of <code>createRenderableNS(String,ParameterBlock,RenderingHints)</code>.
      * @see ImageN#createRenderableNS(String,ParameterBlock,RenderingHints)
      */
+    @Deprecated
     public RenderableOp createRenderableNS(String opName, ParameterBlock args) {
         return createRenderableNS(opName, args, null);
     }
@@ -1864,6 +1886,7 @@ public class ImageN implements AutoCloseable {
      *     </code>.
      * @see ImageN#createRenderableCollectionNS(String,ParameterBlock,RenderingHints)
      */
+    @Deprecated
     public Collection createRenderableCollectionNS(String opName, ParameterBlock args) {
         return createRenderableCollectionNS(opName, args, null);
     }

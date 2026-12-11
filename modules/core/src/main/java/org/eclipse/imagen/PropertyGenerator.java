@@ -96,6 +96,7 @@ public interface PropertyGenerator extends Serializable {
      * @exception IllegalArgumentException if <code>name</code> or <code>op</code> is <code>null</code>.
      * @deprecated Use <code>getProperty(String,Object)</code> instead.
      */
+    @Deprecated
     Object getProperty(String name, RenderedOp op);
 
     /**
@@ -113,5 +114,6 @@ public interface PropertyGenerator extends Serializable {
      * @exception IllegalArgumentException if <code>name</code> or <code>op</code> is <code>null</code>.
      * @deprecated Use <code>getProperty(String,Object)</code> instead.
      */
+    @Deprecated
     Object getProperty(String name, RenderableOp op);
 }

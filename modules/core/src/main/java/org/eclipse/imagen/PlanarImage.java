@@ -970,6 +970,7 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
      * @deprecated Use <code>getSourceImage()</code>.
      * @see PlanarImage#getSourceImage(int)
      */
+    @Deprecated
     public PlanarImage getSource(int index) {
         if (sources == null) {
             throw new ArrayIndexOutOfBoundsException("There is no source corresponding to the specified index value.");
@@ -1284,6 +1285,7 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
      * @throws IllegalArgumentException If <code>sink</code> is <code>null</code>.
      * @deprecated Use <code>addSink(Object)</code> instead.
      */
+    @Deprecated
     protected void addSink(PlanarImage sink) {
         if (sink == null) {
             throw new IllegalArgumentException("The input argument(s) may not be null.");
@@ -1309,6 +1311,7 @@ public abstract class PlanarImage implements ImageImageN, RenderedImage {
      * @throws IndexOutOfBoundsException If <code>sink</code> is not in the sink list.
      * @deprecated Use <code>removeSink(Object)</code> instead.
      */
+    @Deprecated
     protected boolean removeSink(PlanarImage sink) {
         if (sink == null) {
             throw new IllegalArgumentException("The input argument(s) may not be null.");

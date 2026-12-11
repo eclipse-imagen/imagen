@@ -42,6 +42,7 @@ import org.eclipse.imagen.PlanarImage;
  *
  * @deprecated as of ImageN 0.4.0
  */
+@Deprecated
 public class ImageCanvas extends Canvas {
 
     /** The source RenderedImage. */

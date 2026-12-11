@@ -166,6 +166,7 @@ public abstract class PropertyGeneratorImpl implements PropertyGenerator {
      * @deprecated as of Java(tm) Advanced Imaging 1.1. Use <code>getProperty(String,Object)</code> instead.
      * @exception IllegalArgumentException if <code>name</code> or <code>op</code> is <code>null</code>.
      */
+    @Deprecated
     public Object getProperty(String name, RenderedOp op) {
         return getProperty(name, (Object) op);
     }
@@ -185,6 +186,7 @@ public abstract class PropertyGeneratorImpl implements PropertyGenerator {
      * @exception IllegalArgumentException if <code>name</code> or <code>op</code> is <code>null</code>.
      * @deprecated as of Java(tm) Advanced Imaging 1.1. Use <code>getProperty(String,Object)</code> instead.
      */
+    @Deprecated
     public Object getProperty(String name, RenderableOp op) {
         return getProperty(name, (Object) op);
     }

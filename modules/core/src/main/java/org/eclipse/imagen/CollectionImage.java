@@ -271,6 +271,7 @@ public abstract class CollectionImage implements ImageImageN, Collection {
      * @exception IllegalArgumentException if <code>name</code> is <code>null</code>.
      * @deprecated as of ImageN 0.4.0.
      */
+    @Deprecated
     public Object getProperty(String name, Collection collection) {
         return Image.UndefinedProperty;
     }

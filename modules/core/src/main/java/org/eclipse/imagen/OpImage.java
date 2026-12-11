@@ -1512,6 +1512,7 @@ public abstract class OpImage extends PlanarImage {
      * @return <code>true</code> if the indicated source has an extender.
      * @deprecated as of ImageN 0.4.0.
      */
+    @Deprecated
     public boolean hasExtender(int sourceIndex) {
         if (sourceIndex != 0) {
             throw new ArrayIndexOutOfBoundsException();
@@ -1531,6 +1532,7 @@ public abstract class OpImage extends PlanarImage {
      *
      * @deprecated as of ImageN 0.4.0.
      */
+    @Deprecated
     public static int getExpandedNumBands(SampleModel sampleModel, ColorModel colorModel) {
         if (colorModel instanceof IndexColorModel) {
             return colorModel.getNumComponents();

@@ -251,6 +251,7 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
      * @param tileHeight The desired tile height.
      * @deprecated as of ImageN 0.4.0.
      */
+    @Deprecated
     public TiledImage(Point origin, SampleModel sampleModel, int tileWidth, int tileHeight) {
         this(
                 origin.x,
@@ -273,6 +274,7 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
      * @param tileHeight The desired tile height.
      * @deprecated as of ImageN 0.4.0.
      */
+    @Deprecated
     public TiledImage(SampleModel sampleModel, int tileWidth, int tileHeight) {
         this(
                 0,
@@ -348,6 +350,7 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
      *     numBands</code> indicating the relative offset of each band.
      * @deprecated as of ImageN 0.4.0.
      */
+    @Deprecated
     public static TiledImage createInterleaved(
             int minX,
             int minY,
@@ -382,6 +385,7 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
      *     in the same bank must have sufficiently different offsets so as not to overlap.
      * @deprecated as of ImageN 0.4.0.
      */
+    @Deprecated
     public static TiledImage createBanded(
             int minX,
             int minY,
@@ -652,6 +656,7 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
      *
      * @deprecated as of ImageN 0.4.0.
      */
+    @Deprecated
     public Graphics getGraphics() {
         return createGraphics();
     }
@@ -771,6 +776,7 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
      *     with the current image is empty.
      * @deprecated as of ImageN 0.4.0.
      */
+    @Deprecated
     public TiledImage getSubImage(int x, int y, int w, int h, int[] bandSelect) {
         SampleModel sm = bandSelect != null ? getSampleModel().createSubsetSampleModel(bandSelect) : getSampleModel();
         return getSubImage(x, y, w, h, bandSelect, createColorModel(sm));
@@ -819,6 +825,7 @@ public class TiledImage extends PlanarImage implements WritableRenderedImage, Pr
      * @param bandSelect an array of band indices.
      * @deprecated as of ImageN 0.4.0.
      */
+    @Deprecated
     public TiledImage getSubImage(int[] bandSelect) {
         if (bandSelect == null) {
             throw new IllegalArgumentException("The input argument(s) may not be null.");
