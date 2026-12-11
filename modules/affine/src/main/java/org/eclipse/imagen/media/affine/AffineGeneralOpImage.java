@@ -148,9 +148,9 @@ public class AffineGeneralOpImage extends AffineOpImage {
             } else {
                 config = configuration;
                 if (!(config.containsKey(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL))) {
-                    RenderingHints hints = (RenderingHints) configuration;
-                    config = (RenderingHints) hints.clone();
-                    config.put(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL, Boolean.FALSE);
+                    Map<Object, Object> hints = ImageUtil.copyConfiguration(configuration);
+                    hints.put(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL, Boolean.FALSE);
+                    config = hints;
                 }
             }
 

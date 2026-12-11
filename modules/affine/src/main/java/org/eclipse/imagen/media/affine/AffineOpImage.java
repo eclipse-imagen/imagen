@@ -309,7 +309,7 @@ abstract class AffineOpImage extends GeometricOpImage {
                 interp,
                 backgroundValues);
 
-        listener = ImageUtil.getImagingListener((java.awt.RenderingHints) config);
+        listener = ImageUtil.getImagingListener(config);
 
         // store the interp and extender objects
         this.interp = interp;

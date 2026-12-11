@@ -40,6 +40,7 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.math.BigInteger;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Vector;
 import java.util.concurrent.ThreadLocalRandom;
@@ -1309,6 +1310,39 @@ public final class ImageUtil {
 
         if (listener == null) listener = ImageN.getDefaultInstance().getImagingListener();
         return listener;
+    }
+
+    /**
+     * Returns the {@link ImagingListener} from an operation configuration.
+     *
+     * @param configuration the configuration {@code Map}, which may hold image properties as well as hints; may be
+     *     {@code null}
+     * @return the listener stored under {@link ImageN#KEY_IMAGING_LISTENER}, or the default {@code ImageN} listener if
+     *     none is present
+     */
+    public static ImagingListener getImagingListener(Map<?, ?> configuration) {
+        Object listener = configuration == null ? null : configuration.get(ImageN.KEY_IMAGING_LISTENER);
+        return listener instanceof ImagingListener
+                ? (ImagingListener) listener
+                : ImageN.getDefaultInstance().getImagingListener();
+    }
+
+    /**
+     * Copies an operation configuration so hints can be added or removed without changing the caller's {@code Map}.
+     *
+     * <p>A {@link RenderingHints} is cloned and stays a {@code RenderingHints}. Any other {@code Map} is copied into a
+     * {@link HashMap}, keeping image properties keyed by {@code String} or {@code CaselessStringKey}, which
+     * {@code RenderingHints} does not accept.
+     *
+     * @param configuration the configuration to copy, not {@code null}
+     * @return a modifiable copy of {@code configuration}
+     */
+    public static Map<Object, Object> copyConfiguration(Map<?, ?> configuration) {
+        if (configuration instanceof RenderingHints hints) {
+            return (RenderingHints) hints.clone();
+        } else {
+            return new HashMap<>(configuration);
+        }
     }
 
     public static ImagingListener getImagingListener(RenderContext context) {

@@ -24,6 +24,7 @@ import java.awt.image.Raster;
 import java.awt.image.RenderedImage;
 import java.awt.image.WritableRaster;
 import java.util.Map;
+import org.eclipse.imagen.media.util.ImageUtil;
 
 /**
  * An abstract base class for image operators that require only a fixed rectangular source region around a source pixel
@@ -120,9 +121,7 @@ public abstract class AreaOpImage extends OpImage {
             // If the user specified a value for this hint, we don't
             // want to change that
             if (!config.containsKey(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL)) {
-                RenderingHints hints = new RenderingHints(null);
-                // This is effectively a clone of configuration
-                hints.putAll(configuration);
+                Map<Object, Object> hints = ImageUtil.copyConfiguration(configuration);
                 hints.put(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL, Boolean.TRUE);
                 config = hints;
             }

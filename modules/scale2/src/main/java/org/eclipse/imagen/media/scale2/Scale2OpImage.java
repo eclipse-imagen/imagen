@@ -823,11 +823,9 @@ public abstract class Scale2OpImage extends GeometricOpImage {
                 // If the user specified a value for this hint, we don't
                 // want to change that
                 if (!config.containsKey(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL)) {
-                    RenderingHints hints = new RenderingHints(null);
-                    // This is effectively a clone of configuration
-                    hints.putAll(configuration);
+                    Map<Object, Object> hints = ImageUtil.copyConfiguration(configuration);
+                    hints.put(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL, Boolean.TRUE);
                     config = hints;
-                    config.put(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL, Boolean.TRUE);
                 }
             }
         }

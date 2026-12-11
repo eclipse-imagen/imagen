@@ -34,6 +34,7 @@ import org.eclipse.imagen.BorderExtender;
 import org.eclipse.imagen.ImageLayout;
 import org.eclipse.imagen.ImageN;
 import org.eclipse.imagen.Interpolation;
+import org.eclipse.imagen.media.util.ImageUtil;
 import org.eclipse.imagen.util.Range;
 
 /** An OpImage subclass that performs nearest-neighbour Affine mapping */
@@ -57,8 +58,7 @@ final class AffineNearestBinaryOpImage extends AffineNearestOpImage {
             config = configuration;
 
             if (!(config.containsKey(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL))) {
-                RenderingHints hints = new RenderingHints(null);
-                hints.putAll(configuration);
+                Map<Object, Object> hints = ImageUtil.copyConfiguration(configuration);
                 hints.put(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL, Boolean.FALSE);
                 config = hints;
             }
