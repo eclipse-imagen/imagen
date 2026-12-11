@@ -185,7 +185,7 @@ public class NegotiableCapability extends ParameterListImpl implements Serializa
         ParameterListDescriptor desc = getParameterListDescriptor();
         int numParams = desc.getNumParameters();
         String names[] = desc.getParamNames();
-        Class classes[] = desc.getParamClasses();
+        Class<?> classes[] = desc.getParamClasses();
         Object defaults[] = desc.getParamDefaults();
 
         for (int i = 0; i < numParams; i++) {
@@ -350,11 +350,11 @@ public class NegotiableCapability extends ParameterListImpl implements Serializa
         if (thisNames == null) thisNames = new String[0];
         String otherNames[] = otherPld.getParamNames();
         if (otherNames == null) otherNames = new String[0];
-        Hashtable thisHash = hashNames(thisNames);
-        Hashtable otherHash = hashNames(otherNames);
+        Hashtable<CaselessStringKey, Integer> thisHash = hashNames(thisNames);
+        Hashtable<CaselessStringKey, Integer> otherHash = hashNames(otherNames);
 
-        Class thisClasses[] = pld.getParamClasses();
-        Class otherClasses[] = otherPld.getParamClasses();
+        Class<?> thisClasses[] = pld.getParamClasses();
+        Class<?> otherClasses[] = otherPld.getParamClasses();
         Object thisDefaults[] = pld.getParamDefaults();
         Object otherDefaults[] = otherPld.getParamDefaults();
 
@@ -367,17 +367,17 @@ public class NegotiableCapability extends ParameterListImpl implements Serializa
 
         switch (negStatus) {
             case 0:
-                Vector commonNames = commonElements(thisHash, otherHash);
-                Hashtable commonHash = hashNames(commonNames);
-                Vector thisExtras = removeAll(thisHash, commonHash);
-                Vector otherExtras = removeAll(otherHash, commonHash);
+                Vector<String> commonNames = commonElements(thisHash, otherHash);
+                Hashtable<CaselessStringKey, Integer> commonHash = hashNames(commonNames);
+                Vector<String> thisExtras = removeAll(thisHash, commonHash);
+                Vector<String> otherExtras = removeAll(otherHash, commonHash);
 
                 int thisExtraLength = thisExtras.size();
                 int otherExtraLength = otherExtras.size();
 
                 // Create a new PLD which is the amalgamation of the two
                 // NC's PLD's
-                Vector resultParams = new Vector(commonNames);
+                Vector<String> resultParams = new Vector<>(commonNames);
                 resultParams.addAll(thisExtras);
                 resultParams.addAll(otherExtras);
                 int resultLength = resultParams.size();
@@ -386,7 +386,7 @@ public class NegotiableCapability extends ParameterListImpl implements Serializa
                     resultNames[i] = (String) resultParams.elementAt(i);
                 }
 
-                Class resultClasses[] = new Class[resultLength];
+                Class<?> resultClasses[] = new Class<?>[resultLength];
                 Object resultDefaults[] = new Object[resultLength];
                 Object resultValidValues[] = new Object[resultLength];
                 String name;
@@ -473,7 +473,7 @@ public class NegotiableCapability extends ParameterListImpl implements Serializa
 
                 // Create a new PLD which is the amalgamation of the two
                 // NC's PLD's
-                resultParams = new Vector(commonNames);
+                resultParams = new Vector<>(commonNames);
                 resultParams.addAll(thisExtras);
                 resultLength = resultParams.size();
                 resultNames = new String[resultLength];
@@ -481,7 +481,7 @@ public class NegotiableCapability extends ParameterListImpl implements Serializa
                     resultNames[i] = (String) resultParams.elementAt(i);
                 }
 
-                resultClasses = new Class[resultLength];
+                resultClasses = new Class<?>[resultLength];
                 resultDefaults = new Object[resultLength];
                 resultValidValues = new Object[resultLength];
 
@@ -555,7 +555,7 @@ public class NegotiableCapability extends ParameterListImpl implements Serializa
 
                 // Create a new PLD which is the amalgamation of the two
                 // NC's PLD's
-                resultParams = new Vector(commonNames);
+                resultParams = new Vector<>(commonNames);
                 resultParams.addAll(otherExtras);
                 resultLength = resultParams.size();
                 resultNames = new String[resultLength];
@@ -563,7 +563,7 @@ public class NegotiableCapability extends ParameterListImpl implements Serializa
                     resultNames[i] = (String) resultParams.elementAt(i);
                 }
 
-                resultClasses = new Class[resultLength];
+                resultClasses = new Class<?>[resultLength];
                 resultDefaults = new Object[resultLength];
                 resultValidValues = new Object[resultLength];
                 count = 0;
@@ -686,8 +686,8 @@ public class NegotiableCapability extends ParameterListImpl implements Serializa
         if (thisNames == null) thisNames = new String[0];
         String otherNames[] = otherDesc.getParamNames();
         if (otherNames == null) otherNames = new String[0];
-        Hashtable thisHash = hashNames(thisNames);
-        Hashtable otherHash = hashNames(otherNames);
+        Hashtable<CaselessStringKey, Integer> thisHash = hashNames(thisNames);
+        Hashtable<CaselessStringKey, Integer> otherHash = hashNames(otherNames);
 
         if (isPreference == false && other.isPreference() == false) {
 
@@ -697,8 +697,8 @@ public class NegotiableCapability extends ParameterListImpl implements Serializa
             // The same names should be present in both in the same order.
             if (containsAll(thisHash, otherHash) == false) return false;
 
-            Class thisParamClasses[] = thisDesc.getParamClasses();
-            Class otherParamClasses[] = otherDesc.getParamClasses();
+            Class<?> thisParamClasses[] = thisDesc.getParamClasses();
+            Class<?> otherParamClasses[] = otherDesc.getParamClasses();
             for (int i = 0; i < thisNames.length; i++) {
                 if (thisParamClasses[i] != otherParamClasses[getIndex(otherHash, thisNames[i])]) return false;
             }
@@ -707,10 +707,10 @@ public class NegotiableCapability extends ParameterListImpl implements Serializa
 
         } else {
 
-            Vector commonNames = commonElements(thisHash, otherHash);
+            Vector<String> commonNames = commonElements(thisHash, otherHash);
 
-            Class thisParamClasses[] = thisDesc.getParamClasses();
-            Class otherParamClasses[] = otherDesc.getParamClasses();
+            Class<?> thisParamClasses[] = thisDesc.getParamClasses();
+            Class<?> otherParamClasses[] = otherDesc.getParamClasses();
             String currName;
             for (int i = 0; i < commonNames.size(); i++) {
                 currName = (String) commonNames.elementAt(i);
@@ -723,10 +723,11 @@ public class NegotiableCapability extends ParameterListImpl implements Serializa
     }
 
     // A case insensitive containsAll for Hashtables containing Strings
-    private boolean containsAll(Hashtable thisHash, Hashtable otherHash) {
+    private boolean containsAll(
+            Hashtable<CaselessStringKey, Integer> thisHash, Hashtable<CaselessStringKey, Integer> otherHash) {
 
         CaselessStringKey thisNameKey;
-        for (Enumeration i = thisHash.keys(); i.hasMoreElements(); ) {
+        for (Enumeration<CaselessStringKey> i = thisHash.keys(); i.hasMoreElements(); ) {
             thisNameKey = (CaselessStringKey) i.nextElement();
             if (otherHash.containsKey(thisNameKey) == false) return false;
         }
@@ -735,11 +736,12 @@ public class NegotiableCapability extends ParameterListImpl implements Serializa
     }
 
     // Return only those names which exist in thisNames but not in otherNames
-    private Vector removeAll(Hashtable thisHash, Hashtable otherHash) {
+    private Vector<String> removeAll(
+            Hashtable<CaselessStringKey, Integer> thisHash, Hashtable<CaselessStringKey, Integer> otherHash) {
 
-        Vector v = new Vector();
+        Vector<String> v = new Vector<>();
         CaselessStringKey thisNameKey;
-        for (Enumeration i = thisHash.keys(); i.hasMoreElements(); ) {
+        for (Enumeration<CaselessStringKey> i = thisHash.keys(); i.hasMoreElements(); ) {
             thisNameKey = (CaselessStringKey) i.nextElement();
             if (otherHash.containsKey(thisNameKey)) continue;
             else v.add(thisNameKey.toString());
@@ -748,15 +750,16 @@ public class NegotiableCapability extends ParameterListImpl implements Serializa
         return v;
     }
 
-    private int getIndex(Hashtable h, String s) {
+    private int getIndex(Hashtable<CaselessStringKey, Integer> h, String s) {
         return ((Integer) h.get(new CaselessStringKey(s))).intValue();
     }
 
-    private Vector commonElements(Hashtable thisHash, Hashtable otherHash) {
+    private Vector<String> commonElements(
+            Hashtable<CaselessStringKey, Integer> thisHash, Hashtable<CaselessStringKey, Integer> otherHash) {
 
-        Vector v = new Vector();
+        Vector<String> v = new Vector<>();
         CaselessStringKey thisNameKey;
-        for (Enumeration i = thisHash.keys(); i.hasMoreElements(); ) {
+        for (Enumeration<CaselessStringKey> i = thisHash.keys(); i.hasMoreElements(); ) {
             thisNameKey = (CaselessStringKey) i.nextElement();
             if (otherHash.containsKey(thisNameKey)) v.add(thisNameKey.toString());
         }
@@ -764,9 +767,9 @@ public class NegotiableCapability extends ParameterListImpl implements Serializa
         return v;
     }
 
-    private Hashtable hashNames(String paramNames[]) {
+    private Hashtable<CaselessStringKey, Integer> hashNames(String paramNames[]) {
 
-        Hashtable h = new Hashtable();
+        Hashtable<CaselessStringKey, Integer> h = new Hashtable<>();
         if (paramNames != null) {
             for (int i = 0; i < paramNames.length; i++) {
                 h.put(new CaselessStringKey(paramNames[i]), new Integer(i));
@@ -776,9 +779,9 @@ public class NegotiableCapability extends ParameterListImpl implements Serializa
         return h;
     }
 
-    private Hashtable hashNames(Vector paramNames) {
+    private Hashtable<CaselessStringKey, Integer> hashNames(Vector<String> paramNames) {
 
-        Hashtable h = new Hashtable();
+        Hashtable<CaselessStringKey, Integer> h = new Hashtable<>();
         if (paramNames != null) {
             for (int i = 0; i < paramNames.size(); i++) {
                 h.put(new CaselessStringKey((String) (paramNames.elementAt(i))), new Integer(i));

@@ -103,7 +103,7 @@ public class CropDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {Float.class, Float.class, Float.class, Float.class};
+    private static final Class<?>[] paramClasses = {Float.class, Float.class, Float.class, Float.class};
 
     /** The parameter name list for this operation. */
     private static final String[] paramNames = {"x", "y", "width", "height"};

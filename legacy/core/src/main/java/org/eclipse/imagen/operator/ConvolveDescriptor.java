@@ -121,7 +121,7 @@ public class ConvolveDescriptor extends OperationDescriptorImpl {
     private static final String[] paramNames = {"kernel"};
 
     /** The parameter class types for the Convolve operation. */
-    private static final Class[] paramClasses = {KernelImageN.class};
+    private static final Class<?>[] paramClasses = {KernelImageN.class};
 
     /** The parameter default values for the Convolve operation. */
     private static final Object[] paramDefaults = {NO_PARAMETER_DEFAULT};

@@ -100,7 +100,7 @@ public class OrderedDitherDescriptor extends OperationDescriptorImpl {
     private static final String[] paramNames = {"colorMap", "ditherMask"};
 
     /** The parameter class types for the "OrderedDither" operation. */
-    private static final Class[] paramClasses = {org.eclipse.imagen.ColorCube.class, KernelImageN[].class};
+    private static final Class<?>[] paramClasses = {org.eclipse.imagen.ColorCube.class, KernelImageN[].class};
 
     /** The parameter default values for the "OrderedDither" operation. */
     private static final Object[] paramDefaults = {ColorCube.BYTE_496, KernelImageN.DITHER_MASK_443};

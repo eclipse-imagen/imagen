@@ -30,7 +30,7 @@ class ShearPropertyGenerator extends PropertyGeneratorImpl {
 
     /** Constructor. */
     public ShearPropertyGenerator() {
-        super(new String[] {"ROI"}, new Class[] {ROI.class}, new Class[] {RenderedOp.class});
+        super(new String[] {"ROI"}, new Class<?>[] {ROI.class}, new Class<?>[] {RenderedOp.class});
     }
 
     /**
@@ -222,7 +222,7 @@ public class ShearDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class types for the "Shear" operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         Float.class, ShearDir.class, Float.class, Float.class, Interpolation.class, double[].class
     };
 

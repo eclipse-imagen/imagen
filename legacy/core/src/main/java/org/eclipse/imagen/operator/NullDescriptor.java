@@ -93,7 +93,7 @@ public class NullDescriptor extends OperationDescriptorImpl {
      */
     private static ParameterBlock foolSourceValidation(ParameterBlock args) {
         if (args.getNumSources() > 1) {
-            Vector singleSource = new Vector();
+            Vector<Object> singleSource = new Vector<>();
             singleSource.add(args.getSource(0));
             args = new ParameterBlock(singleSource, args.getParameters());
         }

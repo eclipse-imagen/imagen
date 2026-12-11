@@ -303,9 +303,9 @@ public abstract class ScaleOpImage extends GeometricOpImage {
         return layout;
     }
 
-    private static Map configHelper(RenderedImage source, Map configuration, Interpolation interp) {
+    private static Map<?, ?> configHelper(RenderedImage source, Map<?, ?> configuration, Interpolation interp) {
 
-        Map config = configuration;
+        Map<?, ?> config = configuration;
 
         // If source image is binary and the interpolation is either nearest
         // or bilinear, do not expand
@@ -325,8 +325,8 @@ public abstract class ScaleOpImage extends GeometricOpImage {
                     RenderingHints hints = new RenderingHints(null);
                     // This is effectively a clone of configuration
                     hints.putAll(configuration);
+                    hints.put(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL, Boolean.TRUE);
                     config = hints;
-                    config.put(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL, Boolean.TRUE);
                 }
             }
         }

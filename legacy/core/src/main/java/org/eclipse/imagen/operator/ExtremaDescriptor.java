@@ -149,7 +149,7 @@ public class ExtremaDescriptor extends OperationDescriptorImpl {
     private static final String[] paramNames = {"roi", "xPeriod", "yPeriod", "saveLocations", "maxRuns"};
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         org.eclipse.imagen.ROI.class,
         java.lang.Integer.class,
         java.lang.Integer.class,

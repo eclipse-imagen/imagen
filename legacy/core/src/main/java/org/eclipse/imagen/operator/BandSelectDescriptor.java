@@ -93,7 +93,7 @@ public class BandSelectDescriptor extends OperationDescriptorImpl {
     };
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {int[].class};
+    private static final Class<?>[] paramClasses = {int[].class};
 
     /** The parameter name list for this operation. */
     private static final String[] paramNames = {"bandIndices"};

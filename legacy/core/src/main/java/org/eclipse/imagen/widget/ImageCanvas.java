@@ -22,7 +22,6 @@ import java.awt.geom.AffineTransform;
 import java.awt.image.*;
 import java.awt.image.renderable.ParameterBlock;
 import java.util.HashSet;
-import java.util.Iterator;
 import org.eclipse.imagen.ImageN;
 import org.eclipse.imagen.InterpolationNearest;
 import org.eclipse.imagen.PlanarImage;
@@ -381,7 +380,7 @@ public class ImageCanvas extends Canvas {
         public void paint(ImageCanvas ic, Graphics g);
     }
 
-    private HashSet paintListeners = new HashSet();
+    private HashSet<PaintListener> paintListeners = new HashSet<>();
 
     /** Adds the specified <code>PaintListener</code> to the canvas. */
     public void addPaintListener(PaintListener pl) {
@@ -395,10 +394,8 @@ public class ImageCanvas extends Canvas {
 
     private void notifyPaintListeners(Graphics g) {
 
-        Iterator it = paintListeners.iterator();
-
-        while (it.hasNext()) {
-            ((PaintListener) it.next()).paint(this, g);
+        for (PaintListener pl : paintListeners) {
+            pl.paint(this, g);
         }
     }
 }

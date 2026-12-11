@@ -50,7 +50,7 @@ public class ImageSequence extends CollectionImage {
 
     /** Returns the image associated with the specified time stamp, or <code>null</code> if no match is found. */
     public PlanarImage getImage(float ts) {
-        Iterator iter = iterator();
+        Iterator<?> iter = iterator();
 
         while (iter.hasNext()) {
             SequentialImage si = (SequentialImage) iter.next();
@@ -68,7 +68,7 @@ public class ImageSequence extends CollectionImage {
      */
     public PlanarImage getImage(Object cp) {
         if (cp != null) {
-            Iterator iter = iterator();
+            Iterator<?> iter = iterator();
 
             while (iter.hasNext()) {
                 SequentialImage si = (SequentialImage) iter.next();
@@ -87,7 +87,7 @@ public class ImageSequence extends CollectionImage {
      */
     public float getTimeStamp(PlanarImage pi) {
         if (pi != null) {
-            Iterator iter = iterator();
+            Iterator<?> iter = iterator();
 
             while (iter.hasNext()) {
                 SequentialImage si = (SequentialImage) iter.next();
@@ -106,7 +106,7 @@ public class ImageSequence extends CollectionImage {
      */
     public Object getCameraPosition(PlanarImage pi) {
         if (pi != null) {
-            Iterator iter = iterator();
+            Iterator<?> iter = iterator();
 
             while (iter.hasNext()) {
                 SequentialImage si = (SequentialImage) iter.next();
@@ -141,7 +141,7 @@ public class ImageSequence extends CollectionImage {
      */
     public boolean remove(PlanarImage pi) {
         if (pi != null) {
-            Iterator iter = iterator();
+            Iterator<?> iter = iterator();
 
             while (iter.hasNext()) {
                 SequentialImage si = (SequentialImage) iter.next();
@@ -161,7 +161,7 @@ public class ImageSequence extends CollectionImage {
      *     from the collection.
      */
     public boolean remove(float ts) {
-        Iterator iter = iterator();
+        Iterator<?> iter = iterator();
 
         while (iter.hasNext()) {
             SequentialImage si = (SequentialImage) iter.next();
@@ -181,7 +181,7 @@ public class ImageSequence extends CollectionImage {
      */
     public boolean remove(Object cp) {
         if (cp != null) {
-            Iterator iter = iterator();
+            Iterator<?> iter = iterator();
 
             while (iter.hasNext()) {
                 SequentialImage si = (SequentialImage) iter.next();

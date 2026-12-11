@@ -43,7 +43,7 @@ class TranslatePropertyGenerator extends PropertyGeneratorImpl {
 
     /** Constructor. */
     public TranslatePropertyGenerator() {
-        super(new String[] {"ROI"}, new Class[] {ROI.class}, new Class[] {RenderedOp.class});
+        super(new String[] {"ROI"}, new Class<?>[] {ROI.class}, new Class<?>[] {RenderedOp.class});
     }
 
     /**
@@ -199,7 +199,7 @@ public class TranslateDescriptor extends OperationDescriptorImpl {
     private static final String[] paramNames = {"xTrans", "yTrans", "interpolation"};
 
     /** The parameter class types for the "Translate" operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         java.lang.Float.class, java.lang.Float.class, org.eclipse.imagen.Interpolation.class
     };
 

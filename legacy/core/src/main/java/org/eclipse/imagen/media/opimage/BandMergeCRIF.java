@@ -50,7 +50,7 @@ public class BandMergeCRIF extends CRIFImpl {
         ImageLayout layout = RIFUtil.getImageLayoutHint(renderHints);
 
         // get vector of RenderedImage sources and parameters
-        Vector sources = paramBlock.getSources();
+        Vector<Object> sources = paramBlock.getSources();
         // Vector params  = paramBlock.getParameters();
 
         return new BandMergeOpImage(sources, renderHints, layout);

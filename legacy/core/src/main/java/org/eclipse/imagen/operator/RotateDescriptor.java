@@ -32,7 +32,7 @@ class RotatePropertyGenerator extends PropertyGeneratorImpl {
 
     /** Constructor. */
     public RotatePropertyGenerator() {
-        super(new String[] {"ROI"}, new Class[] {ROI.class}, new Class[] {RenderedOp.class});
+        super(new String[] {"ROI"}, new Class<?>[] {ROI.class}, new Class<?>[] {RenderedOp.class});
     }
 
     /**
@@ -201,7 +201,7 @@ public class RotateDescriptor extends OperationDescriptorImpl {
     private static final String[] paramNames = {"xOrigin", "yOrigin", "angle", "interpolation", "backgroundValues"};
 
     /** The parameter class types for the "Rotate" operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         Float.class, Float.class, Float.class, Interpolation.class, double[].class
     };
 

@@ -115,7 +115,7 @@ public class NegotiableNumericRange implements Negotiable {
             // Is maximum unbounded
             if (maxValue == null) {
                 // Both ends are unbounded
-                Class elementClass = range.getElementClass();
+                Class<?> elementClass = range.getElementClass();
                 // Have elementClass specific case statements, and get the
                 // negotiated value on the datatype basis
                 if (elementClass == Byte.class) {

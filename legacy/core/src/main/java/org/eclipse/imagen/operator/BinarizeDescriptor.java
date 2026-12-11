@@ -92,7 +92,7 @@ public class BinarizeDescriptor extends OperationDescriptorImpl {
     private static final String[] paramNames = {"threshold"};
 
     /** The parameter class list for this operation. The number of threshold value provided should be 1. */
-    private static final Class[] paramClasses = {java.lang.Double.class};
+    private static final Class<?>[] paramClasses = {java.lang.Double.class};
 
     /** The parameter default value list for this operation. */
     private static final Object[] paramDefaults = {NO_PARAMETER_DEFAULT};

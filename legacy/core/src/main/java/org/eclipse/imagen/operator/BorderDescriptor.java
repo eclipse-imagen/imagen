@@ -114,7 +114,7 @@ public class BorderDescriptor extends OperationDescriptorImpl {
     private static final String[] paramNames = {"leftPad", "rightPad", "topPad", "bottomPad", "type"};
 
     /** The parameter class list for this operation. */
-    private static final Class[] paramClasses = {
+    private static final Class<?>[] paramClasses = {
         java.lang.Integer.class, java.lang.Integer.class,
         java.lang.Integer.class, java.lang.Integer.class,
         org.eclipse.imagen.BorderExtender.class

@@ -55,7 +55,7 @@ public abstract class ImageStack extends CollectionImage {
      */
     public PlanarImage getImage(Object c) {
         if (c != null) {
-            Iterator iter = iterator();
+            Iterator<?> iter = iterator();
 
             while (iter.hasNext()) {
                 CoordinateImage ci = (CoordinateImage) iter.next();
@@ -76,7 +76,7 @@ public abstract class ImageStack extends CollectionImage {
      */
     public Object getCoordinate(PlanarImage pi) {
         if (pi != null) {
-            Iterator iter = iterator();
+            Iterator<?> iter = iterator();
 
             while (iter.hasNext()) {
                 CoordinateImage ci = (CoordinateImage) iter.next();
@@ -112,7 +112,7 @@ public abstract class ImageStack extends CollectionImage {
      */
     public boolean remove(PlanarImage pi) {
         if (pi != null) {
-            Iterator iter = iterator();
+            Iterator<?> iter = iterator();
 
             while (iter.hasNext()) {
                 CoordinateImage ci = (CoordinateImage) iter.next();
@@ -134,7 +134,7 @@ public abstract class ImageStack extends CollectionImage {
      */
     public boolean remove(Object c) {
         if (c != null) {
-            Iterator iter = iterator();
+            Iterator<?> iter = iterator();
 
             while (iter.hasNext()) {
                 CoordinateImage ci = (CoordinateImage) iter.next();
