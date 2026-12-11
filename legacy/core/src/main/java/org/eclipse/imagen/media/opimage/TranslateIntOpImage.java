@@ -66,16 +66,18 @@ public final class TranslateIntOpImage extends OpImage {
 
             if (!(config.containsKey(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL))) {
 
-                RenderingHints hints = (RenderingHints) ((RenderingHints) configuration).clone();
+                RenderingHints hints = new RenderingHints(null);
+                hints.putAll(configuration);
                 hints.put(ImageN.KEY_REPLACE_INDEX_COLOR_MODEL, Boolean.FALSE);
                 hints.remove(ImageN.KEY_TILE_CACHE);
                 config = hints;
 
             } else if (config.containsKey(ImageN.KEY_TILE_CACHE)) {
 
-                RenderingHints hints = (RenderingHints) configuration;
-                config = (RenderingHints) hints.clone();
-                config.remove(ImageN.KEY_TILE_CACHE);
+                RenderingHints hints = new RenderingHints(null);
+                hints.putAll(configuration);
+                hints.remove(ImageN.KEY_TILE_CACHE);
+                config = hints;
             }
         }
 
