@@ -57,7 +57,7 @@ final class MaxOpImage extends PointOpImage {
     private static byte[] byteTable = null;
     private static SoftReference<byte[]> softRef = null;
 
-    private synchronized void allocByteTable() {
+    private static synchronized void allocByteTable() {
         if ((softRef == null) || (softRef.get() == null)) {
 
             //
