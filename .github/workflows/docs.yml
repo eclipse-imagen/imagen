@@ -14,12 +14,14 @@ on:
     paths:
       - docs/**
       - modules/**
+      - bin/apidocs.sh
   pull_request:
     branches:
       - main
     paths:
       - docs/**
       - modules/**
+      - bin/apidocs.sh
 
   workflow_dispatch:
 
@@ -49,18 +51,9 @@ jobs:
     - name: Disable checksum offloading
       # See: https://github.com/actions/virtual-environments/issues/1187#issuecomment-686735760
       run: sudo ethtool -K eth0 tx off rx off
-    - name: Build with Maven
-      working-directory: modules
-      run: |
-        mvn -B -ntp -T1C -Dspotless.apply.skip=true -Dpom.fmt.skip=true -fae clean install
-    - name: Build Javadocs
-      working-directory: modules
-      run: |
-        mvn -B -fae javadoc:aggregate -Pjavadoc
-    - name: Stage to docs/javadocs
-      run: |
-        rm -rf docs/javadocs
-        mv modules/target/reports/apidocs docs/javadocs
+    - name: Build modules and Javadocs
+      working-directory: bin
+      run: ./apidocs.sh
     - name: Deploy to gh-pages branch
       uses: peaceiris/actions-gh-pages@v4
       if: github.event_name != 'pull_request'
