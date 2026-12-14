@@ -9,9 +9,6 @@ mvn -B -ntp -N -f ../pom.xml -Dspotless.apply.skip=true -Dpom.fmt.skip=true inst
 # move to modules
 pushd ../modules
 
-# build modules, extra arguments such as -DskipTests are passed to maven
-mvn -B -ntp -T1C -Dspotless.apply.skip=true -Dpom.fmt.skip=true -fae clean install "$@"
-
 # build aggregate javadocs
 mvn -B -fae javadoc:aggregate -Pjavadoc
 
