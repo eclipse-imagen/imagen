@@ -95,14 +95,10 @@ Prep:
 ImageN 0.x releases are [pre-release milestone builds](https://www.eclipse.org/projects/handbook/#release-milestones):
 no release record or review is required, but they must be clearly described as pre-release software.
 
-Release artifacts are published to two repositories:
-
-* **Maven Central** - built, signed and published by the [Publish release to Maven Central](.github/workflows/central.yml)
-  workflow from a release tag, using the Eclipse Foundation managed signing key and Central credentials
-  (see [Publish to Maven Central](#publish-to-maven-central)). This cannot be done locally.
-* **repo.osgeo.org** - deployed by a release manager from their own machine (see [Deploy to OSGeo](#deploy-to-osgeo)).
-
-Publish to Maven Central first: a Central release cannot be changed, while a failed deployment can be fixed and re-tagged.
+Release artifacts are built, signed and published to Maven Central by the
+[Publish release to Maven Central](.github/workflows/central.yml) workflow from a release tag, using the
+Eclipse Foundation managed signing key and Central credentials (see [Publish to Maven Central](#publish-to-maven-central)).
+This cannot be done locally.
 
 ### Update Version
 
@@ -113,13 +109,13 @@ Publish to Maven Central first: a Central release cannot be changed, while a fai
    mvn clean install
    ```
 
-2. On a release branch update version number in Maven POMs, and `imagen_version` in `docs/_config.yml`:
+2. On a release branch update the `revision` property in the root `pom.xml`, and `imagen_version` in `docs/_config.yml`:
 
    ```
    git fetch upstream
-   git switch -c release-0.9.4 --no-track upstream/main
-   mvn versions:set -DgenerateBackupPoms=false -DprocessAllModules=true -DnewVersion=0.9.4
-   sed -i '' 's/^imagen_version: .*/imagen_version: "0.9.4"/' docs/_config.yml
+   git switch -c release-0.9.5 --no-track upstream/main
+   sed -i '' 's|<revision>.*</revision>|<revision>0.9.5</revision>|' pom.xml
+   sed -i '' 's/^imagen_version: .*/imagen_version: "0.9.5"/' docs/_config.yml
    ```
 
    Use `--no-track` so the branch is not pushed to `upstream/main` by mistake.
@@ -128,8 +124,8 @@ Publish to Maven Central first: a Central release cannot be changed, while a fai
 
    ```
    git add -u
-   git commit -m "Release version 0.9.4"
-   git push -u origin release-0.9.4
+   git commit -m "Release version 0.9.5"
+   git push -u origin release-0.9.5
    ```
 
    Open a pull request against `eclipse-imagen/imagen` `main`, merge once the build passes.
@@ -139,36 +135,36 @@ Publish to Maven Central first: a Central release cannot be changed, while a fai
    ```
    git switch main
    git pull
-   git merge --ff-only release-0.9.4
+   git merge --ff-only release-0.9.5
    git push upstream main
    ```
 
    The `--ff-only` merge lands the exact commit from the pull request, and refuses if `main` has moved on
-   (rebase `release-0.9.4` onto `upstream/main` and let the build run again). GitHub marks the pull request as merged.
+   (rebase `release-0.9.5` onto `upstream/main` and let the build run again). GitHub marks the pull request as merged.
 
-4. Find the release commit on `upstream/main` (example `ff46078d2 Release version 0.9.4`), and check its version:
+4. Find the release commit on `upstream/main` (example `e518f3740 Release version 0.9.4`), and check its version:
 
    ```
    git fetch upstream
    git log --oneline -3 upstream/main
-   git show ff46078d2:pom.xml | grep -m1 "<sha>"
+   git show <sha>:pom.xml | grep -m1 "<revision>"
    ```
 
    Then tag that commit, and push the tag to `eclipse-imagen/imagen`:
 
    ```
-   git tag -a 0.9.4 -m "Release version 0.9.4" <sha>
-   git push upstream 0.9.4
+   git tag -a 0.9.5 -m "Release version 0.9.5" <sha>
+   git push upstream 0.9.5
    ```
 
-   The tag must match the POM version exactly, the Maven Central workflow checks this before publishing.
+   The tag must match the `revision` property exactly, the Maven Central workflow checks this before publishing.
 
 ### Publish to Maven Central
 
 1. Create a [GitHub release](https://github.com/eclipse-imagen/imagen/releases):
 
    1. Use "Draft a new release" and choose your tag.
-   2. Copy the release notes (example: [0.9.3](https://github.com/eclipse-imagen/imagen/releases/tag/0.9.3)),
+   2. Copy the release notes (example: [0.9.4](https://github.com/eclipse-imagen/imagen/releases/tag/0.9.4)),
       you may also wish to hit "Generate release notes".
    3. Check "Set as a pre-release".
 
@@ -182,45 +178,16 @@ Publish to Maven Central first: a Central release cannot be changed, while a fai
    To try again after a fix is merged, use "Run workflow" on `main` and enter the tag. Re-running the failed job
    uses the workflow file from the tag, without the fix.
 
-### Deploy to OSGeo
-
-1. Checkout the tag:
+4. Attach the `*-all` jars and their javadocs from Maven Central to the GitHub release:
 
    ```
-   git checkout 0.9.4
+   for a in imagen-all imagen-legacy-all imagen-unsupported-all; do
+     for c in "" "-javadoc"; do
+       curl -fsSO https://repo1.maven.org/maven2/org/eclipse/imagen/$a/0.9.5/$a-0.9.5$c.jar
+     done
+   done
+   gh release upload 0.9.5 --repo eclipse-imagen/imagen *.jar
    ```
-
-2. Deploy to repo.osgeo.org, using your OSGeo credentials in `~/.m2/settings.xml`:
-
-   ```
-   <server>
-     <id>nexus</id>
-     <username>osgeo_user</username>
-     <password>osgeo_password</password>
-   </server>
-   ```
-
-   Then deploy using one of:
-
-   * Signed release, with sources, javadocs and signatures using your own `gpg` key (matches what is published to Maven Central):
-
-     ```
-     mvn clean deploy -Drelease -DskipTests
-     ```
-
-     Reference: [Working with PGP Signatures](https://central.sonatype.org/publish/requirements/gpg/)
-
-   * Unsigned, with sources but no javadocs (no `gpg` setup required):
-
-     ```
-     mvn clean deploy -DskipTests
-     ```
-
-3. Edit the GitHub release and add release artifacts from the `target` folders:
-
-   * `modules/all/target/imagen-all-0.9.4.jar`
-   * `legacy/all/target/imagen-legacy-all-0.9.4.jar`
-   * `unsupported/all/target/imagen-unsupported-all-0.9.4.jar`
 
 References:
 
@@ -232,12 +199,12 @@ References:
 
 Update main to the next release version:
 
-1. On a branch update version number in Maven POMs, and `imagen_version` in `docs/_config.yml`:
+1. On a branch update the `revision` property in the root `pom.xml`, and `imagen_version` in `docs/_config.yml`:
 
    ```
-   git switch -c version-0.9.5-SNAPSHOT --no-track upstream/main
-   mvn versions:set -DgenerateBackupPoms=false -DprocessAllModules=true -DnewVersion=0.9.5-SNAPSHOT
-   sed -i '' 's/^imagen_version: .*/imagen_version: "0.9.5-SNAPSHOT"/' docs/_config.yml
+   git switch -c version-0.9.6-SNAPSHOT --no-track upstream/main
+   sed -i '' 's|<revision>.*</revision>|<revision>0.9.6-SNAPSHOT</revision>|' pom.xml
+   sed -i '' 's/^imagen_version: .*/imagen_version: "0.9.6-SNAPSHOT"/' docs/_config.yml
    ```
 
 2. Compile to test, commit this change, and push the branch to your fork:
@@ -245,8 +212,8 @@ Update main to the next release version:
    ```
    mvn clean install
    git add -u
-   git commit -m "Version 0.9.5-SNAPSHOT"
-   git push -u origin version-0.9.5-SNAPSHOT
+   git commit -m "Version 0.9.6-SNAPSHOT"
+   git push -u origin version-0.9.6-SNAPSHOT
    ```
 
    Open a pull request against `eclipse-imagen/imagen` `main`, merge once the build passes.

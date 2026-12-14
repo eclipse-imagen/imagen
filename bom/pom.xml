@@ -4,7 +4,7 @@
   <parent>
     <groupId>org.eclipse.imagen</groupId>
     <artifactId>imagen</artifactId>
-    <version>0.9.4</version>
+    <version>${revision}</version>
   </parent>
   <artifactId>imagen-bom</artifactId>
   <packaging>pom</packaging>
