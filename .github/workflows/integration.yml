@@ -99,7 +99,6 @@ jobs:
         run: |
           cd ~
           cd imageio-ext
-          git checkout master
           echo "Updating ImageN version to ${IMAGEN_VERSION} in ImageIO-Ext"
           ant -f ${{ github.workspace }}/imagen/docs/migration/pom-update.xml -Dproject.dir=`pwd` -Dimagen.release=${IMAGEN_VERSION} pom2
           git diff # show the dependency changes
@@ -112,7 +111,6 @@ jobs:
         run: |
           cd ~
           cd geotools
-          git checkout main
           echo "Updating ImageN version to ${IMAGEN_VERSION} in GeoTools"
           ant -f ${{ github.workspace }}/imagen/docs/migration/pom-update.xml -Dproject.dir=`pwd` -Dimagen.release=${IMAGEN_VERSION} pom2
           # ant -f ${{ github.workspace }}/imagen/docs/migration/code-update.xml -Dproject.dir=`pwd` update2
@@ -126,7 +124,6 @@ jobs:
           export MAVEN_OPTS="-Xmx1024m $TEST_OPTS"
           cd ~
           cd geowebcache/geowebcache
-          git checkout main
           ant -f ${{ github.workspace }}/imagen/docs/migration/pom-update.xml -Dproject.dir=`pwd` -Dimagen.release=${IMAGEN_VERSION} pom2
           # ant -f ${{ github.workspace }}/imagen/docs/migration/code-update.xml -Dproject.dir=`pwd` update2
           ant -f ${{ github.workspace }}/imagen/docs/migration/code-update.xml -Dproject.dir=`pwd` update3
@@ -137,7 +134,6 @@ jobs:
         run: |
           cd ~
           cd mapfish-print-v2
-          git checkout main
           ant -f ${{ github.workspace }}/imagen/docs/migration/pom-update.xml -Dproject.dir=`pwd` -Dimagen.release=${IMAGEN_VERSION} pom2
           # ant -f ${{ github.workspace }}/imagen/docs/migration/code-update.xml -Dproject.dir=`pwd` update2
           ant -f ${{ github.workspace }}/imagen/docs/migration/code-update.xml -Dproject.dir=`pwd` update3
