@@ -19,7 +19,4 @@ workspace
 out
 
 # Ignore generated content
-docs/javadocs/*
-
-# Keep javadocs folder
-docs/javadocs/!.gitignore
+docs/javadocs/
