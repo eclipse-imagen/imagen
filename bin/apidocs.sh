@@ -12,7 +12,7 @@ pushd ../modules
 # build aggregate javadocs
 mvn -B -fae javadoc:aggregate -Pjavadoc
 
-# publish to docs folder, keeping docs/javadocs/.gitignore
-rm -rf ../docs/javadocs/*
-mv target/reports/apidocs/* ../docs/javadocs/
+# publish to docs folder
+rm -rf ../docs/javadocs
+mv target/reports/apidocs ../docs/javadocs
 
