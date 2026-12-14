@@ -4,7 +4,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>org.eclipse.imagen</groupId>
   <artifactId>imagen</artifactId>
-  <version>0.9.4</version>
+  <version>${revision}</version>
   <packaging>pom</packaging>
 
   <name>ImageN</name>
@@ -89,6 +89,7 @@
     -->
 
   <properties>
+    <revision>0.9.5-SNAPSHOT</revision>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <junit.jupiter.version>5.4.1</junit.jupiter.version>
     <junit.vintage.version>5.4.1</junit.vintage.version>
@@ -297,6 +298,30 @@
     </pluginManagement>
 
     <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>flatten-maven-plugin</artifactId>
+        <configuration>
+          <flattenMode>resolveCiFriendliesOnly</flattenMode>
+          <updatePomFile>true</updatePomFile>
+        </configuration>
+        <executions>
+          <execution>
+            <id>flatten</id>
+            <goals>
+              <goal>flatten</goal>
+            </goals>
+            <phase>process-resources</phase>
+          </execution>
+          <execution>
+            <id>flatten-clean</id>
+            <goals>
+              <goal>clean</goal>
+            </goals>
+            <phase>clean</phase>
+          </execution>
+        </executions>
+      </plugin>
       <!-- compile -->
       <plugin>
         <artifactId>maven-compiler-plugin</artifactId>
