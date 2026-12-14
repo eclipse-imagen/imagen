@@ -1,7 +1,9 @@
 name: Mac OS GitHub CI
 
 on:
-  pull_request
+  pull_request:
+    paths-ignore:
+      - docs/**
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
