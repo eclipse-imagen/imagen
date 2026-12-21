@@ -21,6 +21,7 @@ package org.eclipse.imagen.media.lookup;
 import static org.junit.Assert.*;
 
 import java.awt.Rectangle;
+import java.awt.image.BufferedImage;
 import java.awt.image.DataBuffer;
 import java.awt.image.Raster;
 import java.awt.image.RenderedImage;
@@ -946,6 +947,38 @@ public class LookupTest extends TestBase {
         // Final Image disposal
         if (destinationIMG instanceof RenderedOp) {
             ((RenderedOp) destinationIMG).dispose();
+        }
+    }
+
+    @Test
+    public void testUshortIndexAbove32767() {
+        int index = 40000;
+        BufferedImage source = new BufferedImage(1, 1, BufferedImage.TYPE_USHORT_GRAY);
+        source.getRaster().setSample(0, 0, 0, index);
+        byte[] bytes = new byte[65536];
+        bytes[index] = 7;
+        int[] ints = new int[65536];
+        ints[index] = 123456;
+        LookupTable byteTable = new LookupTable(bytes);
+        LookupTable intTable = new LookupTable(ints);
+        ROI roi = new ROIShape(new Rectangle(0, 0, 1, 1));
+
+        assertEquals(7, lookupWithNoData(source, byteTable, null, false));
+        assertEquals(7, lookupWithNoData(source, byteTable, roi, false));
+        assertEquals(7, lookupWithNoData(source, byteTable, roi, true));
+        assertEquals(123456, lookupWithNoData(source, intTable, null, false));
+        assertEquals(123456, lookupWithNoData(source, intTable, roi, false));
+        assertEquals(123456, lookupWithNoData(source, intTable, roi, true));
+    }
+
+    /** Runs the lookup with noData set to 0 and returns the first output sample. */
+    private static int lookupWithNoData(RenderedImage source, LookupTable table, ROI roi, boolean useRoiAccessor) {
+        Range noData = RangeFactory.createU((short) 0, (short) 0);
+        RenderedOp lookup = LookupDescriptor.create(source, table, 0, roi, noData, useRoiAccessor, null);
+        try {
+            return lookup.getData().getSample(0, 0, 0);
+        } finally {
+            lookup.dispose();
         }
     }
 
