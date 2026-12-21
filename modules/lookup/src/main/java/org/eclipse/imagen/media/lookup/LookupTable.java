@@ -2544,6 +2544,10 @@ public class LookupTable extends LookupTableImageN implements Serializable {
         }
     }
 
+    // The lookupU methods keep each sample as a short, because noData.contains(short) on a
+    // RangeUshort already reads it as unsigned. They index the table with value & 0xFFFF,
+    // because USHORT values above 32767 are negative as a short.
+
     // ushort to byte
     private void lookupU(
             int srcLineStride,
@@ -2715,11 +2719,11 @@ public class LookupTable extends LookupTableImageN implements Serializable {
                     // Cycle on all the x dimension
                     for (int x = 0; x < dstWidth; x++) {
                         // If the value is a not a noData, the table value is stored
-                        short value = (short) (s[srcPixelOffset] & 0xFFFF);
+                        short value = s[srcPixelOffset];
                         if (noData.contains(value)) {
                             d[dstPixelOffset] = destinationNoDataByte;
                         } else {
-                            d[dstPixelOffset] = t[value - tblOffset];
+                            d[dstPixelOffset] = t[(value & 0xFFFF) - tblOffset];
                         }
 
                         srcPixelOffset += srcPixelStride;
@@ -2763,11 +2767,11 @@ public class LookupTable extends LookupTableImageN implements Serializable {
                                 d[dstPixelOffset] = destinationNoDataByte;
                             } else {
                                 // If the value is a not a noData, the table value is stored
-                                short value = (short) (s[srcPixelOffset] & 0xFFFF);
+                                short value = s[srcPixelOffset];
                                 if (noData.contains(value)) {
                                     d[dstPixelOffset] = destinationNoDataByte;
                                 } else {
-                                    d[dstPixelOffset] = t[value - tblOffset];
+                                    d[dstPixelOffset] = t[(value & 0xFFFF) - tblOffset];
                                 }
                             }
                             srcPixelOffset += srcPixelStride;
@@ -2804,11 +2808,11 @@ public class LookupTable extends LookupTableImageN implements Serializable {
                                     d[dstPixelOffset] = destinationNoDataByte;
                                 } else {
                                     // If the value is a not a noData, the table value is stored
-                                    short value = (short) (s[srcPixelOffset] & 0xFFFF);
+                                    short value = s[srcPixelOffset];
                                     if (noData.contains(value)) {
                                         d[dstPixelOffset] = destinationNoDataByte;
                                     } else {
-                                        d[dstPixelOffset] = t[value - tblOffset];
+                                        d[dstPixelOffset] = t[(value & 0xFFFF) - tblOffset];
                                     }
                                 }
                             } else {
@@ -2979,11 +2983,11 @@ public class LookupTable extends LookupTableImageN implements Serializable {
                     dstLineOffset += dstLineStride;
 
                     for (int x = 0; x < dstWidth; x++) {
-                        short value = (short) (s[srcPixelOffset] & 0xFFFF);
+                        short value = s[srcPixelOffset];
                         if (noData.contains(value)) {
                             d[dstPixelOffset] = destinationNoDataShort;
                         } else {
-                            d[dstPixelOffset] = t[value - tblOffset];
+                            d[dstPixelOffset] = t[(value & 0xFFFF) - tblOffset];
                         }
 
                         srcPixelOffset += srcPixelStride;
@@ -3023,11 +3027,11 @@ public class LookupTable extends LookupTableImageN implements Serializable {
                             if (w == 0) {
                                 d[dstPixelOffset] = destinationNoDataShort;
                             } else {
-                                short value = (short) (s[srcPixelOffset] & 0xFFFF);
+                                short value = s[srcPixelOffset];
                                 if (noData.contains(value)) {
                                     d[dstPixelOffset] = destinationNoDataShort;
                                 } else {
-                                    d[dstPixelOffset] = t[value - tblOffset];
+                                    d[dstPixelOffset] = t[(value & 0xFFFF) - tblOffset];
                                 }
                             }
                             srcPixelOffset += srcPixelStride;
@@ -3060,11 +3064,11 @@ public class LookupTable extends LookupTableImageN implements Serializable {
                                 if (w == 0) {
                                     d[dstPixelOffset] = destinationNoDataShort;
                                 } else {
-                                    short value = (short) (s[srcPixelOffset] & 0xFFFF);
+                                    short value = s[srcPixelOffset];
                                     if (noData.contains(value)) {
                                         d[dstPixelOffset] = destinationNoDataShort;
                                     } else {
-                                        d[dstPixelOffset] = t[value - tblOffset];
+                                        d[dstPixelOffset] = t[(value & 0xFFFF) - tblOffset];
                                     }
                                 }
                             } else {
@@ -3332,11 +3336,11 @@ public class LookupTable extends LookupTableImageN implements Serializable {
 
                         for (int x = 0; x < dstWidth; x++) {
 
-                            short value = (short) (s[srcPixelOffset] & 0xFFFF);
+                            short value = s[srcPixelOffset];
                             if (noData.contains(value)) {
                                 d[dstPixelOffset] = destinationNoDataInt;
                             } else {
-                                d[dstPixelOffset] = getData().getElem(b, value);
+                                d[dstPixelOffset] = getData().getElem(b, value & 0xFFFF);
                             }
 
                             srcPixelOffset += srcPixelStride;
@@ -3362,11 +3366,11 @@ public class LookupTable extends LookupTableImageN implements Serializable {
                         dstLineOffset += dstLineStride;
 
                         for (int x = 0; x < dstWidth; x++) {
-                            short value = (short) (s[srcPixelOffset] & 0xFFFF);
+                            short value = s[srcPixelOffset];
                             if (noData.contains(value)) {
                                 d[dstPixelOffset] = destinationNoDataInt;
                             } else {
-                                d[dstPixelOffset] = t[value - tblOffset];
+                                d[dstPixelOffset] = t[(value & 0xFFFF) - tblOffset];
                             }
 
                             srcPixelOffset += srcPixelStride;
@@ -3405,11 +3409,11 @@ public class LookupTable extends LookupTableImageN implements Serializable {
                                 if (w == 0) {
                                     d[dstPixelOffset] = destinationNoDataInt;
                                 } else {
-                                    short value = (short) (s[srcPixelOffset] & 0xFFFF);
+                                    short value = s[srcPixelOffset];
                                     if (noData.contains(value)) {
                                         d[dstPixelOffset] = destinationNoDataInt;
                                     } else {
-                                        d[dstPixelOffset] = getData().getElem(b, value);
+                                        d[dstPixelOffset] = getData().getElem(b, value & 0xFFFF);
                                     }
                                 }
 
@@ -3448,11 +3452,11 @@ public class LookupTable extends LookupTableImageN implements Serializable {
                                 if (w == 0) {
                                     d[dstPixelOffset] = destinationNoDataInt;
                                 } else {
-                                    short value = (short) (s[srcPixelOffset] & 0xFFFF);
+                                    short value = s[srcPixelOffset];
                                     if (noData.contains(value)) {
                                         d[dstPixelOffset] = destinationNoDataInt;
                                     } else {
-                                        d[dstPixelOffset] = t[value - tblOffset];
+                                        d[dstPixelOffset] = t[(value & 0xFFFF) - tblOffset];
                                     }
                                 }
                                 srcPixelOffset += srcPixelStride;
@@ -3484,11 +3488,11 @@ public class LookupTable extends LookupTableImageN implements Serializable {
                                     if (w == 0) {
                                         d[dstPixelOffset] = destinationNoDataInt;
                                     } else {
-                                        short value = (short) (s[srcPixelOffset] & 0xFFFF);
+                                        short value = s[srcPixelOffset];
                                         if (noData.contains(value)) {
                                             d[dstPixelOffset] = destinationNoDataInt;
                                         } else {
-                                            d[dstPixelOffset] = getData().getElem(b, value);
+                                            d[dstPixelOffset] = getData().getElem(b, value & 0xFFFF);
                                         }
                                     }
                                 } else {
@@ -3523,11 +3527,11 @@ public class LookupTable extends LookupTableImageN implements Serializable {
                                     if (w == 0) {
                                         d[dstPixelOffset] = destinationNoDataInt;
                                     } else {
-                                        short value = (short) (s[srcPixelOffset] & 0xFFFF);
+                                        short value = s[srcPixelOffset];
                                         if (noData.contains(value)) {
                                             d[dstPixelOffset] = destinationNoDataInt;
                                         } else {
-                                            d[dstPixelOffset] = t[value - tblOffset];
+                                            d[dstPixelOffset] = t[(value & 0xFFFF) - tblOffset];
                                         }
                                     }
                                 } else {
@@ -3699,11 +3703,11 @@ public class LookupTable extends LookupTableImageN implements Serializable {
                     dstLineOffset += dstLineStride;
 
                     for (int x = 0; x < dstWidth; x++) {
-                        short value = (short) (s[srcPixelOffset] & 0xFFFF);
+                        short value = s[srcPixelOffset];
                         if (noData.contains(value)) {
                             d[dstPixelOffset] = destinationNoDataFloat;
                         } else {
-                            d[dstPixelOffset] = t[value - tblOffset];
+                            d[dstPixelOffset] = t[(value & 0xFFFF) - tblOffset];
                         }
 
                         srcPixelOffset += srcPixelStride;
@@ -3743,11 +3747,11 @@ public class LookupTable extends LookupTableImageN implements Serializable {
                             if (w == 0) {
                                 d[dstPixelOffset] = destinationNoDataFloat;
                             } else {
-                                short value = (short) (s[srcPixelOffset] & 0xFFFF);
+                                short value = s[srcPixelOffset];
                                 if (noData.contains(value)) {
                                     d[dstPixelOffset] = destinationNoDataFloat;
                                 } else {
-                                    d[dstPixelOffset] = t[value - tblOffset];
+                                    d[dstPixelOffset] = t[(value & 0xFFFF) - tblOffset];
                                 }
                             }
                             srcPixelOffset += srcPixelStride;
@@ -3780,11 +3784,11 @@ public class LookupTable extends LookupTableImageN implements Serializable {
                                 if (w == 0) {
                                     d[dstPixelOffset] = destinationNoDataFloat;
                                 } else {
-                                    short value = (short) (s[srcPixelOffset] & 0xFFFF);
+                                    short value = s[srcPixelOffset];
                                     if (noData.contains(value)) {
                                         d[dstPixelOffset] = destinationNoDataFloat;
                                     } else {
-                                        d[dstPixelOffset] = t[value - tblOffset];
+                                        d[dstPixelOffset] = t[(value & 0xFFFF) - tblOffset];
                                     }
                                 }
                             } else {
@@ -3955,11 +3959,11 @@ public class LookupTable extends LookupTableImageN implements Serializable {
                     dstLineOffset += dstLineStride;
 
                     for (int x = 0; x < dstWidth; x++) {
-                        short value = (short) (s[srcPixelOffset] & 0xFFFF);
+                        short value = s[srcPixelOffset];
                         if (noData.contains(value)) {
                             d[dstPixelOffset] = destinationNoDataDouble;
                         } else {
-                            d[dstPixelOffset] = t[value - tblOffset];
+                            d[dstPixelOffset] = t[(value & 0xFFFF) - tblOffset];
                         }
 
                         srcPixelOffset += srcPixelStride;
@@ -3999,11 +4003,11 @@ public class LookupTable extends LookupTableImageN implements Serializable {
                             if (w == 0) {
                                 d[dstPixelOffset] = destinationNoDataDouble;
                             } else {
-                                short value = (short) (s[srcPixelOffset] & 0xFFFF);
+                                short value = s[srcPixelOffset];
                                 if (noData.contains(value)) {
                                     d[dstPixelOffset] = destinationNoDataDouble;
                                 } else {
-                                    d[dstPixelOffset] = t[value - tblOffset];
+                                    d[dstPixelOffset] = t[(value & 0xFFFF) - tblOffset];
                                 }
                             }
                             srcPixelOffset += srcPixelStride;
@@ -4036,11 +4040,11 @@ public class LookupTable extends LookupTableImageN implements Serializable {
                                 if (w == 0) {
                                     d[dstPixelOffset] = destinationNoDataDouble;
                                 } else {
-                                    short value = (short) (s[srcPixelOffset] & 0xFFFF);
+                                    short value = s[srcPixelOffset];
                                     if (noData.contains(value)) {
                                         d[dstPixelOffset] = destinationNoDataDouble;
                                     } else {
-                                        d[dstPixelOffset] = t[value - tblOffset];
+                                        d[dstPixelOffset] = t[(value & 0xFFFF) - tblOffset];
                                     }
                                 }
                             } else {
